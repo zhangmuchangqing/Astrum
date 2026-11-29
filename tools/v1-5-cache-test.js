@@ -42,12 +42,18 @@ var HELPERS = `
     ready:true,
     srcSeed:function(q,old){
       var at=old?Date.now()-11*60*1000:Date.now();
-      var m={}; m['openalex|'+q]={at:at,items:[item('cached-openalex',1)],provider:'OpenAlex'};
-      m['crossref|'+q]={at:at,items:[item('cached-crossref',3)],provider:'Crossref'};
-      m['semanticscholar|'+q]={at:at,items:[item('cached-s2',2)],provider:'Semantic Scholar'};
+      /* 端点可能随产品演进增加（例如 arXiv），种子必须按当前端点表动态生成，
+       * 否则漏掉的新端点会用掉 maxCalls 预算，让「命中不消耗配额」误判。 */
+      var eps=(window.Sources&&window.Sources.endpoints?window.Sources.endpoints:[]).filter(function(ep){
+        return ep&&ep.types&&ep.types.indexOf('paper')>=0;
+      });
+      var m={};
+      eps.forEach(function(ep,i){ m[ep.id+'|'+q]={at:at,items:[item('cached-'+ep.id,i+1)],provider:ep.name}; });
       put(srcKey(),m);
+      window.__v15cache._seeded=eps.map(function(ep){ return ep.id; });
       return srcKey();
     },
+    srcSeedInfo:function(){ return window.__v15cache._seeded||[]; },
     srcClear:function(){del(srcKey());},
     srcHit:async function(q){
       await sleep(1700);
@@ -214,6 +220,13 @@ async function main() {
     var q = 'cache-query';
     var key = await call(cdp, "__v15cache.srcSeed('" + q + "',false)");
     ok('C1 sources 缓存键按端点+查询', typeof key === 'string' && key.indexOf('astrum.search.cache.v2') >= 0, key);
+
+    /* 夹具漂移守卫：种子必须覆盖当前所有 paper 端点，否则新增 Provider 会静默消耗 maxCalls */
+    var seeded = await call(cdp, "__v15cache.srcSeedInfo()");
+    var paperEps = await call(cdp, "(window.Sources.endpoints||[]).filter(function(e){return e.types&&e.types.indexOf('paper')>=0;}).map(function(e){return e.id;})");
+    ok('C0 缓存种子覆盖全部 paper 端点',
+      Array.isArray(seeded) && paperEps.length > 0 && paperEps.every(function (id) { return seeded.indexOf(id) >= 0; }),
+      'seeded=' + JSON.stringify(seeded) + ' endpoints=' + JSON.stringify(paperEps));
 
     var hit = await call(cdp, "__v15cache.srcHit('" + q + "')");
     ok('C2 sources 命中且不消耗调用配额', hit && hit.calls === 0 && hit.items >= 3,
