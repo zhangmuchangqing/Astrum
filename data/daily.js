@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-11-30",
-    "generatedAt": "2026-11-30T14:46:51.150Z",
+    "generatedAt": "2026-11-30T14:47:08.322Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -35,7 +35,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37061",
@@ -58,7 +58,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37615",
@@ -81,7 +81,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37637",
@@ -104,7 +104,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37678",
@@ -125,7 +125,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37734",
@@ -147,7 +147,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37777",
@@ -169,7 +169,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37790",
@@ -192,7 +192,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37819",
@@ -215,7 +215,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37822",
@@ -238,7 +238,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37873",
@@ -259,7 +259,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37878",
@@ -282,7 +282,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37900",
@@ -305,7 +305,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37914",
@@ -328,7 +328,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37925",
@@ -351,7 +351,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37928",
@@ -374,7 +374,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37935",
@@ -396,7 +396,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37940",
@@ -419,7 +419,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37944",
@@ -442,7 +442,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.37949",
@@ -465,7 +465,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "id": "2611.34212",
@@ -8021,7 +8021,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -8033,7 +8033,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
@@ -8045,7 +8045,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-29",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "Astronomers may have discovered a black hole born before the first stars",
@@ -8057,7 +8057,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-26",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "Deep beneath Australia, hidden caves could unlock the secrets of alien worlds",
@@ -8069,7 +8069,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-26",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "A space telescope hunting for dark matter just discovered something unexpected",
@@ -8081,7 +8081,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "Physicists trap antimatter in a breakthrough that could explain why the universe exists",
@@ -8093,7 +8093,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "Physicists just sent an unblockable message through a brick wall using gravity",
@@ -8105,7 +8105,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-30T09:32:42.372Z"
+        "fetchedAt": "2026-11-30T14:47:08.322Z"
       },
       {
         "title": "A black hole the size of an atom could destroy an entire star",
@@ -8807,10 +8807,10 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-11-30T14:46:51.150Z",
-      "lastSuccessAt": "2026-11-30T09:32:42.372Z",
+      "lastAttemptAt": "2026-11-30T14:47:08.322Z",
+      "lastSuccessAt": "2026-11-30T14:47:08.322Z",
       "newPapers": 0,
-      "updatedPapers": 0,
+      "updatedPapers": 20,
       "newNews": 0,
       "totalPapers": 352,
       "totalNews": 62,
@@ -8832,9 +8832,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
