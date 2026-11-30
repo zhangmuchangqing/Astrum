@@ -10,10 +10,463 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-11-29",
-    "generatedAt": "2026-11-30T09:32:25.141Z",
+    "updated": "2026-11-30",
+    "generatedAt": "2026-11-30T09:32:42.372Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2611.36765",
+        "title": "Calibrating a Near-IR Metallicity Relation for Mid-to-Late M Dwarfs",
+        "authors": [
+          "Emily K. Pass",
+          "David W. Latham",
+          "David Charbonneau"
+        ],
+        "summary": "Measuring M-dwarf metallicities is challenging due to these stars' ubiquitous molecular bands that completely disguise the continuum, particularly given the limitations of theoretical models. In this work, we develop a n…",
+        "cat": "astro-ph.SR",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T01:13:28Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T01:13:28Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.36765",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37061",
+        "title": "Tracking the evolution of sub-Neptunes. III. The irradiation dependence of the radius valley",
+        "authors": [
+          "Nino Greco",
+          "Alessandro C. Lanzafame",
+          "Isabella Pagano"
+        ],
+        "summary": "The radius valley separating super-Earths from sub-Neptunes is attributed to atmospheric mass loss, but it remains debated whether it is set by the X-ray and extreme-ultraviolet (XUV) irradiation of the planets or by the…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T08:22:44Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T08:22:44Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37061",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37615",
+        "title": "PRODIGY: Identifying the Progenitors of Present-day Galaxy Clusters",
+        "authors": [
+          "Jonathan S. Gómez",
+          "Daniel Ceverino",
+          "Tomas Hough"
+        ],
+        "summary": "Galaxy protoclusters are the extended, anisotropic progenitors of present-day galaxy clusters, making their identification in projected galaxy distributions sensitive to tracer selection and spatial scale. We introduce P…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T15:34:03Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T15:34:03Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37615",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37637",
+        "title": "Euclid. High signal-to-noise angular power spectrum reconstruction with limited sky coverage",
+        "authors": [
+          "Euclid Collaboration",
+          "J. Ruiz-Zapatero",
+          "N. Tessore"
+        ],
+        "summary": "We present NaturalSpice, a new Python implementation of the PolSpice angular power spectrum estimator. We show that the mixing matrix translating between pseudo and full-sky power spectra has eigenvalues given by the cor…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T15:46:26Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T15:46:26Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37637",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37678",
+        "title": "Constraints on the mass of an axion-like field from parity-violating signal in the ACT DR6 polarization spectra",
+        "authors": [
+          "Debabrata Adak"
+        ],
+        "summary": "The polarization data of the Atacama Cosmology Telescope (ACT) Data Release 6 (DR6) show a hint of isotropic cosmic birefringence with a rotation angle $β\\simeq0.2^\\circ $. If the rotation is caused by an axion-like fiel…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T16:12:36Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T16:12:36Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37678",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37734",
+        "title": "Lorelight : a luminosity-to-21-cm light cone emulator",
+        "authors": [
+          "Romain Meriot",
+          "Jonathan R. Pritchard"
+        ],
+        "summary": "Numerical simulations of the Epoch of Reionisation and the 21-cm signal are significantly more expensive than semi-numerical methods, mostly because of the cost of accurate radiative transfer. As a possible way to amorti…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T16:47:40Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T16:47:40Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37734",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37777",
+        "title": "New cold brown dwarfs with SPHEREx",
+        "authors": [
+          "Roke Cepeda-Arroita",
+          "Rafael Rebolo"
+        ],
+        "summary": "A complete census of the coldest brown dwarfs, the late-T and Y dwarfs, is essential to understand the substellar population of the solar neighbourhood, but they have been found almost entirely through their WISE colours…",
+        "cat": "astro-ph.SR",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T17:15:47Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T17:15:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37777",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37790",
+        "title": "Excess Broadband Lyman-Series Opacity in Deep JWST/NIRCam Imaging: Constraints on Galaxy-associated HI Absorption",
+        "authors": [
+          "Yongda Zhu",
+          "Eiichi Egami",
+          "Marcia J. Rieke"
+        ],
+        "summary": "The rapid saturation of the Ly$α$ forest limits our view of the end of cosmic reionization. We measure broadband Lyman-series (LyS) transmission toward 279 galaxies at $5.45<z<6.85$ using deep JWST/NIRCam F070W imaging f…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T17:22:55Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T17:22:55Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37790",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37819",
+        "title": "Insights into planetary formation pathways from the resonantstate databases. I. The resonant state of observed systems",
+        "authors": [
+          "A. Leleu",
+          "Y. Eyholzer",
+          "S. Marques"
+        ],
+        "summary": "Systems near mean motion resonances are especially informative to constrain the formation pathways of planetary systems, as their architecture depends sensitively on evolutionary history and can be precisely characterize…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T17:45:45Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T17:45:45Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37819",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37822",
+        "title": "Insights into planetary formation pathways from the resonantstate databases. II. Testing models against observed architectures",
+        "authors": [
+          "A. Leleu",
+          "M. Goldberg",
+          "S. Marques"
+        ],
+        "summary": "The architecture of planetary systems near mean motion resonances encodes information on their formation pathways. Two observations notably challenge models: resonant systems are rare, and near-resonant pairs pile up jus…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T17:49:54Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T17:49:54Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37822",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37873",
+        "title": "Distance-based classification of samples of unequal sensitivity can recover the signal-to-noise ratio instead of the physics",
+        "authors": [
+          "D. Vohl"
+        ],
+        "summary": "Distance-based unsupervised classification is applied to astronomical observations of unequal sensitivity, such as pulsar average profiles, where distances reflect both the objects and how well each was observed. We test…",
+        "cat": "astro-ph.IM",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:26:20Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:26:20Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37873",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37878",
+        "title": "Multimessenger probes of the galactic to extragalactic cosmic-ray transition",
+        "authors": [
+          "Clément Prévotat",
+          "Rafael Alves Batista",
+          "Dmitri Semikoz"
+        ],
+        "summary": "The transition energy between Galactic and extragalactic cosmic rays remains an open question.Thanks to the new generation of experiments, observational windows are opening in PeV energies in neutrinos (IceCube, GVD and…",
+        "cat": "astro-ph.HE",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:31:34Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:31:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37878",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37900",
+        "title": "From Dense Cores to Young Stars: The Ages, Velocities, and Dynamics of $ρ$ Ophiuchi",
+        "authors": [
+          "Sharone E. Abhilash",
+          "Ronan Kerr",
+          "Alexandre Roman Lopes"
+        ],
+        "summary": "The $ρ$ Ophiuchi star forming complex ($ρ$ Oph) is one of the nearest and most active sites of ongoing star formation, comprising multiple clouds and substructures differentially exposed to stellar feedback, making it a…",
+        "cat": "astro-ph.SR",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:45:14Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:45:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37900",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37914",
+        "title": "DAJE-JWST Spectroscopy of the Lensed Little Red Dot A2744-QSO1: A Massive Black Hole Enshrouded in Dense Gas",
+        "authors": [
+          "Fan Zou",
+          "Elena Gallo",
+          "Tommaso Treu"
+        ],
+        "summary": "We investigate A2744-QSO1, a triply lensed little red dot at $z=7.04$, with new ultra-deep NIRSpec spectroscopy at $R\\sim1000$ from the Deep Amplified JWST Experiment (DAJE) and archival spectra. Accounting for the lensi…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:52:00Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:52:00Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37914",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37925",
+        "title": "Polarization Directions in Turbulence with Coincident Emission and Faraday Rotation",
+        "authors": [
+          "Aliaksandr Melnichenka",
+          "Alex Lazarian",
+          "Dmitri Pogosyan"
+        ],
+        "summary": "Synchrotron polarization carries information about both the magnetized turbulence that emits it and the turbulent plasma that Faraday-rotates it. The polarization direction, normalized to unit amplitude, is measured from…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:55:23Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:55:23Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37925",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37928",
+        "title": "Constraining the end of reionization with high-order Lyman-series absorption",
+        "authors": [
+          "Seyedazim Hashemi",
+          "George D. Becker",
+          "Yongda Zhu"
+        ],
+        "summary": "Both Ly$α$ forest and Lyman-continuum (LyC) observations favor a relatively late end to reionization, while leaving open the question of whether current models accurately capture the full neutral hydrogen column-density…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:55:55Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:55:55Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37928",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37935",
+        "title": "Simulation-based forward modelling of the ACT thermal Sunyaev-Zel'dovich profile around DESI luminous red galaxies",
+        "authors": [
+          "Alicja Brzezowska",
+          "Boryana Hadzhiyska"
+        ],
+        "summary": "The thermal Sunyaev-Zel'dovich (tSZ) effect probes the thermodynamic state of diffuse ionized gas by tracing the integrated electron pressure around galaxies and clusters. Interpreting tSZ measurements in halo outskirts…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:57:02Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:57:02Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37935",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37940",
+        "title": "Learning to Jet: A Surrogate Subgrid Model for AGN Feedback in Cosmological Simulations",
+        "authors": [
+          "Leena Iwamoto",
+          "Olga Borodina",
+          "Mark Goldstein"
+        ],
+        "summary": "Cosmological simulations demonstrate the importance of active galactic nuclei (AGN) in quenching star formation and shaping the long-term evolution of galaxies. However, their limited resolution prevents them from direct…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:58:05Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:58:05Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37940",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37944",
+        "title": "Normalized Polarization Gradients and Other Measures of the Rotation Measure Spectrum",
+        "authors": [
+          "Aliaksandr Melnichenka",
+          "Alex Lazarian",
+          "Dmitri Pogosyan"
+        ],
+        "summary": "The spectrum of the Faraday rotation measure traces the turbulence of the magnetized interstellar plasma, but in much of the diffuse Galactic emission the synchrotron emission and Faraday rotation regions coincide, and a…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:58:46Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:58:46Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37944",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "id": "2611.37949",
+        "title": "Forward-modeled cosmo-astrophysical inference from binary black hole number counts with the Einstein Telescope",
+        "authors": [
+          "Giovanni Antinozzi",
+          "Michele Bosi",
+          "Andrea Lapi"
+        ],
+        "summary": "Gravitational-wave population studies are now a central tool for astrophysics and cosmology, but treat the merger-rate normalization as a nuisance parameter, as they primarily target the binary parameters. However, the m…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-27",
+        "publishedAt": "2026-11-27T18:59:03Z",
+        "updated": "2026-11-27",
+        "updatedAt": "2026-11-27T18:59:03Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.37949",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
       {
         "id": "2611.34212",
         "title": "Small-scale priors for large-scale cosmology: the case of $b_φ$",
@@ -7559,6 +8012,30 @@
     ],
     "news": [
       {
+        "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
+        "summary": "The ice at Mars’ north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet’s ancient climate. Rese…",
+        "source": "ScienceDaily",
+        "date": "2026-11-29",
+        "url": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
+        "title": "Black hole collisions may obey a surprisingly simple law of nature",
+        "summary": "Physicists may have uncovered a surprisingly simple rule governing one of the universe’s most violent phenomena: black hole collisions. Instead of relying on en…",
+        "source": "ScienceDaily",
+        "date": "2026-11-29",
+        "url": "https://www.sciencedaily.com/releases/2026/11/261126063330.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-11-30",
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
+      },
+      {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
         "summary": "Astronomers have discovered an extraordinarily primitive galaxy from 13 billion years ago that may carry the chemical fingerprints of the universe’s first stars…",
         "source": "ScienceDaily",
@@ -7568,7 +8045,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-29",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
       },
       {
         "title": "Astronomers may have discovered a black hole born before the first stars",
@@ -7580,7 +8057,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-26",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
       },
       {
         "title": "Deep beneath Australia, hidden caves could unlock the secrets of alien worlds",
@@ -7592,7 +8069,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-26",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
       },
       {
         "title": "A space telescope hunting for dark matter just discovered something unexpected",
@@ -7604,7 +8081,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
       },
       {
         "title": "Physicists trap antimatter in a breakthrough that could explain why the universe exists",
@@ -7616,7 +8093,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
       },
       {
         "title": "Physicists just sent an unblockable message through a brick wall using gravity",
@@ -7628,7 +8105,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
+        "fetchedAt": "2026-11-30T09:32:42.372Z"
       },
       {
         "title": "A black hole the size of an atom could destroy an entire star",
@@ -8277,13 +8754,6 @@
         ],
         "firstSeen": "2026-11-01",
         "fetchedAt": "2026-11-04T01:56:28.827Z"
-      },
-      {
-        "title": "Scientists smash oxygen nuclei to recreate matter from the Big Bang",
-        "summary": "Scientists have recreated a primordial state of matter from the dawn of the universe by colliding oxygen nuclei at nearly the speed of light. The surprising res…",
-        "source": "ScienceDaily",
-        "date": "2026-10-31",
-        "url": "https://www.sciencedaily.com/releases/2026/10/261030002935.htm"
       }
     ],
     "community": [
@@ -8337,13 +8807,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-11-30T09:32:25.141Z",
-      "lastSuccessAt": "2026-11-29T12:51:28.991Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-11-30T09:32:42.372Z",
+      "lastSuccessAt": "2026-11-30T09:32:42.372Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 332,
-      "totalNews": 61,
+      "newNews": 2,
+      "totalPapers": 352,
+      "totalNews": 62,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -8362,9 +8832,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
