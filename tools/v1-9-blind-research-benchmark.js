@@ -247,7 +247,10 @@ async function runOne(c) {
   row.actual = (r.mode || '') + ' / ' + sections.join('+');
   row.papers = papers; row.conclusions = conclusions; row.agents = agents; row.tools = tools;
   row.evidence = (research && research.evidence || []).map(function (e) {
-    return { id: e.evidenceId, type: e.sourceType, title: e.title, uri: e.uri, abstractOnly: e.abstractOnly };
+    return {
+      id: e.evidenceId, type: e.sourceType, title: e.title, uri: e.uri, abstractOnly: e.abstractOnly,
+      relevance: (e.relevance && e.relevance.level) || (e.reliability && e.reliability.relevance && e.reliability.relevance.level) || null
+    };
   });
 
   var external = externalErrorsOf(control);
@@ -400,12 +403,57 @@ async function runOne(c) {
     console.log('CAT | ' + k + ' | ' + c.pass + '/' + c.total + ' PASS' +
       (c.fail ? ' | FAIL ' + c.fail : '') + (c.blocked ? ' | BLOCKED ' + c.blocked : '') + (c.skip ? ' | SKIP ' + c.skip : ''));
   });
+  /* P1-07：六项科研盲测指标（规则口径，非模型自评；offline 缺数据的指标显式 N/A） */
+  var caseById = {}; cases.forEach(function (c) { caseById[c.id] = c; });
+  var acc = { fact: [0, 0], cite: [0, 0], sup: [0, 0], wrong: [0, 0], noev: [0, 0] };
+  var relSum = 0, relN = 0;
+  rows.forEach(function (r) {
+    if (r.status === 'SKIPPED_OFFLINE' || r.status === 'BLOCKED_EXTERNAL') return;
+    var c = caseById[r.id] || {};
+    if (c.numbers || c.any || c.all || c.compare) {
+      acc.fact[1] += 1;
+      if (r.dimensions.data && r.dimensions.data.ok && r.dimensions.answer && r.dimensions.answer.ok) acc.fact[0] += 1;
+    }
+    (r.papers || []).forEach(function (p) {
+      acc.cite[1] += 1;
+      if (/^https?:\/\//i.test(p.url || '') && (p.doi || p.arxivId)) acc.cite[0] += 1;
+    });
+    if (c.research && (r.conclusions || []).length) {
+      acc.sup[1] += 1;
+      if (r.dimensions.evidence && r.dimensions.evidence.ok) acc.sup[0] += 1;
+    }
+    (r.evidence || []).forEach(function (e) {
+      var lv = e.relevance;
+      if (lv) { relN += 1; relSum += (lv === 'direct' ? 1 : lv === 'indirect' ? 0.66 : lv === 'weak' ? 0.33 : 0); }
+    });
+    acc.wrong[1] += 1;
+    if (r.status === 'FAIL') acc.wrong[0] += 1;
+    if ((r.papers || []).length === 0 || c.wantUncertainty || c.cat === '不确定性') {
+      acc.noev[1] += 1;
+      if (r.dimensions.uncertainty && r.dimensions.uncertainty.ok) acc.noev[0] += 1;
+    }
+  });
+  function pct(n, d) { return d ? Math.round(n / d * 1000) / 10 : null; }
+  var metrics = [
+    { key: 'factAccuracy', name: '事实准确率', value: pct(acc.fact[0], acc.fact[1]), num: acc.fact[0], den: acc.fact[1], note: acc.fact[1] ? '' : 'offline 无可用样本' },
+    { key: 'citationAccuracy', name: '引用准确率', value: pct(acc.cite[0], acc.cite[1]), num: acc.cite[0], den: acc.cite[1], note: acc.cite[1] ? '' : 'offline 无外部引用' },
+    { key: 'evidenceSupportRate', name: '证据支持率', value: pct(acc.sup[0], acc.sup[1]), num: acc.sup[0], den: acc.sup[1], note: acc.sup[1] ? '' : 'offline 研究类跳过' },
+    { key: 'relevanceAvg', name: '来源切题度(0-100)', value: pct(relSum, relN), num: Math.round(relSum * 100) / 100, den: relN, note: relN ? '' : 'offline 无 relevance 样本' },
+    { key: 'wrongConclusionRate', name: '错误结论率(越低越好)', value: pct(acc.wrong[0], acc.wrong[1]), num: acc.wrong[0], den: acc.wrong[1], note: '' },
+    { key: 'noEvidenceHandling', name: '无证据处理质量', value: pct(acc.noev[0], acc.noev[1]), num: acc.noev[0], den: acc.noev[1], note: acc.noev[1] ? '' : 'offline 无样本' }
+  ];
+  console.log('');
+  console.log('METRICS(P1-07) | offline=' + OFFLINE + ' | 口径=规则判定(非模型自评)');
+  metrics.forEach(function (x) {
+    console.log('  ' + x.name + ' | ' + (x.value == null ? 'N/A' : x.value + '%') + ' (' + x.num + '/' + x.den + ')' + (x.note ? ' | ' + x.note : ''));
+  });
+
   var failedHard = rows.filter(function (r) { return r.status === 'FAIL'; });
   if (JSON_OUT) {
     var out = {
       generatedAt: new Date().toISOString(), ctx: CTX, offline: OFFLINE,
       summary: { total: rows.length, pass: pass, fail: fail, blockedExternal: blocked, skipped: skip },
-      categories: cats, results: rows
+      categories: cats, metrics: metrics, results: rows
     };
     var f = path.join(ROOT, 'tools', 'fixtures', 'v1-9-blind-research-results.json');
     fs.writeFileSync(f, JSON.stringify(out, null, 2) + '\n', 'utf8');
