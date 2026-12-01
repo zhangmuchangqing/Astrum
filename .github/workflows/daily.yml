@@ -38,20 +38,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # main 已启用 Ruleset 保护：只允许本工作流用专用 Deploy Key(171676110) 绕过。
-      # 用 core.sshCommand 指定部署私钥，不依赖任何第三方 Action，也不扩大其他工作流权限。
-      - name: 配置 Deploy Key SSH 推送
-        env:
-          DEPLOY_KEY_B64: ${{ secrets.DEPLOY_KEY_B64 }}
-        run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s' "$DEPLOY_KEY_B64" | base64 -d > ~/.ssh/astrum_deploy
-          chmod 600 ~/.ssh/astrum_deploy
-          ssh-keyscan -t rsa,ecdsa,ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
-          git config --local core.sshCommand "ssh -i ~/.ssh/astrum_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
-          git remote set-url origin git@github.com:zhangmuchangqing/Astrum.git
-
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
