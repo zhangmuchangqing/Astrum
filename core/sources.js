@@ -2837,6 +2837,13 @@
     streamChat: streamChat, streamCapable: streamCapable, buildStreamRequest: buildStreamRequest,
     metrics: function (id) { return state.metrics[id] || null; },
     hasKey: function (id) { var c = conf(id); return !!(c && c.key); },
+    /* P2 #6：统一的密钥字段探测（导出/诊断共用单一来源，避免窄正则漏检）。 */
+    hasSecretField: function (text) {
+      var s;
+      if (typeof text === 'string') s = text;
+      else { try { s = JSON.stringify(text); } catch (e) { return true; } }
+      return /"(key|apiKey|api_key|token|authorization|secret|password)"\s*:/i.test(s || '');
+    },
     maskKey: function (id) {
       var c = conf(id);
       if (!c || !c.key) return '';

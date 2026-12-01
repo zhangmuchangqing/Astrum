@@ -105,6 +105,9 @@ jobs:
       - name: P2 #7 注入防护 p2-injection-guard-test
         run: node tools/p2-injection-guard-test.js
 
+      - name: P2 #6 密钥导出安全 p2-key-safety-test
+        run: node tools/p2-key-safety-test.js
+
       - name: 任务契约 task-test
         run: node tools/task-test.js
 

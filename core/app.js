@@ -6684,7 +6684,9 @@
   function exportAll() {
     /* 导出内容不含任何密钥：密钥单独存放在 astrum.sources.v1，不进入本对象 */
     var data = JSON.stringify({ settings: state.settings, custom: state.custom, cfg: cfg }, null, 2);
-    if (/"key"\s*:/.test(data)) {
+    if (window.Sources && typeof window.Sources.hasSecretField === 'function'
+      ? window.Sources.hasSecretField(data)
+      : /"(key|apiKey|api_key|token|authorization|secret|password)"\s*:/i.test(data)) {
       toast('导出内容检测到密钥字段，已中止导出');
       return;
     }
@@ -6726,7 +6728,9 @@
       }
     };
     var text = JSON.stringify(data, null, 2);
-    if (/"(key|apiKey|api_key|token|authorization|secret|password)"\s*:/i.test(text)) {
+    if (window.Sources && typeof window.Sources.hasSecretField === 'function'
+      ? window.Sources.hasSecretField(text)
+      : /"(key|apiKey|api_key|token|authorization|secret|password)"\s*:/i.test(text)) {
       toast(L('诊断信息包含疑似密钥字段，已中止导出'));
       return;
     }
