@@ -10,10 +10,462 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-11-30",
-    "generatedAt": "2026-12-01T17:05:27.648Z",
+    "updated": "2026-12-01",
+    "generatedAt": "2026-12-01T17:05:48.897Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2611.41484",
+        "title": "Helical Inflationary Magnetogenesis through the Dark Photon Portal",
+        "authors": [
+          "Debottam Nandi"
+        ],
+        "summary": "We investigate inflationary helical magnetogenesis through a kinetic portal connecting visible and dark Abelian gauge fields. An inflaton-driven Chern-Simons interaction amplifies the dark gauge field, while kinetic mixi…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:00:34Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:00:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41484",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41500",
+        "title": "Is Dark Energy Dynamical? A Symbolic Regression Analysis",
+        "authors": [
+          "Andressa Mouta",
+          "Agripino Sousa-Neto",
+          "Jailson Alcaniz"
+        ],
+        "summary": "Recent cosmological observations have provided intriguing indications of dynamical dark energy, motivating approaches that can explore its evolution without imposing specific functional forms. In this work, we investigat…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:07:02Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:07:02Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41500",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41567",
+        "title": "A Unified View of Stellar and AGN Feedback across Galactic Mass Scales",
+        "authors": [
+          "Allan VanZandt",
+          "Eric F. Bell"
+        ],
+        "summary": "The baryon lifting hypothesis posits that the feedback energy required in a galaxy reflects the gravitational binding energy of the baryons in its circumgalactic medium. Both stellar feedback from supernovae and active g…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:32:49Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:32:49Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41567",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41581",
+        "title": "Inflationary Origins of Not-Quite-Primordial Black Holes",
+        "authors": [
+          "Soubhik Kumar",
+          "Gabriella Toryk"
+        ],
+        "summary": "Primordial Black Holes (PBHs) provide compelling motivation to study an enhanced primordial power spectrum ($Δ_{\\mathcal{R}}^2$) on scales much smaller than a megaparsec. In single-field inflation models, these enhanceme…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:38:26Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:38:26Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41581",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41595",
+        "title": "On The Survival Of Planet 9 Against Stellar Flybys",
+        "authors": [
+          "Nick Dahlen",
+          "S. Edelman",
+          "David V. Martin"
+        ],
+        "summary": "Planet 9 is a proposed outer Solar System planet on an orbit hundreds of AU wide, invoked to explain some of the orbital patterns seen in trans-Neptunian objects. At such a large distance from the Sun, Planet 9 is much l…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:44:45Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:44:45Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41595",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41605",
+        "title": "A physical population model for Type Ia supernovae: implications for standardisation",
+        "authors": [
+          "Nikhil Sarin",
+          "Matt Grayling",
+          "Lisa Kelsey"
+        ],
+        "summary": "The inferred ejecta and $^{56}$Ni masses of Type Ia supernovae (SNe Ia) from photometric analyses depend strongly on the assumed spectral energy distribution (SED). Here, we introduce a physical population framework sepa…",
+        "cat": "astro-ph.HE",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:46:34Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:46:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41605",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41618",
+        "title": "Impact cratering in the Uranian satellite system: assessing its main impactor populations",
+        "authors": [
+          "N. L. Rossignoli",
+          "R. P. Di Sisto"
+        ],
+        "summary": "The Uranian satellite system presents a unique scenario to test impact cratering models for the outer Solar System. Its extreme axial tilt provides insights into the system's early history, possibly shaped by a giant imp…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:51:50Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:51:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41618",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41620",
+        "title": "A Circumplanetary Pebble Disk around a Three-Earth-Mass Protoplanet in a Wind-Launching Non-ideal MHD Disk",
+        "authors": [
+          "Chun-Yen Hsu",
+          "Zhi-Yun Li",
+          "Xiao Hu"
+        ],
+        "summary": "Pebble accretion can rapidly build planetary cores, but its rate depends on how much incoming solid material reaches the protoplanet. It is unclear whether pebbles entering the Hill sphere of a subthermal protoplanet pro…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:54:11Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:54:11Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41620",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41623",
+        "title": "Three-dimensional Simulations and Synthetic Polarization of the SS 433 Jet",
+        "authors": [
+          "Joana A. Kramer",
+          "Haocheng Zhang",
+          "Hui Li"
+        ],
+        "summary": "Context. SS 433 is the prototypical microquasar and the only known Galactic system hosting persistent, precessing relativistic jets powered by supercritical accretion. Recent X-ray polarimetric observations have revealed…",
+        "cat": "astro-ph.HE",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T16:56:21Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T16:56:21Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41623",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41649",
+        "title": "Formation and evolution of the Gaia wide binaries",
+        "authors": [
+          "Lekshmi Thulasidharan",
+          "Chris Hamilton",
+          "Nadia Zakamska"
+        ],
+        "summary": "The eccentricities of wide binary stars carry information about how these binaries formed, but encounters with passing stars and Galactic tidal torques also evolve them over billions of years. To separate these two effec…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T17:09:06Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T17:09:06Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41649",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41737",
+        "title": "McFACTS: Monte carlo For AGN Channel Testing and Simulation",
+        "authors": [
+          "Jake Postiglione",
+          "Nicolas Posner",
+          "Vera Delfavero"
+        ],
+        "summary": "`McFACTS` (Monte carlo For AGN Channel Testing and Simulation) is the first open-source population synthesis code for modeling Active Galactic Nuclei (AGN). AGN are gas-rich and dynamically complex structures at the cent…",
+        "cat": "astro-ph.IM",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T17:49:07Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T17:49:07Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41737",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41746",
+        "title": "Rotational tidal susceptibility of white dwarfs at fixed baryon number",
+        "authors": [
+          "Edson Otoniel",
+          "Jonathan A. Rebouças",
+          "Fridolin Weber"
+        ],
+        "summary": "We calculate the stationary aligned quadrupolar tidal response of cold carbon fluid white dwarfs in general relativity, retaining uniform rotation through second order. Equilibrium sequences conserve physical baryon numb…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T17:52:56Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T17:52:56Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41746",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41796",
+        "title": "Reheating effects on inflationary dark photon dark matter",
+        "authors": [
+          "Mar Bastero-Gil",
+          "Paulo B. Ferraz",
+          "Pedro García Osorio"
+        ],
+        "summary": "In this work we study the effects of the reheating phase on the inflationary dark photon dark matter production mechanism through an axial coupling of a dark $U(1)$ gauge field to the inflaton. The oscillations of the in…",
+        "cat": "hep-ph",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:20:47Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:20:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41796",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41800",
+        "title": "Evolution of Cosmological Magnetic Fields from Ultralight Dark Matter",
+        "authors": [
+          "Abdias Aires"
+        ],
+        "summary": "We investigate the possible evolution paths of cosmological magnetic fields generated from ultralight dark matter after recombination. We consider a model in which the Chern-Simons coupling between the electromagnetic fi…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:22:14Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:22:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41800",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41832",
+        "title": "Phantom crossing and cosmological constraints in a Hu-Sawicki-inspired f(Q) model",
+        "authors": [
+          "Giovanni Tuccio",
+          "Giovanni Montani",
+          "Alessandro Melchiorri"
+        ],
+        "summary": "We propose an extension of nonlinear symmetric teleparallel gravity inspired by the Hu-Sawicki model, $f(Q)=Q+2Λ+αμ^2(x-1)/(1+x)^2$, with $x=Q/μ^2$ where a single dimensionless parameter $α$ controls the departure from $…",
+        "cat": "astro-ph.CO",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:32:52Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:32:52Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41832",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41847",
+        "title": "New Methods of Cosmic Chronometer Identification Using Anomaly Detection",
+        "authors": [
+          "Laura J. Hunt",
+          "Kevin A. Pimbblet",
+          "David M. Benoit"
+        ],
+        "summary": "We present a machine learning based pipeline to flag cosmic chronometer candidates based on SDSS imaging for future spectroscopic observation so their CC status can be confirmed. Our method utilises outlier detection wit…",
+        "cat": "astro-ph.GA",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:40:04Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:40:04Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41847",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41859",
+        "title": "Confirmation of 11 brown-dwarf companions to low-mass stars and an estimate of their intrinsic occurrence",
+        "authors": [
+          "Kamil K. Kalinowski",
+          "Simon H. Albrecht",
+          "Marcus L. Marcussen"
+        ],
+        "summary": "Gaia astrometry has led to the identification of candidate substellar companions at AU-scale separations around late-type stars. By performing NIRPS/HARPS spectroscopy of 53 of these candidates, we have validated 11 as s…",
+        "cat": "astro-ph.SR",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:43:29Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:43:29Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41859",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41872",
+        "title": "Revisiting discrete mappings for the orbital evolution of closely spaced planets",
+        "authors": [
+          "Supawich Trongdee",
+          "Daniel Tamayo"
+        ],
+        "summary": "At close orbital separations, the gravitational interaction between two planets becomes dominated by the close approaches each time the inner planet overtakes the outer. This makes it possible to efficiently model the dy…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:48:52Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:48:52Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41872",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41873",
+        "title": "Epoch Astrometry and Radial Velocities Jointly Resolve the Resoeccentric Degeneracy in Gaia-4: A Case Study and Forecast for Gaia DR4",
+        "authors": [
+          "Daniel A. Yahalomi",
+          "Tiger Lu",
+          "Quang H. Tran"
+        ],
+        "summary": "The stellar reflex motion induced by a single planet on an eccentric orbit is degenerate, to first order in eccentricity, with that of two planets on circular, coplanar orbits at a 2:1 period commensurability -- the reso…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:49:06Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:49:06Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41873",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
+        "id": "2611.41912",
+        "title": "JWST-MEP: Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b",
+        "authors": [
+          "Måns Holmberg",
+          "Néstor Espinoza",
+          "Yanbo Pan"
+        ],
+        "summary": "The quality of JWST observations has opened a new frontier in exoplanet atmospheric characterisation, enabling transmission spectroscopy to directly resolve the terminator and probe atmospheric dynamics. We present two J…",
+        "cat": "astro-ph.EP",
+        "published": "2026-11-30",
+        "publishedAt": "2026-11-30T18:59:58Z",
+        "updated": "2026-11-30",
+        "updatedAt": "2026-11-30T18:59:58Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2611.41912",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
       {
         "id": "2611.36765",
         "title": "Calibrating a Near-IR Metallicity Relation for Mid-to-Late M Dwarfs",
@@ -8012,6 +8464,18 @@
     ],
     "news": [
       {
+        "title": "A star exploded nearly 850 years ago but somehow survived",
+        "summary": "Astronomers have captured the most detailed view yet of a mysterious supernova remnant created by a stellar explosion witnessed in 1181. Its spectacular, firewo…",
+        "source": "ScienceDaily",
+        "date": "2026-12-01",
+        "url": "https://www.sciencedaily.com/releases/2026/11/261130004243.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-01",
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
+      },
+      {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
         "summary": "The ice at Mars’ north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet’s ancient climate. Rese…",
         "source": "ScienceDaily",
@@ -8021,7 +8485,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -8033,7 +8497,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
@@ -8045,7 +8509,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-29",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "Astronomers may have discovered a black hole born before the first stars",
@@ -8069,7 +8533,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-26",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "A space telescope hunting for dark matter just discovered something unexpected",
@@ -8081,7 +8545,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "Physicists trap antimatter in a breakthrough that could explain why the universe exists",
@@ -8093,7 +8557,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "Physicists just sent an unblockable message through a brick wall using gravity",
@@ -8105,7 +8569,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-11-30T14:47:08.322Z"
+        "fetchedAt": "2026-12-01T17:05:48.897Z"
       },
       {
         "title": "A black hole the size of an atom could destroy an entire star",
@@ -8742,18 +9206,6 @@
         ],
         "firstSeen": "2026-11-02",
         "fetchedAt": "2026-11-04T01:56:28.827Z"
-      },
-      {
-        "title": "Scientists say a forgotten particle may explain why the universe exists",
-        "summary": "A mysterious particle overlooked for decades may hold the key to why matter survived the Big Bang, allowing stars, planets, and life to exist. Scientists believ…",
-        "source": "ScienceDaily",
-        "date": "2026-11-01",
-        "url": "https://www.sciencedaily.com/releases/2026/10/261031221201.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-01",
-        "fetchedAt": "2026-11-04T01:56:28.827Z"
       }
     ],
     "community": [
@@ -8807,12 +9259,12 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-01T17:05:27.648Z",
-      "lastSuccessAt": "2026-11-30T14:47:08.322Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-01T17:05:48.897Z",
+      "lastSuccessAt": "2026-12-01T17:05:48.897Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 352,
+      "newNews": 1,
+      "totalPapers": 372,
       "totalNews": 62,
       "sources": {
         "papers": [
@@ -8832,9 +9284,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
