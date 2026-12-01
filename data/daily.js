@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-01",
-    "generatedAt": "2026-12-01T22:08:05.688Z",
+    "generatedAt": "2026-12-01T22:08:22.478Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -8473,7 +8473,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
@@ -8485,7 +8485,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -8497,7 +8497,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
@@ -8509,7 +8509,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-29",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "Astronomers may have discovered a black hole born before the first stars",
@@ -8533,7 +8533,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-26",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "A space telescope hunting for dark matter just discovered something unexpected",
@@ -8545,7 +8545,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "Physicists trap antimatter in a breakthrough that could explain why the universe exists",
@@ -8557,7 +8557,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "Physicists just sent an unblockable message through a brick wall using gravity",
@@ -8569,7 +8569,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-12-01T17:05:48.897Z"
+        "fetchedAt": "2026-12-01T22:08:22.478Z"
       },
       {
         "title": "A black hole the size of an atom could destroy an entire star",
@@ -9259,34 +9259,53 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-01T22:08:05.688Z",
-      "lastSuccessAt": "2026-12-01T17:05:48.897Z",
+      "lastAttemptAt": "2026-12-01T22:08:22.478Z",
+      "lastSuccessAt": "2026-12-01T22:08:22.478Z",
       "newPapers": 0,
       "updatedPapers": 0,
       "newNews": 0,
       "totalPapers": 372,
       "totalNews": 62,
       "sources": {
-        "papers": [
-          "astro-ph.GA(8)",
-          "astro-ph.CO(8)",
-          "astro-ph.EP(8)",
-          "astro-ph.HE(8)",
-          "astro-ph.SR(8)"
-        ],
+        "papers": [],
         "news": [
           "ScienceDaily(8)"
         ]
       },
       "failures": [
         {
+          "source": "arXiv",
+          "category": "astro-ph.GA",
+          "msg": "HTTP 403 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.GA&sortBy=submittedDate&sortOrder=descending&max"
+        },
+        {
+          "source": "arXiv",
+          "category": "astro-ph.CO",
+          "msg": "HTTP 403 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.CO&sortBy=submittedDate&sortOrder=descending&max"
+        },
+        {
+          "source": "arXiv",
+          "category": "astro-ph.EP",
+          "msg": "HTTP 403 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.EP&sortBy=submittedDate&sortOrder=descending&max"
+        },
+        {
+          "source": "arXiv",
+          "category": "astro-ph.HE",
+          "msg": "HTTP 403 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.HE&sortBy=submittedDate&sortOrder=descending&max"
+        },
+        {
+          "source": "arXiv",
+          "category": "astro-ph.SR",
+          "msg": "HTTP 403 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.SR&sortBy=submittedDate&sortOrder=descending&max"
+        },
+        {
           "source": "ESA",
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
