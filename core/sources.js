@@ -1404,6 +1404,8 @@
       return { kind: 'unknown', msg: 'HTTP ' + e.status, retryable: false, status: e.status };
     }
     if (e && e.name === 'AbortError') return { kind: 'timeout', msg: ERR_KIND.timeout, retryable: true };
+    /* CORS / 跨域 单独识别：浏览器有时只给 "blocked by CORS policy"，不含 Failed to fetch 关键字 */
+    if (/CORS|跨域/i.test(msg)) return { kind: 'cors', msg: ERR_KIND.cors, retryable: true };
     if (/Failed to fetch|NetworkError|Load failed|ERR_/i.test(msg)) {
       var cors = /CORS|跨域/i.test(msg);
       return { kind: cors ? 'cors' : 'network', msg: cors ? ERR_KIND.cors : ERR_KIND.network, retryable: true };

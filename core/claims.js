@@ -890,6 +890,10 @@
         seen[key] = 1;
       }
     });
+    /* P0-03：本函数产生的均为「真实证据驱动」的 Claim，统一标记为 p3-generated，
+     * 与仅用于测试的静态 p0-fixture（C1–C6 / R1_DERIVED）严格区分，
+     * 防止 fixture Claim 冒充真实科研结论。 */
+    out.forEach(function (c) { c.origin = 'p3-generated'; });
     return out;
   }
 

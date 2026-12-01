@@ -93,6 +93,12 @@ jobs:
       - name: P0-01 来源切题度 p0-relevance-test
         run: node tools/p0-relevance-test.js
 
+      - name: P0-03 Claim 真实性 p0-claims-origin-test
+        run: node tools/p0-claims-origin-test.js
+
+      - name: P0-02 来源失败分类 p0-source-health-test
+        run: node tools/p0-source-health-test.js
+
       - name: 任务契约 task-test
         run: node tools/task-test.js
 
