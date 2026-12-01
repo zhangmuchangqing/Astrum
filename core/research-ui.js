@@ -202,10 +202,14 @@
       body.appendChild(block(L('证据验证'), mapRows(rep.evidence.slice(0, 10), function (e) {
         var state = e.verification && e.verification.state && vLabel
           ? vLabel(e.verification.state) : '';
+        var rel = e.relevance || (e.reliability && e.reliability.relevance) || null;
+        var relTxt = rel
+          ? (L('切题度') + '：' + rel.level + '（' + rel.reason + '）')
+          : (L('切题度') + '：unknown（未评估）');
         return {
           name: e.title || L('未命名来源'),
           meta: [e.sourceType || '', e.trust && e.trust.level ? e.trust.level : '',
-            e.abstractOnly ? L('仅摘要') : '', state].filter(Boolean).join(' · '),
+            e.abstractOnly ? L('仅摘要') : '', state, relTxt].filter(Boolean).join(' · '),
           text: [String((e.content && (e.content.excerpt || e.content.snippet)) || '').slice(0, 120),
             e.uri || ''].filter(Boolean).join(' · '),
           url: e.uri

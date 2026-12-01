@@ -90,6 +90,9 @@ jobs:
       - name: 检索 research-test（离线 mock）
         run: node tools/research-test.js
 
+      - name: P0-01 来源切题度 p0-relevance-test
+        run: node tools/p0-relevance-test.js
+
       - name: 任务契约 task-test
         run: node tools/task-test.js
 

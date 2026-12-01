@@ -393,6 +393,17 @@
       var r = scoreOf(it, wantTypes, terms);
       it.reliability = r.reliability;
       it._score = r.score;
+      /* P0-01：来源切题度统一评价（存在 AstroEvidence 时计算；否则保持 null，绝不伪造分数） */
+      if (root.AstroEvidence && root.AstroEvidence.relevanceOf) {
+        var rel = root.AstroEvidence.relevanceOf({
+          termCoverage: r.reliability.termCoverage,
+          topicFit: r.astro > 0 ? 'relevant' : (r.astro < 0 ? 'irrelevant' : 'unknown'),
+          abstractOnly: !!it.abstractOnly,
+          verificationState: it.verification && it.verification.state
+        });
+        it.reliability.relevance = rel;
+        it.relevance = rel;
+      }
       /* 标记证据质量缺陷，不隐藏 */
       it.flags = [];
       if (!it.url) it.flags.push('no-url');
@@ -432,8 +443,25 @@
       return it.reliability.termCoverage >= minCov;
     });
     /* 全军覆没时保留前 2 条，避免「有结果却一条不显示」；
-     * 这两条会被标为待核验，不会当作已证实证据。 */
-    return kept.length ? kept : items.slice(0, 2);
+     * 但必须降级为不参与结论（P0-01：低相关证据限制参与结论），并打标。 */
+    if (kept.length) return kept;
+    var fallback = items.slice(0, 2);
+    fallback.forEach(function (it) {
+      it.flags = (it.flags || []).concat(['low-relevance-fallback']);
+      ['relevance'].forEach(function (k) {
+        if (it[k]) {
+          it[k].level = 'weak';
+          it[k].eligibleForConclusion = false;
+          it[k].reason = '回退展示：未达切题阈值，不参与结论';
+        }
+      });
+      if (it.reliability && it.reliability.relevance) {
+        it.reliability.relevance.level = 'weak';
+        it.reliability.relevance.eligibleForConclusion = false;
+        it.reliability.relevance.reason = '回退展示：未达切题阈值，不参与结论';
+      }
+    });
+    return fallback;
   }
 
   /* ============================================================

@@ -267,6 +267,60 @@
     return m ? m[1].toLowerCase() : '';
   }
 
+  /* P0-01 来源相关性/切题度统一评价。
+   * 语义三分离：topicRelevance(主题相关性) / questionMatch(问题词覆盖) / conclusionSupport(结论支持度)。
+   * 只做可解释的规则评价；信号不足返回 unknown，宁缺毋滥，不随意给高分。
+   * 输入：{ termCoverage:number|null, topicFit:'relevant'|'irrelevant'|'unknown',
+   *        conclusionSupport?:'supports'|'opposes'|'neutral'|'insufficient'|'unknown',
+   *        abstractOnly?:bool, verificationState?:string }
+   */
+  function relevanceOf(input) {
+    input = input || {};
+    var cov = (typeof input.termCoverage === 'number' && isFinite(input.termCoverage)) ? input.termCoverage : null;
+    var topic = input.topicFit === 'relevant' || input.topicFit === 'irrelevant' ? input.topicFit : 'unknown';
+    var support = input.conclusionSupport || 'unknown';
+    var notes = [];
+    if (input.abstractOnly) notes.push('仅摘要');
+    if (input.verificationState && /unverified|partial|unavailable/i.test(input.verificationState)) notes.push('来源核验未完成');
+    var level, reason, eligible = false;
+    if (topic === 'irrelevant') {
+      level = 'irrelevant';
+      reason = '领域明显不符（主题不相关）';
+    } else if (topic === 'unknown' && cov == null) {
+      level = 'unknown';
+      reason = '缺乏可评估信号（无主题判定且无问题词覆盖）';
+    } else if (topic === 'relevant' && cov != null && cov >= 0.35) {
+      level = 'direct';
+      reason = '主题吻合且问题词覆盖较高(' + Math.round(cov * 100) + '%)';
+      eligible = true;
+    } else if (topic !== 'irrelevant' && cov != null && cov >= 0.18) {
+      level = 'indirect';
+      reason = '主题可容纳，问题词部分覆盖(' + Math.round(cov * 100) + '%)';
+      eligible = true;
+    } else if (cov != null && cov > 0) {
+      level = 'weak';
+      reason = '主题或问题匹配弱（覆盖 ' + Math.round(cov * 100) + '%）';
+    } else {
+      level = 'unknown';
+      reason = '未获得足够信号判断切题度';
+    }
+    if (notes.length) {
+      reason += '；' + notes.join('、') + '（结论支持度受限）';
+      if (support === 'unknown') support = 'insufficient';
+    }
+    return {
+      topicRelevance: topic,
+      questionMatch: cov == null ? null : Math.round(cov * 100) / 100,
+      conclusionSupport: support,
+      level: level,
+      reason: reason,
+      status: level === 'unknown' ? 'unknown' : 'rule',
+      eligibleForConclusion: eligible,
+      version: '1.0.0',
+      provenance: { method: 'rule', inputs: { termCoverage: cov, topicFit: topic }, version: '1.0.0' }
+    };
+  }
+
   function makeEvidence(input) {
     input = input || {};
     if (!input.sourceId) throw new Error('Evidence 缺少 sourceId');
@@ -293,6 +347,8 @@
       trust: input.trust || { level: 'unknown', score: 0, basis: '未评估' },
       provenance: input.provenance || {},
       abstractOnly: !!input.abstractOnly,
+      reliability: input.reliability || null,
+      relevance: input.relevance || (input.reliability && input.reliability.relevance) || null,
       verification: null
     };
     out.verification = normalizeVerification(input.verification, out, input.verifyOpts || null);
@@ -349,6 +405,8 @@
         uncertainty: item.uncertainty || ''
       },
       trust: trust,
+      reliability: item.reliability || null,
+      relevance: item.relevance || (item.reliability && item.reliability.relevance) || null,
       provenance: {
         tool: meta.tool || 'evidence',
         query: meta.query || '',
@@ -553,6 +611,7 @@
     verify: verify,
     verifyAll: verifyAll,
     verificationOf: verificationOf,
+    relevanceOf: relevanceOf,
     normalizeVerification: normalizeVerification,
     auditCitations: auditCitations,
     verificationLabel: verificationLabel,
