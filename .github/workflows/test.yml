@@ -56,6 +56,10 @@ jobs:
       - name: 安全策略 csptest
         run: node tools/csptest.js
 
+      # 文档治理：阻止临时任务文档/本地工作区被提交进仓库（基线豁免历史存量）
+      - name: 文档治理检查
+        run: node tools/docs-governance-test.js
+
       # 英文界面必须零中文残留（答案正文与用户输入除外，已按类别排除）。
       - name: 英文残留基线 i18n-scan
         run: node tools/i18n-scan.js --quiet --max=0

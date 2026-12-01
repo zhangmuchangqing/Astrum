@@ -37,3 +37,34 @@ __consistency_profile/
 __storetest_profile/
 __*_tmp.html
 __storetest_*.html
+
+# ==========================================
+# Local AI Agent / Trae workspace protection
+# ==========================================
+# 本地任务工作区（Trae / Agent 任务提示词、执行记录等，应在仓库外）
+/tasks/
+/prompts/
+/execution-logs/
+/temporary-reports/
+/screenshots/
+/research-notes/
+/agent-workspace/
+/task-docs/
+/trae-workspace/
+
+# 根目录临时任务文档（按命名前缀/后缀拦截，避免误入库）
+/TASK-*.md
+/PROMPT-*.md
+/*-任务提示词.md
+/*-执行提示词.md
+/*-临时实施方案.md
+/*-临时任务记录.md
+
+# 本地执行产物
+*.local-task.md
+*.execution-log.md
+*.temporary-report.md
+
+# 本地诊断输出
+/local-diagnostics/
+/local-test-results/
