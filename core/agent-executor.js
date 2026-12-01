@@ -475,6 +475,51 @@
     };
   }
 
+  /* P1-01：Agent 能力清单（以真实执行定义为准；executable 仅 DEFS.executable===true）。 */
+  var RESP = {
+    scholar: '文献检索：通过 paper.search / evidence.search 获取并核验资料',
+    curator: '资料整理：仅整理已提供材料，不新增事实',
+    muse: '研究协调：仅基于已有工具结果作答'
+  };
+  function manifest() {
+    return Object.keys(DEFS).map(function (id) {
+      var d = DEFS[id] || {};
+      var ex = d.executable === true;
+      return {
+        agent: id,
+        responsibility: RESP[id] || (d.system ? String(d.system).split(/[。\n]/)[0] : ''),
+        executable: ex,
+        tools: arr(d.tools),
+        input: '任务目标 + 上一步产物 + 可用工具结果',
+        output: 'AstroAgentResult（findings / toolCalls / evidenceIds）',
+        model: ex ? '需可用云模型来源（Gateway.generate）' : null,
+        evidenceRequired: ex ? true : null,
+        failureHandling: ex
+          ? '超时/取消/错误分类记入 llmExecution；失败不伪造成功、不污染下一轮'
+          : (d.unavailableReason || '无执行器，不可调度'),
+        promptVersion: d.promptVersion || null
+      };
+    });
+  }
+
+  /* P1-01：从真实 agentResults 推导「实际执行了哪些 Agent」；只认真实结果，空则不臆造。 */
+  function executedAgents(source) {
+    var list = Array.isArray(source) ? source
+      : (source && Array.isArray(source.agentResults) ? source.agentResults : []);
+    var byAgent = {};
+    list.forEach(function (r) {
+      if (!r || !r.agentId) return;
+      var done = r.status === 'completed'
+        || (Array.isArray(r.findings) && r.findings.length)
+        || (Array.isArray(r.toolCalls) && r.toolCalls.length);
+      if (!done) return;
+      var tools = arr(r.toolCalls).map(function (t) { return t && (t.tool || t.name || t.id); }).filter(Boolean);
+      if (!byAgent[r.agentId]) byAgent[r.agentId] = { agentId: r.agentId, tools: [], status: r.status || 'completed' };
+      tools.forEach(function (t) { if (byAgent[r.agentId].tools.indexOf(t) < 0) byAgent[r.agentId].tools.push(t); });
+    });
+    return Object.keys(byAgent).map(function (k) { return byAgent[k]; });
+  }
+
   root.AstroAgentExecutor = {
     version: VERSION,
     MAX_TURNS: MAX_TURNS,
@@ -482,6 +527,8 @@
     DEFS: DEFS,
     available: available,
     capability: capability,
+    manifest: manifest,
+    executedAgents: executedAgents,
     aliasOf: aliasOf,
     run: run
   };

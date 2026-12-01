@@ -99,6 +99,9 @@ jobs:
       - name: P0-02 来源失败分类 p0-source-health-test
         run: node tools/p0-source-health-test.js
 
+      - name: P1-01 Agent 能力边界 p1-agent-manifest-test
+        run: node tools/p1-agent-manifest-test.js
+
       - name: 任务契约 task-test
         run: node tools/task-test.js
 

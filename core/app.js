@@ -2370,6 +2370,15 @@
       ? (pl.template || '—') + ' · ' + pl.steps + ' 步 · ' + L(pl.agentRuntime ? 'Agent 模式' : '普通模式')
       : L('未进入编排'));
     row('运行时', L(exec.runtimeEnabled ? '已开启' : '未开启'));
+    /* P1-01：显式说明实际执行了哪些 Agent（仅凭真实结果，不臆造）。 */
+    if (Array.isArray(exec.executedAgents)) {
+      var exAg = exec.executedAgents;
+      row('实际执行 Agent', exAg.length
+        ? exAg.map(function (a) {
+          return a.agentId + (a.tools && a.tools.length ? '（' + a.tools.join(', ') + '）' : '');
+        }).join(' · ')
+        : L('未执行可执行 Agent'));
+    }
     var le = exec.llmExecution;
     if (le) {
       row('模型', [le.provider, le.model, le.requestStatus, le.responseStatus,
@@ -4234,6 +4243,9 @@
           } : null,
           steps: stepsSnap,
           agentResults: (ctrlState && ctrlState.agentResults) || [],
+          executedAgents: (window.AstroAgentExecutor && typeof window.AstroAgentExecutor.executedAgents === 'function')
+            ? window.AstroAgentExecutor.executedAgents((ctrlState && ctrlState.agentResults) || [])
+            : [],
           llmExecution: r.answer.meta.llmExecution || null,
           overallStatus: overall
         };
