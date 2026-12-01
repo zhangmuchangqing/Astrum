@@ -102,6 +102,9 @@ jobs:
       - name: P1-01 Agent 能力边界 p1-agent-manifest-test
         run: node tools/p1-agent-manifest-test.js
 
+      - name: P2 #7 注入防护 p2-injection-guard-test
+        run: node tools/p2-injection-guard-test.js
+
       - name: 任务契约 task-test
         run: node tools/task-test.js
 

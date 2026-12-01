@@ -3790,13 +3790,17 @@
   /* 供云端模型使用的证据摘要（只传结构化要点，不传整段 HTML） */
   function evidenceForPrompt(ans) {
     var out = [];
+    /* P2 #7：外部检索内容进入模型前加不可信边界（存在执行器则复用其转义边界）。 */
+    var gU = (window.AstroAgentExecutor && typeof window.AstroAgentExecutor.untrustedBlock === 'function')
+      ? window.AstroAgentExecutor.untrustedBlock
+      : function (x) { return String(x == null ? '' : x); };
     ans.sections.forEach(function (s) {
       if (s.kind === 'web' && s.items) {
         s.items.forEach(function (it) {
           out.push({
             id: it.id, title: it.title, host: it.host, date: it.date || '',
             sourceType: it.sourceType || '', status: it.status || '',
-            excerpt: String(it.excerpt || it.snippet || '').slice(0, 320),
+            excerpt: gU(String(it.excerpt || it.snippet || '').slice(0, 320)),
             url: it.url || ''
           });
         });
@@ -3809,7 +3813,7 @@
         out.push({
           id: 'E' + (i + 1), title: p.title, host: p.doi ? 'DOI' : '',
           date: p.date || '', sourceType: 'paper', status: p.abstractOnly ? 'abstract-only' : 'supported',
-          excerpt: String(p.excerpt || '').slice(0, 320), url: p.url || ''
+          excerpt: gU(String(p.excerpt || '').slice(0, 320)), url: p.url || ''
         });
       });
     }
