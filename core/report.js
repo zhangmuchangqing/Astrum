@@ -344,6 +344,13 @@
     });
     gaps = unique(gaps).slice(0, 8);
     var limitations = [];
+    var providers = Array.isArray(input.providers) ? input.providers : [];
+    providers.forEach(function (p) {
+      if (!p || !p.availability) return;
+      if (p.availability !== 'AVAILABLE') {
+        limitations.push((p.name || p.id) + '：' + p.availability + (p.msg ? '（' + p.msg + '）' : ''));
+      }
+    });
     if (conclusions.some(function (c) { return c.evidenceScope === 'abstract-only'; })) {
       limitations.push('部分结论仅基于论文摘要，未阅读全文。');
     }
@@ -410,6 +417,7 @@
       uncertainties: unique(uncertainties.map(function (u) { return JSON.stringify(u); }))
         .map(function (s) { return JSON.parse(s); }),
       sources: sources,
+      providers: providers,
       retrievedAt: retrievedAt,
       coverage: {
         hasSimbad: hasSimbad,

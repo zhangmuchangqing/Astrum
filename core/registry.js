@@ -378,8 +378,10 @@
       empty: items.length === 0,
       calls: res.calls || 0,
       errors: (res.errors || []).map(function (e) {
-        return { name: e.name || 'endpoint', msg: e.msg || String(e), kind: e.kind || 'unknown' };
+        return { name: e.name || 'endpoint', msg: e.msg || String(e), kind: e.kind || 'unknown',
+          status: e.status || null, availability: e.availability || '' };
       }),
+      providers: (res.providerStats || res.providers || []),
       provenance: {
         tool: spec.id, query: args.query, direction: direction || '',
         retrievedAt: meta.retrievedAt,

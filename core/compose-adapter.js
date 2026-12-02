@@ -125,6 +125,27 @@
       return !!(c.doi || c.arxivId || /^10\.\d{4,9}\//.test(String(it && it.uri || '').replace(/^https?:\/\/(dx\.)?doi\.org\//, '')));
     }
 
+    /* 收集各检索工具返回的来源可用性，供报告与 UI 展示。
+     * 只读取工具真实返回的 providerStats，不推断、不补造状态。 */
+    function collectProviders(deps) {
+      var byId = {}, list = [];
+      function walk(o, depth) {
+        if (!o || depth > 5) return;
+        if (Array.isArray(o)) { o.forEach(function (x) { walk(x, depth + 1); }); return; }
+        if (typeof o !== 'object') return;
+        var arr = Array.isArray(o.providers) ? o.providers : (Array.isArray(o.providerStats) ? o.providerStats : null);
+        if (arr) arr.forEach(function (p) {
+          if (p && p.id && !byId[p.id]) { byId[p.id] = 1; list.push(p); }
+        });
+        Object.keys(o).forEach(function (k) {
+          if (k === 'evidence' || k === 'claims' || k === 'items') return;
+          walk(o[k], depth + 1);
+        });
+      }
+      walk(deps, 0);
+      return list;
+    }
+
     function collectEvidence(args, depResults, ids) {
       var deps = depResults || {};
       var evidence = [], steps = {}, seen = {}, fulltextFailures = [];
@@ -213,6 +234,7 @@
         verdicts: judged.verdicts,
         reducer: reduced,
         fulltextFailures: got.fulltextFailures,
+        providers: collectProviders(depResults),
         retrievedAt: new Date().toISOString()
       }) : null;
       return {

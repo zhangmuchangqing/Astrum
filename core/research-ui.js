@@ -110,6 +110,16 @@
       ].filter(Boolean).join(' · ') }
     ])));
 
+    if ((rep.providers || []).length) {
+      body.appendChild(block(L('来源可用性'), mapRows(rep.providers, function (p) {
+        return {
+          name: (p.name || p.id) + ' · ' + (p.availability || p.state || 'UNKNOWN'),
+          meta: p.contributed ? L('已采用') : L('未采用'),
+          text: p.msg || ''
+        };
+      })));
+    }
+
     if ((rep.conclusions || []).length) {
       body.appendChild(block(L('核心研究结论'), mapRows(rep.conclusions.slice(0, 8), function (c) {
         return {

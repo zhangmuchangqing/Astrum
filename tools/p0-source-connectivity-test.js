@@ -11,7 +11,7 @@ global.localStorage = {
 };
 ['data/catalog.js', 'data/knowledge.js', 'data/bodies.js', 'data/places.js',
   'core/astro.js', 'core/runtime.js', 'core/agents.js', 'core/sources.js',
-  'core/evidence.js', 'core/research.js', 'core/simbad.js'
+  'core/evidence.js', 'core/research.js', 'core/report.js', 'core/simbad.js'
 ].forEach(function (f) { require(path.join(ROOT, f)); });
 
 var S = global.Sources, A = global.AstroEvidence, R = global.Research, AC = global.AgentCore, SB = global.Simbad;
@@ -203,6 +203,17 @@ R.run('哈勃张力争议的测量结论', {
     ok('科研章节包含来源可用性', !!st && st.providers.some(function (p) {
       return p.id === 'ads' && p.availability === 'NOT_CONFIGURED';
     }), st ? st.providers.length : 0);
+
+    if (global.AstroReport && global.AstroReport.build) {
+      var rep = global.AstroReport.build({
+        question: 'Hubble tension', evidence: [], claims: [], verdicts: [],
+        providers: [{ id: 'ads', name: 'NASA ADS', availability: 'NOT_CONFIGURED', msg: '未配置 ADS Token', contributed: false }]
+      });
+      ok('报告保留 provider 状态', (rep.providers || []).length === 1 && rep.providers[0].id === 'ads');
+      ok('报告局限包含 ADS NOT_CONFIGURED', (rep.limitations || []).some(function (x) {
+        return /NASA ADS/.test(x) && /NOT_CONFIGURED/.test(x);
+      }), (rep.limitations || []).join('；'));
+    }
   })();
 }).then(function () {
   console.log('\nRESULT ' + pass + '/' + (pass + fail));
