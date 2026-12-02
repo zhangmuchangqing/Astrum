@@ -2321,6 +2321,7 @@
     }
 
     var items = [], errors = [], calls = 0, truncated = false;
+    var attempted = {};
 
     /* 端点之间并行，端点内部对多个查询串行（避免单域名并发被限流） */
     var tasks = eps.map(function (ep) {
@@ -2330,6 +2331,7 @@
           if (calls >= maxCalls) { truncated = true; return; }
           if (Date.now() - t0 > budgetMs) { truncated = true; return; }
           if (cooling(ep.id)) {
+            attempted[ep.id] = true;
             errors.push({ endpoint: ep.id, name: ep.name, query: q, kind: 'cooling', msg: '熔断冷却中' });
             return;
           }
@@ -2341,6 +2343,7 @@
             return;
           }
           calls++;
+          attempted[ep.id] = true;
           return callEndpoint(ep, q, signal).then(function (r) {
             /* 只缓存非空结果；空结果不缓存，保留失败/无结果的真实状态。 */
             if (r.items && r.items.length) cachePut(ck, r.items, r.name);
@@ -2391,11 +2394,12 @@
             : (errs.length ? (errs[0].availability || AVAILABILITY.HTTP_ERROR) : AVAILABILITY.NO_RESULTS));
         return {
           id: ep.id, name: ep.name, state: st, contributed: got,
+          attempted: !!attempted[ep.id],
           availability: availability,
           ms: errs.length && errs[0].ms ? errs[0].ms : null,
           msg: errs.length ? errs[0].msg : (got ? '命中 ' + got + ' 条' : '无匹配结果')
         };
-      }).concat(skippedProviders);
+      }).filter(function (p) { return p.attempted; }).concat(skippedProviders);
       setStatus('web', deduped.items.length ? 'ready' : 'error',
         deduped.items.length ? '在线 · ' + eps.map(function (e) { return e.name; }).join('/') : '全部端点不可用');
       return {
