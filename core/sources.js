@@ -1409,6 +1409,10 @@
     if (e && e.name === 'AbortError') return { kind: 'timeout', msg: ERR_KIND.timeout, retryable: true };
     /* CORS / 跨域 单独识别：浏览器有时只给 "blocked by CORS policy"，不含 Failed to fetch 关键字 */
     if (/CORS|跨域/i.test(msg)) return { kind: 'cors', msg: ERR_KIND.cors, retryable: true };
+    /* 浏览器 CORS 与网络不可达分开记录；两者都不等于「没有结果」。 */
+    if (/CORS|Cross-Origin|blocked by CORS policy/i.test(msg)) {
+      return { kind: 'cors', msg: 'CORS 阻断（可尝试代理或更换来源）', retryable: false };
+    }
     if (/Failed to fetch|NetworkError|Load failed|ERR_|fetch failed/i.test(msg)) {
       var cors = /CORS|跨域/i.test(msg);
       return { kind: cors ? 'cors' : 'network', msg: cors ? ERR_KIND.cors : ERR_KIND.network, retryable: true };
@@ -2299,6 +2303,16 @@
       return ep.types.some(function (t) { return wantTypes.indexOf(t) >= 0; });
     });
     if (!eps.length) eps = ACTIVE_CHAIN();
+    /* P0-01：未配置但用户应知的来源必须显式记录，不能静默消失。
+     * ADS 无 Token 时标记 NOT_CONFIGURED，并继续用其他论文源降级。 */
+    var skippedProviders = [];
+    if (!adsToken()) {
+      skippedProviders.push({
+        id: 'ads', name: 'NASA ADS', state: 'not_configured',
+        availability: AVAILABILITY.NOT_CONFIGURED, contributed: false,
+        ms: null, msg: '未配置 ADS Token，已降级到其他论文来源'
+      });
+    }
 
     var gate = opts.internal ? { ok: true } : allow('search');
     if (!gate.ok) {
@@ -2380,7 +2394,7 @@
           ms: errs.length && errs[0].ms ? errs[0].ms : null,
           msg: errs.length ? errs[0].msg : (got ? '命中 ' + got + ' 条' : '无匹配结果')
         };
-      });
+      }).concat(skippedProviders);
       setStatus('web', deduped.items.length ? 'ready' : 'error',
         deduped.items.length ? '在线 · ' + eps.map(function (e) { return e.name; }).join('/') : '全部端点不可用');
       return {
@@ -2924,6 +2938,9 @@
     availabilityOf: availabilityOf,
     AVAILABILITY: AVAILABILITY,
     parseArxivXml: parseArxivXml,
+    adsSearch: adsSearch,
+    adsToken: adsToken,
+    maskSecret: function (t) { t = String(t || ''); return t ? t.slice(0, 4) + '***' : ''; },
     classifyError: classifyError,
     clearSearchCache: function () {
       searchCache = {};

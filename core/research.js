@@ -847,6 +847,8 @@
       }).then(function (res) {
         callsUsed += (res.calls || 0);
         (res.errors || []).forEach(function (e) { errors.push(e); });
+        rec.providerStats = rec.providerStats || {};
+        (res.providerStats || []).forEach(function (p) { if (p && p.id) rec.providerStats[p.id] = p; });
         var got = res.items || [];
 
         /* 打上子问题标记：按查询词反查它属于哪个子问题 */
@@ -1338,6 +1340,7 @@
           : ('本轮未检索到可用科研证据。' + (d0.reason ? d0.reason + '。' : '') + '结论仅依据本地知识库与星历。'),
         research: { stopReason: rec.stopReason, calls: rec.calls || 0 }
       });
+      pushSourceStatus(secs, rec);
       pushDiagnosticSection(secs, rec);
       return secs;
     }
@@ -1393,6 +1396,24 @@
     pushDiagnosticSection(secs, rec);
 
     return secs;
+  }
+
+  function pushSourceStatus(secs, rec) {
+    var ps = rec.providerStats || {};
+    var list = Object.keys(ps).map(function (k) { return ps[k]; });
+    if (!list.length) return;
+    list.sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+    secs.push({
+      kind: 'source-status',
+      title: '来源可用性',
+      providers: list.map(function (p) {
+        return {
+          id: p.id, name: p.name || p.id,
+          state: p.state || '', availability: p.availability || '',
+          contributed: !!p.contributed, msg: p.msg || ''
+        };
+      })
+    });
   }
 
   function pushDiagnosticSection(secs, rec) {

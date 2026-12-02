@@ -1868,6 +1868,20 @@
         list.appendChild(row);
       });
       wrap.appendChild(list);
+    } else if (s.kind === 'source-status') {
+      wrap.className = 'sec sec-source-status';
+      wrap.innerHTML = '<div class="sec-title">' + esc(s.title || '来源可用性') + '</div>';
+      var stbox = el('div', 'kv kv-meta');
+      (s.providers || []).forEach(function (p) {
+        var av = p.availability || p.state || 'UNKNOWN';
+        var row = el('div', 'rv-row' + (av === 'AVAILABLE' ? '' : ' bad'));
+        row.innerHTML = '<span class="ic">' + (av === 'AVAILABLE' ? '✓' : '!') + '</span>' +
+          '<span class="k">' + esc(p.name || p.id) + '</span>' +
+          '<span class="v">' + esc(av) + (p.contributed ? ' · 已采用' : '') +
+          (p.msg ? ' · ' + esc(tn(p.msg)) : '') + '</span>';
+        stbox.appendChild(row);
+      });
+      wrap.appendChild(stbox);
     } else if (s.kind === 'evidence-gate') {
       wrap.className = 'sec sec-evidence-gate';
       var g0 = s.gate || {};
@@ -2125,7 +2139,7 @@
   }
 
   /* 核对层：证据概览 / 检索证据 / 引用核验 / 冲突 收进同一个折叠条 */
-  var VERIFY_KINDS = { synthesis: 1, web: 1, citation: 1, conflict: 1, 'evidence-diagnostic': 1 };
+  var VERIFY_KINDS = { synthesis: 1, web: 1, citation: 1, conflict: 1, 'evidence-diagnostic': 1, 'source-status': 1 };
   function renderVerifyStrip(list) {
     /* 空章节不生成折叠条：失败态里出现一个光秃秃的「核对」只会添乱 */
     list = (list || []).filter(function (s) {

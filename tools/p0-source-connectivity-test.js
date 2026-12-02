@@ -124,6 +124,87 @@ R.run('哈勃张力争议的测量结论', {
   ok('混合来源：论文保留', rec2.evidence.some(function (e) { return e.sourceKind === 'research_paper' && e.eligibleForConclusion; }));
   ok('混合来源：维基仅辅助', rec2.evidence.some(function (e) { return e.sourceKind === 'encyclopedia' && !e.eligibleForConclusion; }));
   ok('混合来源：unknown 不入证据', !rec2.evidence.some(function (e) { return e.title === 'Random blog'; }));
+  return (async function () {
+    /* 9. ADS Token 场景（模拟 HTTP 响应，不使用真实 Token） */
+    var origFetch = global.fetch;
+    function mockFetch(status, body, isJson) {
+      global.fetch = function () {
+        return Promise.resolve({
+          ok: status >= 200 && status < 300, status: status,
+          text: function () { return Promise.resolve(String(body || '')); },
+          json: function () { return Promise.resolve(typeof body === 'string' ? JSON.parse(body) : body); }
+        });
+      };
+    }
+    try {
+      delete global.localStorage._d['astrum.ads.token'];
+      var noTok = null;
+      try { await S.adsSearch('Hubble tension'); } catch (e) { noTok = e; }
+      ok('ADS 无 Token -> NOT_CONFIGURED',
+        noTok && noTok.cls && noTok.cls.availability === AV.NOT_CONFIGURED && S.adsToken() === '');
+
+      global.localStorage._d['astrum.ads.token'] = 'local-test-token-123456';
+      mockFetch(401, '{"error":"unauthorized"}');
+      var e401 = null; try { await S.adsSearch('Hubble tension'); } catch (e) { e401 = e; }
+      ok('ADS 401 -> AUTH_REQUIRED',
+        e401 && S.availabilityOf(e401) === AV.AUTH_REQUIRED, e401 && e401.message);
+
+      mockFetch(403, '{"error":"forbidden"}');
+      var e403 = null; try { await S.adsSearch('Hubble tension'); } catch (e) { e403 = e; }
+      ok('ADS 403 -> ACCESS_DENIED',
+        e403 && S.availabilityOf(e403) === AV.ACCESS_DENIED, e403 && e403.message);
+
+      mockFetch(429, '{"error":"rate"}');
+      var e429 = null; try { await S.adsSearch('Hubble tension'); } catch (e) { e429 = e; }
+      ok('ADS 429 -> RATE_LIMITED',
+        e429 && S.availabilityOf(e429) === AV.RATE_LIMITED, e429 && e429.message);
+
+      global.fetch = function () { return Promise.reject({ name: 'AbortError', message: 'aborted' }); };
+      var eTo = null; try { await S.adsSearch('Hubble tension'); } catch (e) { eTo = e; }
+      ok('ADS 超时 -> TIMEOUT', eTo && S.availabilityOf(eTo) === AV.TIMEOUT);
+
+      global.fetch = function () { return Promise.reject(new Error('Access blocked by CORS policy')); };
+      var eCors = null; try { await S.adsSearch('Hubble tension'); } catch (e) { eCors = e; }
+      ok('CORS -> NETWORK_ERROR', eCors && S.availabilityOf(eCors) === AV.NETWORK_ERROR,
+        eCors && eCors.message);
+
+      mockFetch(200, { response: { docs: [{
+        title: ['Hubble tension review'], abstract: 'Hubble tension measurements.',
+        doi: ['10.1234/test'], identifier: ['arXiv:2501.01234'], author: ['Riess A.'],
+        pubdate: '2025-01-01'
+      }] } });
+      var docs = await S.adsSearch('Hubble tension');
+      ok('ADS 成功 -> 真实论文记录', docs.length === 1 && docs[0].doi === '10.1234/test' &&
+        docs[0].sourceType === 'paper', docs.length ? docs[0].doi : 'none');
+      ok('错误信息不含完整 Token',
+        String((e401 && e401.message) || '').indexOf('local-test-token-123456') < 0 &&
+        S.maskSecret('local-test-token-123456') === 'loca***');
+    } finally {
+      global.fetch = origFetch;
+      delete global.localStorage._d['astrum.ads.token'];
+    }
+
+    /* 10. providerStats 状态传递到科研章节 */
+    var sm = await S.searchMany(['Hubble tension'], { types: ['paper'], budgetMs: 1, maxCalls: 1 });
+    var adsStat = (sm.providerStats || []).filter(function (p) { return p.id === 'ads'; })[0];
+    ok('searchMany 显式记录 ADS NOT_CONFIGURED',
+      !!adsStat && adsStat.availability === AV.NOT_CONFIGURED, adsStat && adsStat.availability);
+
+    var recAds = await R.run('哈勃张力测量', {
+      intent: 'cosmos',
+      searchFn: function () {
+        return Promise.resolve({ items: [], calls: 1, errors: [],
+          providerStats: [{ id: 'ads', name: 'NASA ADS', state: 'not_configured',
+            availability: 'NOT_CONFIGURED', contributed: false, msg: '未配置 ADS Token' }] });
+      }
+    });
+    var secs = R.toSections(recAds);
+    var st = secs.filter(function (s) { return s.kind === 'source-status'; })[0];
+    ok('科研章节包含来源可用性', !!st && st.providers.some(function (p) {
+      return p.id === 'ads' && p.availability === 'NOT_CONFIGURED';
+    }), st ? st.providers.length : 0);
+  })();
+}).then(function () {
   console.log('\nRESULT ' + pass + '/' + (pass + fail));
   process.exit(fail ? 1 : 0);
 }).catch(function (e) {
