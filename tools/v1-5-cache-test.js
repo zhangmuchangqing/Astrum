@@ -2,7 +2,7 @@
  *
  * 真实 Chrome（headless）+ file://。
  * 以项目真实缓存实现为准：
- *   - sources.js：localStorage `astrum.search.cache.v2`，TTL 10min，键 `endpoint|query`
+ *   - sources.js：localStorage `astrum.search.cache.v3`，TTL 10min，键 `endpoint|query`
  *   - simbad.js：localStorage `astrum.simbad.cache.v1`，TTL 24h，MAX 60
  *   - weather.js：localStorage `astrum.weather.cache.v1`，TTL 30min，MAX 12
  *   - paper-fulltext.js：内存 CACHE，cacheMax 8，clearCache()
@@ -34,7 +34,7 @@ function findChrome() {
 var HELPERS = `
 (function(){
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-  function srcKey(){ return (window.Profile&&window.Profile.ns)?window.Profile.ns('astrum.search.cache.v2'):'astrum.search.cache.v2'; }
+  function srcKey(){ return (window.Profile&&window.Profile.ns)?window.Profile.ns('astrum.search.cache.v3'):'astrum.search.cache.v3'; }
   function put(key,val){ try{localStorage.setItem(key,JSON.stringify(val));}catch(e){} }
   function del(key){ try{localStorage.removeItem(key);}catch(e){} }
   function item(t,i){ return {title:t,url:'https://example.org/'+i,excerpt:'cached '+i,host:'example.org',sourceType:'paper'}; }
@@ -219,7 +219,7 @@ async function main() {
 
     var q = 'cache-query';
     var key = await call(cdp, "__v15cache.srcSeed('" + q + "',false)");
-    ok('C1 sources 缓存键按端点+查询', typeof key === 'string' && key.indexOf('astrum.search.cache.v2') >= 0, key);
+    ok('C1 sources 缓存键按端点+查询', typeof key === 'string' && key.indexOf('astrum.search.cache.v3') >= 0, key);
 
     /* 夹具漂移守卫：种子必须覆盖当前所有 paper 端点，否则新增 Provider 会静默消耗 maxCalls */
     var seeded = await call(cdp, "__v15cache.srcSeedInfo()");
