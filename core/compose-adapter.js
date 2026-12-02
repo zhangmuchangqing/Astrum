@@ -135,7 +135,15 @@
         if (typeof o !== 'object') return;
         var arr = Array.isArray(o.providers) ? o.providers : (Array.isArray(o.providerStats) ? o.providerStats : null);
         if (arr) arr.forEach(function (p) {
-          if (p && p.id && !byId[p.id]) { byId[p.id] = 1; list.push(p); }
+          if (!p || !p.id) return;
+          var rank = { AVAILABLE: 5, RATE_LIMITED: 4, AUTH_REQUIRED: 4, NOT_CONFIGURED: 4,
+            ACCESS_DENIED: 4, TIMEOUT: 4, NETWORK_ERROR: 4, INVALID_RESPONSE: 4,
+            HTTP_ERROR: 3, NO_RESULTS: 1 };
+          var r = rank[p.availability] || 0;
+          if (!byId[p.id]) { byId[p.id] = { p: p, r: r }; list.push(byId[p.id]); return; }
+          /* 同一 Provider 多次检索：保留信息量更高的真实状态，
+           * 不能用前一次 NO_RESULTS 覆盖后一次 CORS/限流失败。 */
+          if (r > byId[p.id].r) { byId[p.id].p = p; byId[p.id].r = r; }
         });
         Object.keys(o).forEach(function (k) {
           if (k === 'evidence' || k === 'claims' || k === 'items') return;
@@ -143,7 +151,7 @@
         });
       }
       walk(deps, 0);
-      return list;
+      return list.map(function (x) { return x.p; });
     }
 
     function collectEvidence(args, depResults, ids) {
