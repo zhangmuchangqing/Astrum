@@ -2040,7 +2040,7 @@
   /* 版本号必须随 item 结构变更一起升级：
    * v1 → v2 增加了 dateKind / version / uncertainty，
    * 若不升版，10 分钟内的旧缓存会让新字段全部缺失（时间语义消失）。 */
-  var CACHE_KEY = (typeof window !== 'undefined' && window.Profile) ? window.Profile.ns('astrum.search.cache.v2') : 'astrum.search.cache.v2';
+  var CACHE_KEY = (typeof window !== 'undefined' && window.Profile) ? window.Profile.ns('astrum.search.cache.v3') : 'astrum.search.cache.v3';
   var CACHE_TTL = 10 * 60 * 1000;
   var searchCache = null;
 
@@ -2253,7 +2253,8 @@
       }
       var ep = chain[i++];
       return callEndpoint(ep, q).then(function (r) {
-        cachePut(q, r.items, r.name);
+        /* 只缓存真实结果；空结果/失败不入缓存，避免下次被误标为 NO_RESULTS。 */
+        if (r.items && r.items.length) cachePut(q, r.items, r.name);
         setStatus('web', 'ready', '在线 · ' + r.name);
         return { ok: true, items: r.items, provider: r.name, ms: r.ms, cached: false };
       }).catch(function (err) {
@@ -2341,8 +2342,8 @@
           }
           calls++;
           return callEndpoint(ep, q, signal).then(function (r) {
-            /* 缓存：按「端点 + 查询」为键，避免多源互相污染 */
-            cachePut(ck, r.items, r.name);
+            /* 只缓存非空结果；空结果不缓存，保留失败/无结果的真实状态。 */
+            if (r.items && r.items.length) cachePut(ck, r.items, r.name);
             items = items.concat(r.items);
           }).catch(function (e) {
             /* 中止导致的失败要透出 cancelled，供上层恢复逻辑正确分类；
