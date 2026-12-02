@@ -99,44 +99,66 @@
       encodeURIComponent(buildAdql(ident));
   }
 
+  /* P0-01：SIMBAD 错误分类。必须区分网络、TLS、HTTP、超时、解析与无结果，
+   * 不能把网络错误解释成「SIMBAD 没有该天体」。 */
+  function classifyFailure(e, httpStatus) {
+    var msg = String((e && e.message) || e || '');
+    if (httpStatus) return { code: 'HTTP_ERROR', message: 'HTTP ' + httpStatus, status: httpStatus };
+    if (e && e.name === 'AbortError') return { code: 'TIMEOUT', message: '请求超时' };
+    if (/certificate|SSL|TLS|CERT_/i.test(msg)) return { code: 'TLS_ERROR', message: msg };
+    if (/JSON|Unexpected token|parse/i.test(msg)) return { code: 'INVALID_RESPONSE', message: msg };
+    return { code: 'NETWORK_ERROR', message: msg || '网络不可达' };
+  }
+
   async function lookup(ident, opts) {
     opts = opts || {};
     var key = norm(ident).toLowerCase();
-    if (!key) return { ok: false, reason: 'empty' };
+    if (!key) return { ok: false, reason: 'empty', code: 'INVALID_RESPONSE', attempts: [] };
 
     var hit = cached(ident);
-    if (hit) return { ok: true, info: hit, from: 'cache' };
+    if (hit) return { ok: true, info: hit, from: 'cache', code: 'SUCCESS', attempts: [] };
 
     var extSignal = opts.signal || null;
     var cancelled = false;
-    var last = 'network';
+    var attempts = [];
+    var last = { code: 'NETWORK_ERROR', message: '网络不可达' };
     for (var i = 0; i < HOSTS.length; i++) {
       if (cancelled || (extSignal && extSignal.aborted)) {
-        return { ok: false, reason: 'cancelled' };
+        return { ok: false, reason: 'cancelled', code: 'TIMEOUT', attempts: attempts };
       }
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT);
       var onExtAbort = function () { cancelled = true; if (ctrl) ctrl.abort(); };
       if (extSignal && extSignal.addEventListener) extSignal.addEventListener('abort', onExtAbort);
+      var httpStatus = 0;
       try {
         var r = await fetch(tapUrl(HOSTS[i], ident), { signal: ctrl ? ctrl.signal : undefined });
+        httpStatus = r.status;
         if (!r.ok) throw new Error('HTTP ' + r.status);
         var payload = await r.json();
         var info = parse(payload);
-        if (!info) return { ok: false, reason: 'not-found' };
+        if (!info) {
+          attempts.push({ host: HOSTS[i], code: 'NO_RESULTS', message: '查询成功但没有匹配天体' });
+          return { ok: false, reason: 'not-found', code: 'NO_RESULTS', attempts: attempts };
+        }
         var c = readCache();
         c[key] = { at: Date.now(), info: info };
         writeCache(c);
-        return { ok: true, info: info, from: 'network', host: HOSTS[i] };
+        attempts.push({ host: HOSTS[i], code: 'SUCCESS', message: '返回有效天体数据' });
+        return { ok: true, info: info, from: 'network', host: HOSTS[i], code: 'SUCCESS', attempts: attempts };
       } catch (e) {
-        last = cancelled ? 'cancelled' : ((e && e.name === 'AbortError') ? 'timeout' : String(e && e.message || e));
-        if (cancelled) return { ok: false, reason: 'cancelled' };
+        if (cancelled) {
+          attempts.push({ host: HOSTS[i], code: 'TIMEOUT', message: '已取消' });
+          return { ok: false, reason: 'cancelled', code: 'TIMEOUT', attempts: attempts };
+        }
+        last = classifyFailure(e, httpStatus || 0);
+        attempts.push({ host: HOSTS[i], code: last.code, message: last.message, status: last.status || null });
       } finally {
         clearTimeout(timer);
         if (extSignal && extSignal.removeEventListener) extSignal.removeEventListener('abort', onExtAbort);
       }
     }
-    return { ok: false, reason: last };
+    return { ok: false, reason: last.message, code: last.code, attempts: attempts };
   }
 
   function clearCache() {
@@ -145,6 +167,7 @@
 
   root.Simbad = {
     lookup: lookup, parse: parse, norm: norm,
+    classifyFailure: classifyFailure,
     distanceLy: distanceLy, buildAdql: buildAdql,
     HOSTS: HOSTS,
     clearCache: clearCache, TIMEOUT: TIMEOUT

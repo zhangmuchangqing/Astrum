@@ -22,7 +22,7 @@ ok('429 -> rate_limit（不可重试）', r.kind === 'rate_limit' && r.retryable
 
 /* 2. 认证 */
 ok('401 -> auth', cls({ status: 401 }).kind === 'auth');
-ok('403 -> auth', cls({ status: 403 }).kind === 'auth');
+ok('403 -> access_denied', cls({ status: 403 }).kind === 'access_denied');
 
 /* 3. 未找到 */
 ok('404 -> notfound', cls({ status: 404 }).kind === 'notfound');

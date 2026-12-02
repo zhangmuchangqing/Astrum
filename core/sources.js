@@ -1385,6 +1385,8 @@
     timeout: '请求超时',
     rate_limit: '触发限流',
     auth: '密钥无效或无权访问',
+    /* P0-01：401 与 403 分开。403 是访问被拒绝，不是「密钥无效」。 */
+    access_denied: '访问被拒绝（403）',
     notfound: '接口地址或模型名不正确',
     server: '服务端错误',
     parse: '返回内容无法解析',
@@ -1398,7 +1400,8 @@
     var msg = (e && e.message) || String(e || '');
     if (e && e.status) {
       if (e.status === 429) return { kind: 'rate_limit', msg: ERR_KIND.rate_limit, retryable: false, status: e.status };
-      if (e.status === 401 || e.status === 403) return { kind: 'auth', msg: ERR_KIND.auth, retryable: false, status: e.status };
+      if (e.status === 401) return { kind: 'auth', msg: ERR_KIND.auth, retryable: false, status: e.status };
+      if (e.status === 403) return { kind: 'access_denied', msg: ERR_KIND.access_denied, retryable: false, status: e.status };
       if (e.status === 404) return { kind: 'notfound', msg: ERR_KIND.notfound, retryable: false, status: e.status };
       if (e.status >= 500) return { kind: 'server', msg: ERR_KIND.server, retryable: true, status: e.status };
       return { kind: 'unknown', msg: 'HTTP ' + e.status, retryable: false, status: e.status };
@@ -1406,12 +1409,51 @@
     if (e && e.name === 'AbortError') return { kind: 'timeout', msg: ERR_KIND.timeout, retryable: true };
     /* CORS / 跨域 单独识别：浏览器有时只给 "blocked by CORS policy"，不含 Failed to fetch 关键字 */
     if (/CORS|跨域/i.test(msg)) return { kind: 'cors', msg: ERR_KIND.cors, retryable: true };
-    if (/Failed to fetch|NetworkError|Load failed|ERR_/i.test(msg)) {
+    if (/Failed to fetch|NetworkError|Load failed|ERR_|fetch failed/i.test(msg)) {
       var cors = /CORS|跨域/i.test(msg);
       return { kind: cors ? 'cors' : 'network', msg: cors ? ERR_KIND.cors : ERR_KIND.network, retryable: true };
     }
     if (/JSON|parse|Unexpected token/i.test(msg)) return { kind: 'parse', msg: ERR_KIND.parse, retryable: false };
     return { kind: 'unknown', msg: msg || ERR_KIND.unknown, retryable: false };
+  }
+  /* 统一来源可用性状态：与「证据相关性」完全独立。
+   * 服务不可达 / 认证失败 / 无结果 / 有结果 必须分开。 */
+  var AVAILABILITY = {
+    AVAILABLE: 'AVAILABLE',
+    AUTH_REQUIRED: 'AUTH_REQUIRED',
+    ACCESS_DENIED: 'ACCESS_DENIED',
+    RATE_LIMITED: 'RATE_LIMITED',
+    NETWORK_ERROR: 'NETWORK_ERROR',
+    TIMEOUT: 'TIMEOUT',
+    INVALID_RESPONSE: 'INVALID_RESPONSE',
+    NO_RESULTS: 'NO_RESULTS',
+    NOT_CONFIGURED: 'NOT_CONFIGURED',
+    HTTP_ERROR: 'HTTP_ERROR'
+  };
+  function availabilityOf(e) {
+    if (!e) return AVAILABILITY.NETWORK_ERROR;
+    if (e.availability) return e.availability;
+    if (e.cls && e.cls.availability) return e.cls.availability;
+    var cls = (e.cls && e.cls.kind) ? e.cls : classifyError(e);
+    var st = e.status || cls.status || null;
+    if (st === 401) return AVAILABILITY.AUTH_REQUIRED;
+    if (st === 403) return AVAILABILITY.ACCESS_DENIED;
+    if (st === 429) return AVAILABILITY.RATE_LIMITED;
+    switch (cls.kind) {
+      case 'auth': return st === 403 ? AVAILABILITY.ACCESS_DENIED : AVAILABILITY.AUTH_REQUIRED;
+      case 'access_denied': return AVAILABILITY.ACCESS_DENIED;
+      case 'rate_limit': return AVAILABILITY.RATE_LIMITED;
+      case 'timeout': return AVAILABILITY.TIMEOUT;
+      case 'parse': return AVAILABILITY.INVALID_RESPONSE;
+      case 'empty':
+      case 'notfound': return AVAILABILITY.NO_RESULTS;
+      case 'network':
+      case 'cors':
+      case 'csp': return AVAILABILITY.NETWORK_ERROR;
+      case 'server':
+      case 'unknown': return AVAILABILITY.HTTP_ERROR;
+      default: return AVAILABILITY.NETWORK_ERROR;
+    }
   }
   function httpError(status, body) {
     var e = new Error('HTTP ' + status);
@@ -1798,53 +1840,68 @@
     return m ? crossrefText(m[1]) : '';
   }
 
+  /* 解析 arXiv Atom XML。单独导出，便于离线测试（不依赖网络）。 */
+  function parseArxivXml(xml) {
+    var blocks = String(xml || '').split('<entry>').slice(1);
+    return blocks.map(function (block) {
+      var title = xmlInner(block, 'title');
+      var summary = xmlInner(block, 'summary');
+      if (!title) return null;
+      var id = xmlInner(block, 'id');
+      var arxivId = (id.match(/abs\/([^<\s]+)/) || [])[1] || '';
+      var published = xmlInner(block, 'published');
+      var authors = (block.match(/<name>([\s\S]*?)<\/name>/g) || [])
+        .map(function (x) { return crossrefText(x.replace(/<\/?name>/g, '')); })
+        .filter(Boolean);
+      var o = blankItem();
+      o.title = title;
+      o.snippet = shortText(summary, 180);
+      o.excerpt = shortText(summary, 1600);
+      o.url = id || (arxivId ? 'https://arxiv.org/abs/' + arxivId : '');
+      o.host = 'arxiv.org';
+      o.date = published ? published.slice(0, 10) : null;
+      o.dateKind = o.date ? 'published' : null;
+      o.sourceType = 'paper';
+      o.doi = '';
+      o.version = 'preprint';
+      o.uncertainty = findUncertainty(summary);
+      o.authors = authors.slice(0, 6);
+      o.extra = {
+        venue: 'arXiv', arxivId: arxivId,
+        pdfUrl: arxivId ? 'https://arxiv.org/pdf/' + arxivId : ''
+      };
+      return o;
+    }).filter(function (x) { return x && x.title && x.snippet; }).slice(0, 3);
+  }
+
   /* arXiv Atom API（无需 Key，浏览器可直连 export.arxiv.org） */
   function arxivSearch(q, signal) {
     var eq = enQueryFor(q);
     if (!eq) return Promise.resolve([]);
     var u = 'https://export.arxiv.org/api/query?search_query=all:' +
       encodeURIComponent(eq) + '&start=0&max_results=3';
-    return fetchText(u, 9000, signal).then(function (xml) {
-      var blocks = String(xml || '').split('<entry>').slice(1);
-      return blocks.map(function (block) {
-        var title = xmlInner(block, 'title');
-        var summary = xmlInner(block, 'summary');
-        if (!title) return null;
-        var id = xmlInner(block, 'id');
-        var arxivId = (id.match(/abs\/([^<\s]+)/) || [])[1] || '';
-        var published = xmlInner(block, 'published');
-        var authors = (block.match(/<name>([\s\S]*?)<\/name>/g) || [])
-          .map(function (x) { return crossrefText(x.replace(/<\/?name>/g, '')); })
-          .filter(Boolean);
-        var o = blankItem();
-        o.title = title;
-        o.snippet = shortText(summary, 180);
-        o.excerpt = shortText(summary, 1600);
-        o.url = id || (arxivId ? 'https://arxiv.org/abs/' + arxivId : '');
-        o.host = 'arxiv.org';
-        o.date = published ? published.slice(0, 10) : null;
-        o.dateKind = o.date ? 'published' : null;
-        o.sourceType = 'paper';
-        o.doi = '';
-        o.version = 'preprint';
-        o.uncertainty = findUncertainty(summary);
-        o.authors = authors.slice(0, 6);
-        o.extra = {
-          venue: 'arXiv', arxivId: arxivId,
-          pdfUrl: arxivId ? 'https://arxiv.org/pdf/' + arxivId : ''
-        };
-        return o;
-      }).filter(function (x) { return x && x.title && x.snippet; }).slice(0, 3);
+    return fetchText(u, 9000, signal, {
+      'User-Agent': 'Astrum/1.0 (+https://github.com/zhangmuchangqing/Astrum)'
+    }).then(function (xml) {
+      return parseArxivXml(xml);
     });
   }
 
   /* ADS：必须配置 Token；未配置时明确报 auth，而不是伪装成网络失败。 */
-  function adsSearch(q, signal) {
+  /* ADS Token 只从用户本地配置读取（设置项或 localStorage），不写入仓库/静态文件。
+   * 纯静态 GitHub Pages 下若由浏览器直连，Token 会随请求发出；仅适用于用户个人 Token，
+   * 生产级共享 Token 必须走服务端代理（见交付报告的安全建议）。 */
+  function adsToken() {
     var c = providerConf('ads');
-    var token = c.token || c.key || '';
+    var t = c.token || c.key || '';
+    if (!t) { try { t = root.localStorage.getItem('astrum.ads.token') || ''; } catch (e) { } }
+    return String(t || '').trim();
+  }
+  function adsSearch(q, signal) {
+    var token = adsToken();
     if (!token) {
       var ae = new Error('未配置 ADS Token');
-      ae.cls = { kind: 'auth', msg: '未配置 ADS Token', retryable: false };
+      ae.cls = { kind: 'auth', msg: '未配置 ADS Token', retryable: false, availability: AVAILABILITY.NOT_CONFIGURED };
       return Promise.reject(ae);
     }
     var eq = enQueryFor(q);
@@ -1917,8 +1974,7 @@
     });
   }
   function probeAds() {
-    var c = providerConf('ads');
-    if (!(c.token || c.key)) {
+    if (!adsToken()) {
       return Promise.resolve({ state: 'unavailable', ok: false, msg: '未配置 ADS Token' });
     }
     return probeByJSON('https://api.adsabs.harvard.edu/v1/search/query?q=*&rows=1', 8000);
@@ -2283,7 +2339,13 @@
               ae.cls = { kind: 'cancelled', msg: '已取消', retryable: false };
               throw ae;
             }
-            errors.push({ endpoint: ep.id, name: ep.name, query: q, kind: (e.cls && e.cls.kind) || 'unknown', msg: e.message });
+            var cls = (e.cls && e.cls.kind) ? e.cls : classifyError(e);
+            errors.push({
+              endpoint: ep.id, name: ep.name, query: q,
+              kind: cls.kind || 'unknown', msg: cls.msg || e.message,
+              status: cls.status || e.status || null,
+              availability: availabilityOf(e)
+            });
           });
         });
       }, Promise.resolve());
@@ -2309,8 +2371,12 @@
         var st = errs.length ? (onlyEmpty ? 'no_results' : 'failed') : (got ? 'healthy' : 'no_results');
         if (errs.some(function (x) { return x.kind === 'rate_limit'; })) st = 'rate_limited';
         else if (errs.some(function (x) { return x.kind === 'cooling'; })) st = 'cooling';
+        var availability = got ? AVAILABILITY.AVAILABLE
+          : (onlyEmpty ? AVAILABILITY.NO_RESULTS
+            : (errs.length ? (errs[0].availability || AVAILABILITY.HTTP_ERROR) : AVAILABILITY.NO_RESULTS));
         return {
           id: ep.id, name: ep.name, state: st, contributed: got,
+          availability: availability,
           ms: errs.length && errs[0].ms ? errs[0].ms : null,
           msg: errs.length ? errs[0].msg : (got ? '命中 ' + got + ' 条' : '无匹配结果')
         };
@@ -2855,6 +2921,9 @@
     cleanText: clean,
     health: healthReport,
     errorKinds: ERR_KIND,
+    availabilityOf: availabilityOf,
+    AVAILABILITY: AVAILABILITY,
+    parseArxivXml: parseArxivXml,
     classifyError: classifyError,
     clearSearchCache: function () {
       searchCache = {};

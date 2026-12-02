@@ -96,6 +96,9 @@ jobs:
       - name: P0-01 最终收口 p0-closure-test
         run: node tools/p0-closure-test.js
 
+      - name: P0-01 来源连通性 p0-source-connectivity-test
+        run: node tools/p0-source-connectivity-test.js
+
       - name: P0-03 Claim 真实性 p0-claims-origin-test
         run: node tools/p0-claims-origin-test.js
 
