@@ -100,18 +100,18 @@ ok('切题证据可入结论(eligible)',
   g0.relevance && (g0.relevance.level === 'direct' || g0.relevance.level === 'indirect') && g0.relevance.eligibleForConclusion === true,
   g0.relevance && g0.relevance.level);
 
-/* 13. rank 兜底：全部不达阈值时保留但降级、不参与结论 */
+/* 13. P0-01A：无合格来源时不得用兜底塞进正式证据面板 */
 var junk = [
   { title: 'Weather painting', excerpt: 'landscape art', sourceType: 'encyclopedia', url: 'https://example.org/a' },
   { title: 'Cooking pasta', excerpt: 'recipe steps', sourceType: 'encyclopedia', url: 'https://example.org/b' }
 ];
-var fb = R.rank(junk, { terms: ['哈勃', '张力'] });
-ok('兜底保留 2 条', fb.length === 2, String(fb.length));
-ok('兜底打标 low-relevance-fallback', (fb[0].flags || []).indexOf('low-relevance-fallback') >= 0);
-ok('兜底不参与结论',
-  fb[0].reliability && fb[0].reliability.relevance
-    ? fb[0].reliability.relevance.eligibleForConclusion === false && fb[0].reliability.relevance.level === 'weak'
-    : false);
+var diag = {};
+var fb = R.rank(junk, { terms: ['哈勃', '张力'], diag: diag });
+ok('无合格来源时证据集合为空', fb.length === 0, String(fb.length));
+ok('诊断记录保留被排除/无法确认的来源',
+  (diag.excluded || []).length + (diag.unknown || []).length === 2,
+  'excluded=' + (diag.excluded || []).length + ' unknown=' + (diag.unknown || []).length);
+ok('诊断给出空证据原因', !!diag.reason && diag.empty === true, diag.reason || 'none');
 
 console.log('\nRESULT ' + pass + '/' + (pass + fail));
 process.exit(fail ? 1 : 0);

@@ -333,13 +333,19 @@
       title: input.title || '',
       publishedAt: input.publishedAt || ''
     }));
+    var rel = input.relevance || (input.reliability && input.reliability.relevance) || null;
     var out = {
       evidenceId: evidenceId,
       sourceId: input.sourceId,
       sourceType: input.sourceType,
+      sourceKind: input.sourceKind || null,
       title: input.title || '',
       uri: uri,
+      url: uri,
+      claim: input.claim || '',
+      origin: input.origin || 'live_search',
       retrievedAt: retrievedAt,
+      timestamp: input.timestamp || retrievedAt,
       publishedAt: input.publishedAt == null ? null : input.publishedAt,
       content: input.content == null ? {} : input.content,
       contentLevel: input.contentLevel || (input.content && input.content.contentLevel) || '',
@@ -348,11 +354,100 @@
       provenance: input.provenance || {},
       abstractOnly: !!input.abstractOnly,
       reliability: input.reliability || null,
-      relevance: input.relevance || (input.reliability && input.reliability.relevance) || null,
+      relevance: rel,
+      relevanceStatus: input.relevanceStatus ||
+        (rel ? (rel.level === 'irrelevant' ? 'off-topic'
+          : rel.level === 'unknown' ? 'unknown'
+            : rel.level === 'weak' ? 'partial' : 'relevant') : 'unknown'),
+      eligibleForConclusion: input.eligibleForConclusion != null
+        ? !!input.eligibleForConclusion
+        : !!(rel && rel.eligibleForConclusion),
+      verificationStatus: null,
       verification: null
     };
     out.verification = normalizeVerification(input.verification, out, input.verifyOpts || null);
+    out.verificationStatus = out.verification.state;
     return out;
+  }
+
+  /* P0-01A：统一来源类型分类。
+   * 结合 URL/主机、标题、摘要与来源元数据判断，避免只凭单一路径。
+   * 返回：research_paper / astronomical_database / encyclopedia / disambiguation /
+   *       person / organization / software / entertainment / unknown */
+  var PAPER_HOST_RE = /(doi\.org|arxiv\.org|openalex\.org|semanticscholar\.org|crossref\.org|adsabs\.harvard\.edu|iopscience\.iop\.org|aanda\.org|nature\.com|science\.org|journals\.aps\.org|academic\.oup\.com|pnas\.org|springer|elsevier|wiley|tandfonline|iop\.org|mdpi\.com|joss\.theoj\.org|researchgate\.net)/i;
+  var DB_HOST_RE = /(simbad|vizier|cds\.unistra|nasa\.gov|adsabs|esa\.(?:int|com)|sdss\.org|gaia\.esa|exoplanet\.eu|ipac|caltech\.edu|noirlab|eso\.org|heasarc)/i;
+  var WIKI_HOST_RE = /(wikipedia\.org|wikidata\.org|baike\.baidu\.com|britannica\.com|wikiwand\.com)/i;
+  var DISAMBIG_RE = /(消歧义|消歧義|disambiguation|可以指|可能指|may refer to|refers to|can refer to|同名|may also refer to)/i;
+  var PERSON_RE = /(出生|生于|演員|演员|歌手|藝人|艺人|作曲家|導演|导演|政治人物|運動員|运动员|企業家|企业家|作家|主持人|\bborn\b|\bactor\b|\bactress\b|\bsinger\b|\bsongwriter\b|\bpolitician\b|\bfootballer\b|\bbasketball player\b|\bbusinessman\b|\bwriter\b)/i;
+  var ENTERTAINMENT_RE = /(歌曲|歌詞|歌词|專輯|专辑|電影|电影|遊戲|游戏|小說|小说|樂隊|乐队|電視劇|电视剧|動畫|动画|唱片|單曲|单曲|\bsong\b|\balbum\b|\bfilm\b|\bmovie\b|\bvideo\s*game\b|\bnovel\b|\bband\b|\bsingle\b|discography|\bentertainment\b)/i;
+  var SOFTWARE_RE = /(软件|軟體|應用程式|应用程序|\bsoftware\b|\bapp store\b|github\.com|gitlab\.com|sourceforge|download)/i;
+  var ORG_RE = /(公司|集团|集團|机构|機構|大学|大學|学院|學院|研究所|实验室|實驗室|\bcompany\b|\bcorporation\b|\binc\b|\bltd\b|\bllc\b|\borganization\b|\buniversity\b|\binstitute\b|\blaboratory\b|\bagency\b)/i;
+
+  function classifySourceKind(item) {
+    item = item || {};
+    var url = String(item.url || item.uri || '');
+    var host = hostOf(url) || String(item.host || '').toLowerCase();
+    var title = String(item.title || '');
+    var body = String(item.excerpt || item.snippet || item.abstract || '');
+    var text = title + ' ' + body;
+    var meta = item.extra || {};
+    var sourceType = String(item.sourceType || '').toLowerCase();
+    var doi = normDoi(item.doi);
+    var arxiv = normArxiv(item.arxivId || meta.arxivId || meta.arxiv);
+
+    /* 论文优先级最高：有 DOI/arXiv/论文来源或学术域名 */
+    if (sourceType === 'paper' || doi || arxiv || PAPER_HOST_RE.test(host) ||
+      /论文|期刊|journal|paper/i.test(String(meta.venue || item.venue || ''))) {
+      return 'research_paper';
+    }
+    if (sourceType === 'database' || sourceType === 'observation' || DB_HOST_RE.test(host)) {
+      return 'astronomical_database';
+    }
+    if (WIKI_HOST_RE.test(host)) {
+      if (DISAMBIG_RE.test(text) || /[（(]\s*消歧义\s*[）)]/i.test(title)) return 'disambiguation';
+      if (PERSON_RE.test(body) && !/(天文学|天文|astronom|galax|star|planet|black hole)/i.test(body)) return 'person';
+      return 'encyclopedia';
+    }
+    if (ENTERTAINMENT_RE.test(title) || ENTERTAINMENT_RE.test(body.slice(0, 120))) return 'entertainment';
+    if (SOFTWARE_RE.test(host) || SOFTWARE_RE.test(title) || SOFTWARE_RE.test(body.slice(0, 120))) return 'software';
+    if (ORG_RE.test(title) || ORG_RE.test(body) || ORG_RE.test(String(meta.publisher || ''))) return 'organization';
+    if (sourceType === 'encyclopedia') {
+      if (DISAMBIG_RE.test(text)) return 'disambiguation';
+      if (PERSON_RE.test(body) && !/(天文学|天文|astronom|galax|star|planet|black hole)/i.test(body)) return 'person';
+      return 'encyclopedia';
+    }
+    return 'unknown';
+  }
+
+  /* P0-01C：本地知识库来源 → 统一证据记录。
+   * 明确 origin=local_knowledge，核验状态默认 UNVERIFIED，不得伪装成实时检索。 */
+  function fromKnowledgeSource(src, meta) {
+    src = src || {};
+    meta = meta || {};
+    var title = String(src.n || src.title || '本地知识库条目');
+    var url = String(src.u || src.url || '');
+    var id = meta.evidenceId || ('LK-' + shortHash({ title: title, url: url, entry: meta.entryId || '' }, 10));
+    return makeEvidence({
+      evidenceId: id,
+      sourceId: meta.entryId ? ('kb_' + meta.entryId) : ('kb_' + title.slice(0, 24)),
+      sourceType: 'local_knowledge',
+      sourceKind: 'local_knowledge',
+      title: title,
+      uri: url,
+      claim: meta.claim || '',
+      origin: 'local_knowledge',
+      relevanceStatus: 'partial',
+      eligibleForConclusion: false,
+      trust: { level: 'medium', score: 0.5, basis: '本地知识库快照，未在本轮外部检索中核验' },
+      content: { excerpt: meta.claim || '', entryId: meta.entryId || '' },
+      provenance: { tool: 'knowledge-base', entryId: meta.entryId || '', localOnly: true },
+      verification: {
+        state: VERIFY_STATES.UNVERIFIED,
+        basis: '本地知识库来源，未完成本轮外部核验',
+        checkedAt: nowIso(),
+        checks: []
+      }
+    });
   }
 
   function trustForPaper(item) {
@@ -382,8 +477,10 @@
     return makeEvidence({
       sourceId: sourceId,
       sourceType: type,
+      sourceKind: classifySourceKind(item),
       title: item.title || '',
       uri: uri,
+      claim: item.excerpt || item.snippet || '',
       retrievedAt: meta.retrievedAt || nowIso(),
       publishedAt: item.date || null,
       abstractOnly: type === 'paper',
@@ -437,6 +534,9 @@
     return makeEvidence({
       sourceId: 'src_simbad',
       sourceType: 'database',
+      sourceKind: 'astronomical_database',
+      relevanceStatus: 'relevant',
+      eligibleForConclusion: true,
       title: info.id,
       uri: uri,
       retrievedAt: retrievedAt,
@@ -478,6 +578,9 @@
     return makeEvidence({
       sourceId: 'src_fits_' + fileHash,
       sourceType: 'observation',
+      sourceKind: 'observation',
+      relevanceStatus: 'relevant',
+      eligibleForConclusion: true,
       title: fileName,
       uri: 'local:' + fileName,
       retrievedAt: retrievedAt,
@@ -521,6 +624,9 @@
     return makeEvidence({
       sourceId: 'src_calc_' + (calc.method || 'kepler'),
       sourceType: 'calculation',
+      sourceKind: 'calculation',
+      relevanceStatus: 'relevant',
+      eligibleForConclusion: true,
       title: (meta.title || calc.method || '本地计算') + ' · ' + calc.target,
       uri: meta.uri || '',
       retrievedAt: retrievedAt,
@@ -599,6 +705,8 @@
   root.AstroEvidence = {
     make: makeEvidence,
     fromSourceItem: fromSourceItem,
+    fromKnowledgeSource: fromKnowledgeSource,
+    classifySourceKind: classifySourceKind,
     fromSimbad: fromSimbad,
     fromFits: fromFits,
     fromCalc: fromCalc,

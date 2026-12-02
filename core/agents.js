@@ -897,9 +897,14 @@
     a.trace.push(step('critic', '证据复核',
       checks.length + ' 项检查 · ' + (failed.length ? failed.length + ' 项未达标' : '全部通过') +
       ' · 门槛 ' + (gate === 'strict' ? '严格' : gate === 'open' ? '开放' : '均衡')));
+    /* P0-01B：独立证据充分性门禁。逻辑自洽 ≠ 证据充分。
+     * 旧 checks/verdict 保持不变，门禁结果单独写入 meta。 */
+    var eg = evidenceGate(a);
+    a.meta.evidenceGate = eg;
+    a.meta.evidenceStatus = eg.status;
     a.meta.review = {
       gate: gate, checks: checks, passed: failed.length === 0,
-      verdict: verdict, dimensions: dims, gaps: gaps
+      verdict: verdict, dimensions: dims, gaps: gaps, logicalConsistency: failed.length ? 'PARTIAL' : 'PASS', evidenceSufficiency: eg.status, evidenceGate: { status: eg.status, validEvidenceCount: eg.validEvidenceCount, reasons: eg.reasons }
     };
     a.sections.push({
       kind: 'review', title: '评审结论', gate: gate, passed: failed.length === 0,
@@ -909,6 +914,280 @@
           : '均衡门槛：常规问答标准。')
     });
     return a;
+  }
+
+  /* ================= 独立证据充分性门禁（P0-01B） =================
+   * 只描述「本次回答掌握多少合格外部证据」，与逻辑自洽分开。
+   * 不修改旧 checks/verdict，结果写入 meta.evidenceGate / meta.review.evidenceSufficiency。
+   */
+  function evidenceKindOf(it) {
+    if (!it) return 'unknown';
+    if (it.sourceKind) return it.sourceKind;
+    if (root.AstroEvidence && typeof root.AstroEvidence.classifySourceKind === 'function') {
+      return root.AstroEvidence.classifySourceKind(it);
+    }
+    if (it.sourceType === 'paper') return 'research_paper';
+    if (it.sourceType === 'database') return 'astronomical_database';
+    if (it.sourceType === 'encyclopedia') return 'encyclopedia';
+    return 'unknown';
+  }
+
+  function collectAnswerEvidence(a) {
+    var web = [], local = [];
+    ((a && a.sections) || []).forEach(function (s) {
+      if (!s) return;
+      if (s.kind === 'web' && Array.isArray(s.items)) {
+        s.items.forEach(function (it) { if (it) web.push(it); });
+      }
+      if (s.kind === 'evidence') {
+        if (Array.isArray(s.citations)) {
+          s.citations.forEach(function (c) { if (c) local.push(c); });
+        } else if (Array.isArray(s.sources)) {
+          s.sources.forEach(function (src, i) {
+            local.push({
+              evidenceId: 'LK-legacy-' + (i + 1),
+              sourceId: 'kb_legacy',
+              sourceKind: 'local_knowledge',
+              title: (src && (src.n || src.title)) || '本地知识库来源',
+              url: (src && (src.u || src.url)) || '',
+              relevanceStatus: 'partial',
+              verificationStatus: 'unverified',
+              origin: 'local_knowledge',
+              eligibleForConclusion: false
+            });
+          });
+        }
+      }
+    });
+    return { web: web, local: local };
+  }
+
+  /* P0-01C：把本地知识库 sources 统一成 evidenceRecord，并分配 evidenceId。
+   * 幂等：已有 citations 的章节不重复分配。 */
+  function attachKnowledgeCitations(a) {
+    if (!a) return [];
+    a.meta = a.meta || {};
+    var all = [];
+    var entryId = (a.meta && a.meta.target) || (a.targets && a.targets[0] && a.targets[0].item && a.targets[0].item.id) || '';
+    (a.sections || []).forEach(function (s, si) {
+      if (!s || s.kind !== 'evidence' || !Array.isArray(s.sources) || !s.sources.length) return;
+      if (Array.isArray(s.citations) && s.citations.length) { all = all.concat(s.citations); return; }
+      var claim = '';
+      if (Array.isArray(s.items) && s.items.length) {
+        claim = s.items.slice(0, 2).map(function (x) { return x.label + '：' + x.value; }).join('；');
+      } else if (s.para) claim = String(s.para).slice(0, 120);
+      var recs = s.sources.map(function (src, i) {
+        var eid = 'LK-' + (si + 1) + '-' + (i + 1);
+        var rec;
+        if (root.AstroEvidence && typeof root.AstroEvidence.fromKnowledgeSource === 'function') {
+          rec = root.AstroEvidence.fromKnowledgeSource(src, { entryId: entryId, claim: claim, evidenceId: eid });
+        } else {
+          rec = {
+            evidenceId: eid, sourceId: 'kb_' + (entryId || 'local'), sourceKind: 'local_knowledge',
+            title: (src && (src.n || src.title)) || '本地知识库来源', url: (src && (src.u || src.url)) || '',
+            claim: claim, relevanceStatus: 'partial', verificationStatus: 'unverified',
+            origin: 'local_knowledge', eligibleForConclusion: false
+          };
+        }
+        rec.claim = claim;
+        return rec;
+      });
+      s.citations = recs;
+      s.citeIds = recs.map(function (r) { return r.evidenceId; });
+      /* 兼容：这些字段仅供内部对账/渲染，不进入 sections 的序列化字节 */
+      try {
+        Object.defineProperty(s, 'citations', { value: recs, enumerable: false, writable: true, configurable: true });
+        Object.defineProperty(s, 'citeIds', { value: recs.map(function (r) { return r.evidenceId; }), enumerable: false, writable: true, configurable: true });
+      } catch (e) { /* 老环境保留普通字段 */ }
+      all = all.concat(recs);
+    });
+    a.meta.knowledgeCitations = all;
+    return all;
+  }
+
+  /* P0-01C：正文引用 ↔ 证据记录对账。失败时保留诊断并降低证据状态。 */
+  function reconcileCitations(a) {
+    if (!a) return null;
+    a.meta = a.meta || {};
+    var col = collectAnswerEvidence(a);
+    var ids = {}, duplicates = [];
+    function add(it) {
+      var id = it && (it.evidenceId || it.id);
+      if (!id) return;
+      if (ids[id]) { if (duplicates.indexOf(id) < 0) duplicates.push(id); return; }
+      ids[id] = it;
+    }
+    col.web.forEach(add);
+    col.local.forEach(add);
+
+    var bodyText = '', citeText = '';
+    (a.sections || []).forEach(function (s) {
+      if (!s) return;
+      if (s.kind === 'verdict') bodyText += ' ' + (s.head || '') + ' ' + (s.sub || '');
+      else if (s.kind === 'analysis') (s.paragraphs || []).forEach(function (p) { bodyText += ' ' + (p.text || ''); });
+      else if (s.kind === 'evidence') {
+        bodyText += ' ' + (s.para || '');
+        (s.items || []).forEach(function (it) { bodyText += ' ' + (it.label || '') + ' ' + (it.value || ''); });
+        (s.citeIds || []).forEach(function (id) { citeText += ' [' + id + ']'; });
+      }
+    });
+    var corpus = bodyText + citeText;
+    var refs = [], m, re = /\[(E\d+|LK[-\w]+)\]/g;
+    while ((m = re.exec(corpus)) !== null) {
+      if (refs.indexOf(m[1]) < 0) refs.push(m[1]);
+    }
+    var unknownRefs = refs.filter(function (id) { return !ids[id]; });
+    var rejectedCited = refs.filter(function (id) {
+      var r = ids[id];
+      return !!(r && (r.relevanceStatus === 'off-topic' || r.exclusionReason));
+    });
+    var unverifiedCitations = refs.filter(function (id) {
+      var r = ids[id];
+      return !!(r && (r.origin === 'local_knowledge' || r.verificationStatus === 'unverified'));
+    });
+    var orphanRecords = [];
+    if (refs.length) {
+      col.local.forEach(function (r) {
+        if (r.evidenceId && refs.indexOf(r.evidenceId) < 0) {
+          orphanRecords.push({ evidenceId: r.evidenceId, title: r.title, origin: r.origin || 'local_knowledge' });
+        }
+      });
+    }
+    /* 无来源的科研事实：正文出现「作者/机构 + 年份」但证据池无对应标题/链接 */
+    var recordText = col.web.concat(col.local).map(function (r) {
+      return (r.title || '') + ' ' + (r.url || '') + ' ' + (r.claim || '');
+    }).join(' ').toLowerCase();
+    var unsourcedFacts = [];
+    var claimRe = /(Riess|Freedman|Planck|SH0ES|CCHP|DESI|JWST|Hubble|BICEP|WMAP)\s*(?:et al\.?)?\s*[，,]?\s*((?:19|20)\d{2})/g;
+    while ((m = claimRe.exec(bodyText)) !== null) {
+      if (recordText.indexOf(m[1].toLowerCase()) < 0) {
+        if (unsourcedFacts.indexOf(m[0]) < 0) unsourcedFacts.push(m[0]);
+      }
+    }
+    var ok = !unknownRefs.length && !rejectedCited.length && !duplicates.length;
+    var audit = {
+      ok: ok,
+      totalRefs: refs.length,
+      refs: refs,
+      unknownRefs: unknownRefs,
+      rejectedCited: rejectedCited,
+      duplicateIds: duplicates,
+      orphanRecords: orphanRecords,
+      unverifiedCitations: unverifiedCitations,
+      unsourcedFacts: unsourcedFacts,
+      checkedAt: new Date().toISOString(),
+      note: ok
+        ? (refs.length ? '正文引用均能对应证据记录（本地知识库条目仍为未核验）。' : '正文未使用编号引用。')
+        : ('引用对账未通过：未知引用 ' + unknownRefs.length + ' · 引用已排除来源 ' + rejectedCited.length +
+          ' · 重复证据编号 ' + duplicates.length + '。已降低整体证据状态，不输出虚假自洽结论。')
+    };
+    a.meta.citationAudit = audit;
+    if (!ok && /^(VERIFIED|PARTIAL)$/.test(String(a.meta.evidenceStatus || ''))) {
+      a.meta.evidenceStatus = 'UNVERIFIED';
+      audit.downgraded = true;
+    }
+    return audit;
+  }
+
+  function evidenceGate(a, opts) {
+    opts = opts || {};
+    if (!a) return { status: 'NOT_APPLICABLE', applicable: false, reasons: ['无答案对象'] };
+    var intent = a.intent || 'unknown';
+    var researchIntent = /^(cosmos|knowledge-target|nova|event|intro-target|target)$/.test(intent);
+    var applicable = !!(opts.force || (a.meta && a.meta.research) || researchIntent);
+    var col = collectAnswerEvidence(a);
+    var web = col.web || [], local = col.local || [];
+    var webSections = (a.sections || []).filter(function (s) { return s && s.kind === 'web'; });
+    var diagSection = (a.sections || []).filter(function (s) { return s && s.kind === 'evidence-diagnostic'; })[0];
+    var diagCount = diagSection ? ((diagSection.excluded || []).length + (diagSection.unknown || []).length) : 0;
+    var diagUnknownCount = diagSection ? (diagSection.unknown || []).length : 0;
+    var diagOffTopicCount = diagSection ? (diagSection.excluded || []).length : 0;
+    /* 是否真的尝试过外部检索：有检索章节或诊断来源即算，避免把「检索失败」误判成「仅本地知识」 */
+    var externalAttempted = webSections.length > 0 || diagCount > 0;
+    var valid = [], aux = [], unknown = [], off = [];
+    web.forEach(function (it) {
+      var st = it.relevanceStatus || (it.relevance && it.relevance.level) || 'unknown';
+      if (st === 'irrelevant') st = 'off-topic';
+      if (st === 'direct' || st === 'indirect') st = 'relevant';
+      if (st === 'weak') st = 'partial';
+      var kind = evidenceKindOf(it);
+      if (st === 'off-topic') { off.push(it); return; }
+      if (st === 'unknown') { unknown.push(it); return; }
+      if (it.eligibleForConclusion && st === 'relevant' &&
+        (kind === 'research_paper' || kind === 'astronomical_database')) {
+        valid.push(it); return;
+      }
+      aux.push(it);
+    });
+    var integrity = a.meta && a.meta.citationAudit;
+    var citationIntegrity = integrity ? !!integrity.ok : null;
+
+    var div = {}, validSubs = {};
+    valid.forEach(function (it) {
+      var key = it.sourceId || it.host || it.title || '';
+      if (key) div[key] = 1;
+      if (it.subQuestion) validSubs[it.subQuestion] = 1;
+    });
+    var sourceDiversity = Object.keys(div).length;
+    var allSubs = {};
+    web.forEach(function (it) { if (it.subQuestion) allSubs[it.subQuestion] = 1; });
+    var declaredSubs = (a.meta && a.meta.research && a.meta.research.subQuestions) || 0;
+    var totalSubs = declaredSubs || Object.keys(allSubs).length;
+    var evidenceCoverage = totalSubs ? (Object.keys(validSubs).length / totalSubs) : (valid.length ? 1 : 0);
+    var localOnly = web.length === 0 && !externalAttempted && local.length > 0;
+    var wikiOnly = web.length > 0 && web.every(function (it) {
+      var k = evidenceKindOf(it);
+      return k === 'encyclopedia' || k === 'disambiguation' || k === 'person';
+    });
+
+    var status, reasons = [], missing = [];
+    if (!applicable) {
+      status = 'NOT_APPLICABLE';
+    } else if (valid.length === 0 && localOnly) {
+      status = 'PARTIAL';
+      reasons.push('仅有本地知识库来源（origin=local_knowledge，默认未核验），未完成外部检索核验');
+    } else if (valid.length === 0) {
+      status = 'EVIDENCE_INSUFFICIENT';
+      if (!web.length && !local.length) reasons.push('本轮没有可用的检索证据');
+      else if (web.length && unknown.length === web.length) reasons.push('所有外部来源切题度均为 unknown，未达到证据准入标准');
+      else if (wikiOnly) reasons.push('仅有维基/百科普通页面，不能单独支撑科研结论');
+      else reasons.push('没有合格的科研论文或天文数据库证据');
+    } else {
+      var sufficient = valid.length >= 2 && sourceDiversity >= 2 && evidenceCoverage >= 0.5;
+      status = sufficient ? 'VERIFIED' : 'PARTIAL';
+      reasons.push(sufficient
+        ? '存在多篇独立合格论文/数据库证据，且覆盖主要方面'
+        : '存在合格论文/数据库证据，但数量、来源独立性或覆盖范围仍不足');
+    }
+    if (status !== 'NOT_APPLICABLE') {
+      unknown.forEach(function (it) { missing.push((it.title || '未命名来源') + '（切题度 unknown）'); });
+      off.forEach(function (it) { missing.push((it.title || '未命名来源') + '（已排除）'); });
+      if (!web.length) missing.push('未获得外部论文/天文数据库来源');
+      if (local.length) reasons.push('本地知识库引用 ' + local.length + ' 条，核验状态 UNVERIFIED，只能支持部分结论');
+    }
+    if (citationIntegrity === false && /^(VERIFIED|PARTIAL)$/.test(status)) {
+      status = 'UNVERIFIED';
+      reasons.push('引用对账未通过，整体证据状态已下调');
+    }
+    var gate = {
+      status: status,
+      applicable: applicable,
+      logicalConsistency: a.meta && a.meta.review ? (a.meta.review.logicalConsistency || null) : null,
+      evidenceSufficiency: status,
+      validEvidenceCount: valid.length,
+      auxiliaryEvidenceCount: aux.length,
+      unknownEvidenceCount: unknown.length + diagUnknownCount,
+      offTopicEvidenceCount: off.length + diagOffTopicCount,
+      localKnowledgeCount: local.length,
+      sourceDiversity: sourceDiversity,
+      sourceAvailability: { external: web.length, local: local.length, any: web.length + local.length > 0 },
+      evidenceCoverage: Math.round(evidenceCoverage * 100) / 100,
+      citationIntegrity: citationIntegrity,
+      reasons: reasons,
+      missingSources: missing,
+      counts: { web: web.length, local: local.length }
+    };
+    return gate;
   }
 
   /* ================= Curator：多来源去重与合并 ================= */
@@ -933,6 +1212,9 @@
   }
   var CUSTOM = [];
   function finalize(a) {
+    /* P0-01C：先把本地知识库 sources 统一成 evidenceRecord，再做引用对账。 */
+    attachKnowledgeCitations(a);
+    reconcileCitations(a);
     a.trace.sort(function (x, y) {
       var ox = TRACE_ORDER[x.agent] || 8, oy = TRACE_ORDER[y.agent] || 8;
       return ox - oy;
@@ -2718,6 +3000,9 @@
     ephemFor: ephemFor, windowsWithin: windowsWithin,
     tzOf: tzOf, setMemory: setMemory, getMemory: getMemory, clearMemory: clearMemory, resolveByMemory: resolveByMemory, curate: curate,
     stats: stats,
+    evidenceGate: evidenceGate,
+    reconcileCitations: reconcileCitations,
+    attachKnowledgeCitations: attachKnowledgeCitations,
     version: '1.0.0'
   };
 })(typeof window !== 'undefined' ? window : globalThis);

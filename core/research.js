@@ -384,18 +384,134 @@
       /^10\.\d{4,9}\//.test(String(it.url || '').replace(/^https?:\/\/(dx\.)?doi\.org\//, '')));
   }
 
+  /* P0-01A：来源分类委托给 AstroEvidence，保证 research/evidence 两侧判定一致。
+   * 未加载 AstroEvidence 时才退回最小判定，绝不把所有未分类来源当成论文。 */
+  function sourceKindOf(it) {
+    if (root.AstroEvidence && typeof root.AstroEvidence.classifySourceKind === 'function') {
+      return root.AstroEvidence.classifySourceKind(it);
+    }
+    if (!it) return 'unknown';
+    if (it.sourceType === 'paper') return 'research_paper';
+    if (it.sourceType === 'database') return 'astronomical_database';
+    if (it.sourceType === 'encyclopedia') return 'encyclopedia';
+    return 'unknown';
+  }
+
+  /* 来源准入判定：把「领域信号 + 问题词覆盖 + 来源类型」合成明确状态。
+   *   relevant  可参与结论（论文/数据库，且主题匹配）
+   *   partial   只能作为辅助线索（百科普通页、未分类来源）
+   *   unknown   信号不足，不得计入有效科研证据
+   *   off-topic 明确无关，排除出证据集合
+   * unknown 不会被自动放行，这是 P0-01A 的核心修复点。 */
+  function assessItem(it, score, rel, termsLen, entity, question) {
+    var astro = score.astro;
+    var astroTitle = ASTRO_RE.test(String(it.title || ''));
+    var astroCtx = astro > 0 || astroTitle;
+    var cov = score.reliability.termCoverage;
+    var kind = it.sourceKind;
+    /* 未加载 AstroEvidence 时用词项覆盖度做最小回退，保证不因缺模块崩溃；
+     * 这类回退仍受下方来源类型约束，不会把 unknown 放行。 */
+    if (!rel) {
+      rel = {
+        level: cov >= 0.35 ? 'direct' : (cov >= 0.18 ? 'indirect' : (cov > 0 ? 'weak' : 'unknown')),
+        conclusionSupport: 'unknown'
+      };
+    }
+    var status = 'unknown';
+    var eligible = false;
+    var reason = '';
+    var excluded = false;
+
+    function offTopic(why) { status = 'off-topic'; reason = why; eligible = false; excluded = true; }
+
+    if (kind === 'disambiguation') {
+      offTopic('消歧义页：同一词条指向多个对象，不能作为科研证据');
+    } else if (kind === 'person') {
+      var isSubject = !!(entity && String(it.title || '').indexOf(entity) >= 0);
+      status = 'off-topic';
+      eligible = false;
+      excluded = true;
+      reason = isSubject
+        ? '人物页：任务对象本人，但人物条目不能自动作为科研事实证据'
+        : '人物页（同名人物），与科研问题无关';
+    } else if (kind === 'entertainment' || kind === 'software') {
+      offTopic(kind === 'software' ? '软件页面，与科研问题无关' : '娱乐类来源（歌曲/影视/游戏等），与科研问题无关');
+    } else if (kind === 'organization') {
+      if (!astroCtx) offTopic('机构/公司页面且无天文内容，判为无关');
+      else { status = cov > 0 ? 'partial' : 'unknown'; reason = '机构页面：仅作背景线索，不单独支撑科研结论'; }
+    } else if (kind === 'research_paper' || kind === 'astronomical_database') {
+      if (astro < 0) offTopic('学术来源但主题明显偏离天文/科研问题');
+      else if (!termsLen) {
+        /* 无查询词：使用可确定的天文上下文信号，而不是无条件放行 */
+        if (astroCtx) { status = 'relevant'; eligible = true; reason = '无查询词，依据天文上下文信号判定为相关'; }
+        else { status = 'unknown'; reason = '无查询词且无天文上下文信号，无法确认相关性'; }
+      } else if (rel.level === 'direct' || rel.level === 'indirect') {
+        status = 'relevant'; eligible = true;
+        reason = '论文/数据库来源，主题与问题匹配（覆盖 ' + Math.round(cov * 100) + '%）';
+      } else if (rel.level === 'irrelevant') {
+        offTopic('论文/数据库来源但主题与问题明显不符');
+      } else {
+        status = cov > 0 ? 'partial' : 'unknown';
+        reason = cov > 0 ? '论文/数据库来源，但问题匹配不足，仅作辅助' : '论文/数据库来源，但无法确认与问题相关';
+      }
+    } else if (kind === 'encyclopedia') {
+      /* Wikipedia 普通主题页：允许作为发现线索，但不能单独支撑科研结论 */
+      if (astro < 0) offTopic('百科页面但正文为歌曲/影视等无关内容');
+      else if (rel.level === 'irrelevant') offTopic('百科页面主题与问题不符');
+      else if (!termsLen) {
+        if (astroCtx) { status = 'partial'; reason = '百科普通主题页：无查询词，仅作发现线索，不单独支撑结论'; }
+        else { status = 'unknown'; reason = '百科普通主题页且无上下文信号，无法确认相关性'; }
+      } else if (rel.level === 'direct' || rel.level === 'indirect' || (rel.level === 'weak' && cov > 0)) {
+        status = 'partial';
+        reason = '百科普通主题页：仅作发现线索，不能单独支撑科研结论';
+      } else {
+        status = 'unknown'; reason = '百科普通主题页，但问题匹配不足';
+      }
+    } else {
+      if (astro < 0) offTopic('来源类型无法分类且正文明显非天文内容');
+      else if (rel.level === 'direct' || rel.level === 'indirect') {
+        status = 'partial'; reason = '来源类型未分类，仅作辅助线索';
+      } else {
+        status = 'unknown'; reason = '来源类型与相关性均无法确认';
+      }
+    }
+
+    it.relevanceStatus = status;
+    it.eligibleForConclusion = eligible;
+    it.exclusionReason = excluded ? reason : '';
+    if (rel) {
+      rel.relevanceStatus = status;
+      rel.eligibleForConclusion = eligible;
+      rel.reason = reason;
+      rel.level = status === 'relevant' ? 'direct' : (status === 'partial' ? 'indirect' : (status === 'off-topic' ? 'irrelevant' : 'unknown'));
+      rel.status = status === 'unknown' ? 'unknown' : 'rule';
+      it.relevance = rel;
+    }
+    return { status: status, eligible: eligible, excluded: excluded, reason: reason };
+  }
+
   function rank(items, opts) {
     opts = opts || {};
     var wantTypes = opts.types || null;
     var terms = opts.terms || [];
     var byDate = !!opts.byDate;
+    var entity = String(opts.entity || '');
+    var question = String(opts.question || '');
+    var diag = opts.diag || null;
+    if (diag && !diag.excluded) {
+      diag.excluded = [];
+      diag.unknown = [];
+      diag.counts = { total: 0, relevant: 0, partial: 0, unknown: 0, offTopic: 0 };
+    }
     items.forEach(function (it) {
       var r = scoreOf(it, wantTypes, terms);
       it.reliability = r.reliability;
       it._score = r.score;
+      it.sourceKind = sourceKindOf(it);
       /* P0-01：来源切题度统一评价（存在 AstroEvidence 时计算；否则保持 null，绝不伪造分数） */
+      var rel = null;
       if (root.AstroEvidence && root.AstroEvidence.relevanceOf) {
-        var rel = root.AstroEvidence.relevanceOf({
+        rel = root.AstroEvidence.relevanceOf({
           termCoverage: r.reliability.termCoverage,
           topicFit: r.astro > 0 ? 'relevant' : (r.astro < 0 ? 'irrelevant' : 'unknown'),
           abstractOnly: !!it.abstractOnly,
@@ -410,6 +526,26 @@
       if (!it.date) it.flags.push('no-date');
       if (it.sourceType === 'paper' && !hasId(it)) it.flags.push('no-paper-id');
       if (it.sourceType === 'paper' && (it.excerpt || '').length < 80) it.flags.push('abstract-only');
+      /* P0-01A：统一准入状态，写回 item 供证据面板/门禁共用 */
+      var verdict = assessItem(it, r, rel, terms.length, entity, question);
+      if (diag) {
+        diag.counts.total++;
+        if (verdict.status === 'relevant') diag.counts.relevant++;
+        else if (verdict.status === 'partial') diag.counts.partial++;
+        else if (verdict.status === 'off-topic') diag.counts.offTopic++;
+        else diag.counts.unknown++;
+        if (verdict.excluded) {
+          diag.excluded.push({
+            title: it.title || '', url: it.url || '', sourceKind: it.sourceKind,
+            relevanceStatus: verdict.status, reason: verdict.reason
+          });
+        } else if (verdict.status === 'unknown') {
+          diag.unknown.push({
+            title: it.title || '', url: it.url || '', sourceKind: it.sourceKind,
+            reason: verdict.reason
+          });
+        }
+      }
     });
     items.sort(function (a, b) {
       if (byDate) {
@@ -421,47 +557,32 @@
       }
       return b._score - a._score;
     });
-    /* 相关性不足的直接剔除，而不是「没命中就全放行」。
-     * 只按词项覆盖率判定：类型匹配不能单独作为保留理由，
-     * 否则任何一篇论文都能混进来（审计里 P1-6 的根因）。
-     * 另外剔除明显的非天文条目（同名歌曲/电影等）。 */
-    var minCov = opts.minCoverage == null ? 0.18 : opts.minCoverage;
-    var withId = items.filter(function (it) { return it.sourceType === 'paper' && hasId(it); }).length;
-    var kept = items.filter(function (it) {
-      /* 领域明显不符：标题就是歌曲/专辑/电影且无天文信号 */
-      if (it.reliability && it.reliability.astroFit === 'off-topic') {
-        it.flags = (it.flags || []).concat(['off-topic']);
-        return false;
+    /* P0-01A：只保留 relevant/partial。
+     * unknown 不计入有效证据，off-topic 直接排除；
+     * 不再使用 items.slice(0,2) 把不合格来源塞进正式证据面板。 */
+    var kept = [];
+    items.forEach(function (it) {
+      if (it.relevanceStatus === 'relevant' || it.relevanceStatus === 'partial') {
+        kept.push(it);
+        return;
       }
-      /* 至少已有 2 篇带 DOI/arXiv 的论文时，元数据缺失的论文不进入结论；
-       * 这类记录无法核对作者、年份与原文，容易把非学术文章当成研究证据。 */
-      if (withId >= 2 && it.sourceType === 'paper' && !hasId(it)) {
-        it.flags = (it.flags || []).concat(['low-credibility']);
-        return false;
-      }
-      if (!terms.length) return true;
-      return it.reliability.termCoverage >= minCov;
-    });
-    /* 全军覆没时保留前 2 条，避免「有结果却一条不显示」；
-     * 但必须降级为不参与结论（P0-01：低相关证据限制参与结论），并打标。 */
-    if (kept.length) return kept;
-    var fallback = items.slice(0, 2);
-    fallback.forEach(function (it) {
-      it.flags = (it.flags || []).concat(['low-relevance-fallback']);
-      ['relevance'].forEach(function (k) {
-        if (it[k]) {
-          it[k].level = 'weak';
-          it[k].eligibleForConclusion = false;
-          it[k].reason = '回退展示：未达切题阈值，不参与结论';
-        }
-      });
-      if (it.reliability && it.reliability.relevance) {
-        it.reliability.relevance.level = 'weak';
-        it.reliability.relevance.eligibleForConclusion = false;
-        it.reliability.relevance.reason = '回退展示：未达切题阈值，不参与结论';
+      if (it.relevanceStatus !== 'off-topic') {
+        it.flags = (it.flags || []).concat(['low-relevance-fallback']);
       }
     });
-    return fallback;
+    if (diag) {
+      diag.kept = kept.length;
+      diag.empty = kept.length === 0;
+      diag.eligibleCount = kept.filter(function (it) { return it.eligibleForConclusion; }).length;
+      diag.auxCount = kept.length - diag.eligibleCount;
+      diag.reason = kept.length
+        ? ''
+        : (items.length
+          ? '本轮来源均未达到科研证据准入标准（相关 ' + diag.counts.relevant + ' · 辅助 ' + diag.counts.partial +
+            ' · 无法确认 ' + diag.counts.unknown + ' · 无关 ' + diag.counts.offTopic + '）'
+          : '本轮未取得任何检索结果');
+    }
+    return kept;
   }
 
   /* ============================================================
@@ -675,6 +796,7 @@
       conflicts: [],
       citations: null,
       terms: TERMS,
+      entity: opts.entityName || '',
       /* Scholar 智能体的配置：证据门槛与展示深度，由 synthesize/toSections 消费 */
       scholar: opts.scholar || null,
       ms: 0
@@ -737,7 +859,10 @@
         });
 
         /* 覆盖度：哪些子问题已有证据 */
-        var ranked = rank(dd, { types: p.types, terms: TERMS, byDate: p.byDate });
+        var ranked = rank(dd, {
+          types: p.types, terms: TERMS, byDate: p.byDate,
+          question: rec.question, entity: rec.entity
+        });
         ranked.forEach(function (it) {
           var ok = it.reliability && (
             it.reliability.termCoverage >= 0.2 ||
@@ -799,17 +924,30 @@
   /* 收尾：去重、排序、编号、冲突检测、引用核验数据 */
   function finish(rec) {
     var raw = rec._items || [];
+    var diag = {};
     var ranked = rec.plan.skip ? [] : rank(dedupe(raw), {
       types: rec.plan.types,
       terms: rec.terms || termsOf(rec.question),
-      byDate: rec.plan.byDate
+      byDate: rec.plan.byDate,
+      question: rec.question,
+      entity: rec.entity || '',
+      diag: diag
     });
-    /* 编号 */
+    /* 编号与统一证据字段（P0-01C：正文引用与证据面板使用同一 evidenceId） */
     ranked.forEach(function (it, i) {
       it.id = 'E' + (i + 1);
+      it.evidenceId = it.id;
+      it.origin = 'live_search';
+      it.timestamp = it.retrievedAt || new Date().toISOString();
+      it.verificationStatus = (it.verification && it.verification.state) || 'unverified';
+      /* local 知识/星表数据可能有自己的核验状态，缺失时不能写成已核验 */
       it.status = statusOf(it);
     });
     rec.evidence = ranked;
+    rec.evidenceDiagnostics = diag;
+    rec.evidenceStatus = ranked.length
+      ? (diag.eligibleCount > 0 ? 'HAS_VALID_EVIDENCE' : 'AUXILIARY_ONLY')
+      : 'EVIDENCE_INSUFFICIENT';
     rec.conflicts = detectConflicts(ranked);
     /* 覆盖度总结 */
     var cov = {};
@@ -1179,14 +1317,16 @@
 
     var ev = rec.evidence || [];
     if (!ev.length) {
+      var d0 = rec.evidenceDiagnostics || {};
       secs.push({
         kind: 'web', title: '检索结果',
-        degraded: true, items: [],
+        degraded: true, items: [], evidenceStatus: rec.evidenceStatus || 'EVIDENCE_INSUFFICIENT',
         note: rec.errors && rec.errors.length
           ? '未取得可用结果：' + summarizeErrors(rec.errors)
-          : '本轮未检索到相关资料。结论仅依据本地知识库与星历。',
+          : ('本轮未检索到可用科研证据。' + (d0.reason ? d0.reason + '。' : '') + '结论仅依据本地知识库与星历。'),
         research: { stopReason: rec.stopReason, calls: rec.calls || 0 }
       });
+      pushDiagnosticSection(secs, rec);
       return secs;
     }
 
@@ -1209,6 +1349,7 @@
         title: '检索证据 · ' + g.label,
         provider: providerLine(rec),
         ms: rec.ms,
+        evidenceStatus: rec.evidenceStatus || '',
         items: g.items.map(toViewItem),
         research: {
           subQuestion: g.id,
@@ -1235,7 +1376,25 @@
       });
     }
 
+    /* P0-01A：诊断区。被排除/无法确认的来源不进入正式证据面板，
+     * 但必须留下原因，不能静默丢弃。 */
+    pushDiagnosticSection(secs, rec);
+
     return secs;
+  }
+
+  function pushDiagnosticSection(secs, rec) {
+    var d = rec.evidenceDiagnostics;
+    if (!d || (!(d.excluded || []).length && !(d.unknown || []).length)) return;
+    secs.push({
+      kind: 'evidence-diagnostic',
+      title: '来源诊断',
+      evidenceStatus: rec.evidenceStatus || '',
+      counts: d.counts || {},
+      excluded: (d.excluded || []).slice(0, 8),
+      unknown: (d.unknown || []).slice(0, 8),
+      note: d.reason || '部分来源未达到科研证据准入标准，已与正式证据分离。'
+    });
   }
 
   function familyLabel(f) {
@@ -1245,6 +1404,10 @@
   function toViewItem(it) {
     return {
       id: it.id,
+      evidenceId: it.evidenceId || it.id,
+      sourceId: it.sourceId || it.host || it.endpoint || '',
+      sourceKind: it.sourceKind || '',
+      claim: String(it.excerpt || it.snippet || '').slice(0, 300),
       title: it.title,
       snippet: it.snippet,
       excerpt: it.excerpt || it.snippet,
@@ -1260,6 +1423,12 @@
       uncertainty: it.uncertainty || '',
       subQuestion: it.subQuestion,
       status: it.status,
+      relevanceStatus: it.relevanceStatus || 'unknown',
+      eligibleForConclusion: !!it.eligibleForConclusion,
+      exclusionReason: it.exclusionReason || '',
+      origin: it.origin || 'live_search',
+      verificationStatus: it.verificationStatus || 'unverified',
+      timestamp: it.timestamp || '',
       flags: it.flags || [],
       reliability: it.reliability || {},
       extra: it.extra || {}
@@ -1386,6 +1555,7 @@
     candidatesFromAnswer: candidatesFromAnswer,
     dedupe: dedupe,
     rank: rank,
+    classifySourceKind: sourceKindOf,
     termsOf: termsOf,
     questionTerms: questionTerms,
     coverage: coverage,

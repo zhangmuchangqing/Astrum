@@ -1498,7 +1498,9 @@
         wrap.appendChild(p);
       }
       if (s.sources && s.sources.length) {
-        wrap.appendChild(el('div', 'sec-note', '来源：' + s.sources.map(function (x) { return esc(x.n); }).join(' · ')));
+        wrap.appendChild(el('div', 'sec-note', '来源：' + s.sources.map(function (x) { return esc(x.n); }).join(' · ') +
+          ((s.citeIds && s.citeIds.length) ? ' · 引用 ' + s.citeIds.join('、') : '') +
+          '（本地知识库 · 未核验，不能替代外部文献）'));
       }
     } else if (s.kind === 'gap') {
       /* 失败态专用：三行说明，不用标题、不用卡片、不用科普表述框。
@@ -1598,8 +1600,12 @@
       /* 评审属流程元数据：默认折叠，只留「通过 / 有缺口」的结论 */
       wrap.innerHTML = '<details class="review-fold"><summary>' +
         esc(tn(s.title || '评审结论')) +
-        '<span class="st ' + (s.passed ? 'st-established' : 'st-emerging') + '">' +
-        (s.passed ? '证据自洽' : '存在缺口') + '</span></summary></details>';
+        '<span class="st ' + ((s.evidenceStatus === 'VERIFIED' || (!s.evidenceStatus && s.passed)) ? 'st-established' : 'st-emerging') + '">' +
+        (s.evidenceStatus === 'VERIFIED' ? '逻辑自洽 · 证据充分'
+          : s.evidenceStatus === 'PARTIAL' ? '逻辑自洽 · 证据有限'
+            : s.evidenceStatus === 'UNVERIFIED' ? '证据未核验'
+              : s.evidenceStatus === 'EVIDENCE_INSUFFICIENT' ? '证据不足'
+                : (s.passed ? '逻辑自洽' : '存在缺口')) + '</span></summary></details>';
       var rvd = wrap.querySelector('.review-fold');
       var rv = el('div', 'review');
       (s.checks || []).forEach(function (c) {
@@ -1608,6 +1614,36 @@
         rv.appendChild(row);
       });
       rvd.appendChild(rv);
+      /* P0-01B：逻辑自洽与证据充分性分开显示，不再把逻辑通过写成证据自洽。 */
+      var eg = s.evidenceGate || null;
+      if (eg) {
+        var gwrap = el('div', 'review');
+        var lc = el('div', 'rv-row' + (s.logicalConsistency === 'PASS' ? '' : ' bad'));
+        lc.innerHTML = '<span class="ic">' + (s.logicalConsistency === 'PASS' ? '✓' : '!') + '</span>' +
+          '<span class="k">逻辑自洽</span><span class="v">' + esc(tn(s.logicalConsistency === 'PASS' ? '通过' : '存在缺口')) + '</span>';
+        gwrap.appendChild(lc);
+        var es = el('div', 'rv-row' + (eg.status === 'VERIFIED' ? '' : ' bad'));
+        es.innerHTML = '<span class="ic">' + (eg.status === 'VERIFIED' ? '✓' : '!') + '</span>' +
+          '<span class="k">证据充分性</span><span class="v">' + esc(tn(eg.status || '未评估')) + '</span>';
+        gwrap.appendChild(es);
+        var cnt = el('div', 'rv-row');
+        cnt.innerHTML = '<span class="ic">·</span><span class="k">来源统计</span><span class="v">' +
+          esc('合格 ' + (eg.validEvidenceCount || 0) + ' · 辅助 ' + (eg.auxiliaryEvidenceCount || 0) +
+            ' · unknown ' + (eg.unknownEvidenceCount || 0) + ' · 排除 ' + (eg.offTopicEvidenceCount || 0)) + '</span>';
+        gwrap.appendChild(cnt);
+        (eg.reasons || []).forEach(function (r) {
+          var row = el('div', 'rv-row bad');
+          row.innerHTML = '<span class="ic">!</span><span class="k">证据说明</span><span class="v">' + esc(tn(r)) + '</span>';
+          gwrap.appendChild(row);
+        });
+        if ((eg.missingSources || []).length) {
+          var ms = el('div', 'rv-row bad');
+          ms.innerHTML = '<span class="ic">!</span><span class="k">缺失来源</span><span class="v">' +
+            esc(eg.missingSources.slice(0, 6).join('、')) + '</span>';
+          gwrap.appendChild(ms);
+        }
+        rvd.appendChild(gwrap);
+      }
       if (s.note) rvd.appendChild(el('div', 'sec-note', esc(tn(s.note))));
     } else if (s.kind === 'model') {
       var src = s.source;
@@ -1789,11 +1825,14 @@
         if (it.sourceType) meta2.push(SOURCE_TYPE_LABEL[it.sourceType] || it.sourceType);
         if (it.host) meta2.push(it.host);
         if (it.date) meta2.push('发表 ' + String(it.date).slice(0, 10));
+        if (it.sourceKind) meta2.push('类型 ' + it.sourceKind);
+        if (it.relevanceStatus) meta2.push('切题 ' + it.relevanceStatus);
         var metaHtml = meta2.length ? '<div class="wm">' + esc(meta2.join(' · ')) + '</div>' : '';
         /* 状态徽标：待核验必须显式标出 */
         var badge = '';
         if (it.status === 'pending') badge = '<span class="ev-badge pending">' + esc(tn('待核验')) + '</span>';
         else if (it.status === 'supported') badge = '<span class="ev-badge ok">' + esc(tn('可溯源')) + '</span>';
+        if (it.eligibleForConclusion === false) badge += '<span class="ev-badge weak">' + esc(tn('辅助证据 · 不参与结论')) + '</span>';
         if (it.flags && it.flags.length) {
           var fmap = { 'no-url': '无链接', 'no-date': '无时间', 'abstract-only': '仅摘要' };
           var ftxt = it.flags.map(function (f) { return fmap[f] || f; }).join('/');
@@ -1829,6 +1868,42 @@
         list.appendChild(row);
       });
       wrap.appendChild(list);
+    } else if (s.kind === 'evidence-gate') {
+      wrap.className = 'sec sec-evidence-gate';
+      var g0 = s.gate || {};
+      wrap.innerHTML = '<div class="sec-title">' + esc(s.title || '证据充分性') +
+        '<span class="st ' + (g0.status === 'VERIFIED' ? 'st-established' : 'st-emerging') + '">' +
+        esc(tn(g0.status || '未评估')) + '</span></div>';
+      var gt = el('div', 'kv kv-meta');
+      [['合格证据', g0.validEvidenceCount], ['辅助证据', g0.auxiliaryEvidenceCount],
+       ['无法确认', g0.unknownEvidenceCount], ['已排除', g0.offTopicEvidenceCount],
+       ['来源独立性', g0.sourceDiversity], ['覆盖范围', g0.evidenceCoverage]].forEach(function (p) {
+        gt.appendChild(el('div', 'k', esc(p[0])));
+        gt.appendChild(el('div', 'v', String(p[1] == null ? 0 : p[1])));
+      });
+      wrap.appendChild(gt);
+      (g0.reasons || []).forEach(function (r) { wrap.appendChild(el('div', 'sec-note', esc(tn(r)))); });
+    } else if (s.kind === 'evidence-diagnostic') {
+      wrap.className = 'sec sec-evidence-diagnostic';
+      wrap.innerHTML = '<div class="sec-title">' + esc(s.title || '来源诊断') +
+        (s.evidenceStatus ? '<span class="st st-emerging">' + esc(tn(s.evidenceStatus)) + '</span>' : '') + '</div>';
+      if (s.note) wrap.appendChild(el('div', 'sec-note', esc(tn(s.note))));
+      var dbox = el('div', 'rows');
+      (s.excluded || []).forEach(function (x) {
+        var row = el('div', 'row-item');
+        row.innerHTML = '<div class="top"><span class="n">' + esc(x.title || '未命名来源') +
+          '</span><span class="mt">' + esc((x.sourceKind || 'unknown') + ' · 已排除') + '</span></div>' +
+          '<div class="tx">' + esc(tn(x.reason || '')) + '</div>';
+        dbox.appendChild(row);
+      });
+      (s.unknown || []).forEach(function (x) {
+        var row = el('div', 'row-item');
+        row.innerHTML = '<div class="top"><span class="n">' + esc(x.title || '未命名来源') +
+          '</span><span class="mt">' + esc((x.sourceKind || 'unknown') + ' · unknown') + '</span></div>' +
+          '<div class="tx">' + esc(tn(x.reason || '')) + '</div>';
+        dbox.appendChild(row);
+      });
+      wrap.appendChild(dbox);
     } else if (s.kind === 'conflict') {
       wrap.className = 'sec sec-conflict';
       wrap.innerHTML = '<div class="sec-title">' + esc(s.title || '来源之间的数值差异') +
@@ -2050,7 +2125,7 @@
   }
 
   /* 核对层：证据概览 / 检索证据 / 引用核验 / 冲突 收进同一个折叠条 */
-  var VERIFY_KINDS = { synthesis: 1, web: 1, citation: 1, conflict: 1 };
+  var VERIFY_KINDS = { synthesis: 1, web: 1, citation: 1, conflict: 1, 'evidence-diagnostic': 1 };
   function renderVerifyStrip(list) {
     /* 空章节不生成折叠条：失败态里出现一个光秃秃的「核对」只会添乱 */
     list = (list || []).filter(function (s) {
@@ -2452,6 +2527,19 @@
       ans.meta.tier = window.AstroRuntime.classify(ans).key;
       CURRENT_TIER = ans.meta.tier;
     }
+    /* P0-01B：把证据门禁结果挂到评审章节（非枚举，避免改变既有 sections 契约）。 */
+    (ans.sections || []).forEach(function (s) {
+      if (s && s.kind === 'review' && !s.evidenceGate && ans.meta && ans.meta.evidenceGate) {
+        try {
+          Object.defineProperty(s, 'evidenceGate', { value: ans.meta.evidenceGate, enumerable: false, configurable: true });
+          Object.defineProperty(s, 'evidenceStatus', { value: ans.meta.evidenceGate.status, enumerable: false, configurable: true });
+          Object.defineProperty(s, 'logicalConsistency', {
+            value: (ans.meta.review && ans.meta.review.logicalConsistency) || null,
+            enumerable: false, configurable: true
+          });
+        } catch (e) { /* 非关键展示信息 */ }
+      }
+    });
     var msg = el('div', 'msg bot');
     var card = el('div', 'answer answer-doc');
     rememberTurn(ans);
@@ -3733,6 +3821,28 @@
     for (var i = block.length - 1; i >= 0; i--) {
       ans.sections.splice(at, 0, block[i]);
     }
+
+    /* P0-01C：统一本地知识来源为 evidenceRecord，并执行引用对账 + 独立证据门禁。 */
+    try {
+      ans.meta = ans.meta || {};
+      ans.meta.research = ans.meta.research || {};
+      ans.meta.research.subQuestions = ((rec.plan && rec.plan.subs) || []).length;
+      if (AC && typeof AC.attachKnowledgeCitations === 'function') AC.attachKnowledgeCitations(ans);
+      if (AC && typeof AC.reconcileCitations === 'function') AC.reconcileCitations(ans);
+      if (AC && typeof AC.evidenceGate === 'function') {
+        var eg = AC.evidenceGate(ans);
+        ans.meta.evidenceGate = eg;
+        ans.meta.evidenceStatus = eg.status;
+        (ans.sections || []).forEach(function (s) {
+          if (s && s.kind === 'review') {
+            try {
+              Object.defineProperty(s, 'evidenceStatus', { value: eg.status, enumerable: false, configurable: true });
+              Object.defineProperty(s, 'evidenceGate', { value: eg, enumerable: false, configurable: true });
+            } catch (e2) { /* 非关键展示信息 */ }
+          }
+        });
+      }
+    } catch (e) { /* 门禁失败不阻断渲染，但绝不伪造成通过 */ }
 
     /* 4) 元信息与追踪 */
     ans.meta.research = {
