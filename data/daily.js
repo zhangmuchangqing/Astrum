@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-01",
-    "generatedAt": "2026-12-01T22:08:22.478Z",
+    "generatedAt": "2026-12-02T22:28:03.080Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -9259,7 +9259,7 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-01T22:08:22.478Z",
+      "lastAttemptAt": "2026-12-02T22:28:03.080Z",
       "lastSuccessAt": "2026-12-01T22:08:22.478Z",
       "newPapers": 0,
       "updatedPapers": 0,
@@ -9303,9 +9303,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": true,
-      "partial": true,
-      "status": "partial"
+      "ok": null,
+      "partial": null,
+      "status": "running"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
