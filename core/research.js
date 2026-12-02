@@ -403,11 +403,20 @@
    *   unknown   信号不足，不得计入有效科研证据
    *   off-topic 明确无关，排除出证据集合
    * unknown 不会被自动放行，这是 P0-01A 的核心修复点。 */
-  function assessItem(it, score, rel, termsLen, entity, question) {
+  function assessItem(it, score, rel, terms, entity, question) {
+    terms = terms || [];
+    var termsLen = terms.length;
     var astro = score.astro;
     var astroTitle = ASTRO_RE.test(String(it.title || ''));
     var astroCtx = astro > 0 || astroTitle;
     var cov = score.reliability.termCoverage;
+    /* 中英跨语言匹配：中文问句 + 英文论文标题时，中文词项覆盖率必然偏低；
+     * 用实体英文词（如 hubble/tension）命中且具天文上下文作为补充信号，
+     * 不能因此绕过来源类型或天文领域约束。 */
+    var hay = (String(it.title || '') + ' ' + String(it.excerpt || it.snippet || it.abstract || '')).toLowerCase();
+    var englishTerms = terms.filter(function (t) { return /^[a-z][a-z0-9\-]{2,}$/i.test(t); });
+    var englishHit = englishTerms.some(function (t) { return hay.indexOf(t.toLowerCase()) >= 0; });
+    var crossLang = !!(englishHit && astroCtx && !/[\u4e00-\u9fa5]/.test(String(it.title || '')));
     var kind = it.sourceKind;
     /* 未加载 AstroEvidence 时用词项覆盖度做最小回退，保证不因缺模块崩溃；
      * 这类回退仍受下方来源类型约束，不会把 unknown 放行。 */
@@ -445,6 +454,9 @@
         /* 无查询词：使用可确定的天文上下文信号，而不是无条件放行 */
         if (astroCtx) { status = 'relevant'; eligible = true; reason = '无查询词，依据天文上下文信号判定为相关'; }
         else { status = 'unknown'; reason = '无查询词且无天文上下文信号，无法确认相关性'; }
+      } else if (crossLang) {
+        status = 'relevant'; eligible = true;
+        reason = '中英跨语言主题匹配：英文实体词命中且具天文上下文';
       } else if (rel.level === 'direct' || rel.level === 'indirect') {
         status = 'relevant'; eligible = true;
         reason = '论文/数据库来源，主题与问题匹配（覆盖 ' + Math.round(cov * 100) + '%）';
@@ -527,7 +539,7 @@
       if (it.sourceType === 'paper' && !hasId(it)) it.flags.push('no-paper-id');
       if (it.sourceType === 'paper' && (it.excerpt || '').length < 80) it.flags.push('abstract-only');
       /* P0-01A：统一准入状态，写回 item 供证据面板/门禁共用 */
-      var verdict = assessItem(it, r, rel, terms.length, entity, question);
+      var verdict = assessItem(it, r, rel, terms, entity, question);
       if (diag) {
         diag.counts.total++;
         if (verdict.status === 'relevant') diag.counts.relevant++;
