@@ -99,6 +99,12 @@ jobs:
       - name: P0-01 来源连通性 p0-source-connectivity-test
         run: node tools/p0-source-connectivity-test.js
 
+      - name: P0-02 OpenAlex 429 恢复 p0-02-openalex-recovery-test
+        run: node tools/p0-02-openalex-recovery-test.js
+
+      - name: P0-02 证据字段 p0-02-evidence-fields-test
+        run: node tools/p0-02-evidence-fields-test.js
+
       - name: P0-03 Claim 真实性 p0-claims-origin-test
         run: node tools/p0-claims-origin-test.js
 

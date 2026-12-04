@@ -185,7 +185,7 @@ R.run('哈勃张力争议的测量结论', {
     }
 
     /* 10. providerStats 状态传递到科研章节 */
-    var sm = await S.searchMany(['Hubble tension'], { types: ['paper'], budgetMs: 1, maxCalls: 1 });
+    var sm = await S.searchMany(['Hubble tension'], { types: ['paper'], budgetMs: 1, maxCalls: 0 });
     var adsStat = (sm.providerStats || []).filter(function (p) { return p.id === 'ads'; })[0];
     ok('searchMany 显式记录 ADS NOT_CONFIGURED',
       !!adsStat && adsStat.availability === AV.NOT_CONFIGURED, adsStat && adsStat.availability);
@@ -217,8 +217,9 @@ R.run('哈勃张力争议的测量结论', {
   })();
 }).then(function () {
   console.log('\nRESULT ' + pass + '/' + (pass + fail));
-  process.exit(fail ? 1 : 0);
+  /* 让 Node 自然退出：避免在残留 fetch/定时器上 process.exit 触发 Windows 0xC0000409。 */
+  process.exitCode = fail ? 1 : 0;
 }).catch(function (e) {
   console.log('FAIL | 未捕获异常: ' + (e && e.stack || e));
-  process.exit(1);
+  process.exitCode = 1;
 });

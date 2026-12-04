@@ -1861,7 +1861,7 @@
       o.title = title;
       o.snippet = shortText(summary, 180);
       o.excerpt = shortText(summary, 1600);
-      o.url = id || (arxivId ? 'https://arxiv.org/abs/' + arxivId : '');
+      o.url = (id || (arxivId ? 'https://arxiv.org/abs/' + arxivId : '')).replace(/^http:\/\//i, 'https://');
       o.host = 'arxiv.org';
       o.date = published ? published.slice(0, 10) : null;
       o.dateKind = o.date ? 'published' : null;
@@ -2291,8 +2291,8 @@
     if (!qs.length) return Promise.resolve({ items: [], calls: 0, errors: [], truncated: false });
 
     var wantTypes = opts.types && opts.types.length ? opts.types : null;
-    var maxCalls = opts.maxCalls || 12;
-    var budgetMs = opts.budgetMs || 9000;
+    var maxCalls = opts.maxCalls == null ? 12 : opts.maxCalls;
+    var budgetMs = opts.budgetMs == null ? 9000 : opts.budgetMs;
     /* V2-B R-01/R-02：外部 signal（编排步骤的 attemptSignal）贯穿到每个
      * 端点的 fetch；中止后不再发起新请求，避免暂停/超时后仍消耗配额。 */
     var signal = opts.signal || null;
@@ -2943,6 +2943,10 @@
     availabilityOf: availabilityOf,
     AVAILABILITY: AVAILABILITY,
     parseArxivXml: parseArxivXml,
+    openAlex: openAlex,
+    fetchJSONBackoff: fetchJSONBackoff,
+    retryAfterMs: retryAfterMs,
+    resetHealth: function () { Object.keys(HEALTH).forEach(function (k) { delete HEALTH[k]; }); },
     adsSearch: adsSearch,
     adsToken: adsToken,
     maskSecret: function (t) { t = String(t || ''); return t ? t.slice(0, 4) + '***' : ''; },
