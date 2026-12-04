@@ -129,6 +129,12 @@ jobs:
       - name: 控制层 control-test
         run: node tools/control-test.js
 
+      - name: V3 模型协议与流式 v3-model-protocol-test
+        run: node tools/v3-model-protocol-test.js
+
+      - name: V3 章节渲染注册表 v3-answer-sections-test
+        run: node tools/v3-answer-sections-test.js
+
       - name: 数据闭环 b8-test
         run: node tools/b8-test.js
 

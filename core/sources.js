@@ -8,6 +8,19 @@
 (function (root) {
   'use strict';
 
+  /* 迁移模块按需解析：浏览器由 index.html 顺序加载；Node 测试单文件 require 时
+     在本文件内补齐，避免要求几十个测试入口重复声明新依赖。 */
+  function dep(name, file) {
+    if (root[name]) return root[name];
+    if (typeof require === 'function') {
+      try { require(file); } catch (e) { /* 浏览器 / 打包环境无 require */ }
+    }
+    return root[name] || null;
+  }
+  function MP() { return dep('AstroModelProtocol', './model-protocol.js'); }
+  function SA() { return dep('AstroSourceAdapters', './source-adapters.js'); }
+  function SSEM() { return dep('AstroSSE', './sse.js'); }
+
   var STORE_KEY = (typeof window !== 'undefined' && window.Profile) ? window.Profile.ns('astrum.sources.v1') : 'astrum.sources.v1';
 
   /* 内置来源。type: local（本地策略） | cloud（需配置） */
@@ -620,54 +633,10 @@
     return { url: url, headers: headers, body: body };
   }
 
-  function parseResponse(shape, data) {
-    if (!data) return '';
-    if (shape === 'anthropic') {
-      return (data.content || []).map(function (c) { return c.text || ''; }).join('').trim();
-    }
-    if (shape === 'gemini') {
-      var cand = (data.candidates || [])[0];
-      if (!cand) return '';
-      return ((cand.content && cand.content.parts) || []).map(function (p) { return p.text || ''; }).join('').trim();
-    }
-    var ch = (data.choices || [])[0];
-    if (!ch) return '';
-    return ((ch.message && ch.message.content) || ch.text || '').trim();
-  }
-
-  function tokensOf(shape, data) {
-    var u = usageOf(shape, data);
-    return u && typeof u.total === 'number' ? u.total : 0;
-  }
-
+  function parseResponse(shape, data) { return MP().parseResponse(shape, data); }
+  function tokensOf(shape, data) { return MP().tokensOf(shape, data); }
   /* 服务商真实 usage；缺失字段保留 null，绝不按字符数估算冒充。 */
-  function usageOf(shape, data) {
-    if (!data) return null;
-    if (shape === 'anthropic' && data.usage) {
-      var ai = data.usage.input_tokens, ao = data.usage.output_tokens;
-      return {
-        prompt: ai == null ? null : ai,
-        completion: ao == null ? null : ao,
-        total: (ai == null && ao == null) ? null : (ai || 0) + (ao || 0)
-      };
-    }
-    if (shape === 'gemini' && data.usageMetadata) {
-      var gu = data.usageMetadata;
-      return {
-        prompt: gu.promptTokenCount == null ? null : gu.promptTokenCount,
-        completion: gu.candidatesTokenCount == null ? null : gu.candidatesTokenCount,
-        total: gu.totalTokenCount == null ? null : gu.totalTokenCount
-      };
-    }
-    if (data.usage) {
-      return {
-        prompt: data.usage.prompt_tokens == null ? null : data.usage.prompt_tokens,
-        completion: data.usage.completion_tokens == null ? null : data.usage.completion_tokens,
-        total: data.usage.total_tokens == null ? null : data.usage.total_tokens
-      };
-    }
-    return null;
-  }
+  function usageOf(shape, data) { return MP().usageOf(shape, data); }
 
   /* ---------- 流式调用（V1.11） ----------
    * 与 generate() 并列，不改变非流式契约。
@@ -704,157 +673,18 @@
     return { req: req, base: base, usageOption: usageOption };
   }
 
-  function textParts(x) {
-    if (!x) return '';
-    if (typeof x === 'string') return x;
-    if (Array.isArray(x)) {
-      return x.map(function (p) {
-        if (typeof p === 'string') return p;
-        if (!p) return '';
-        return p.text != null ? String(p.text) : (p.content != null ? String(p.content) : '');
-      }).join('');
-    }
-    return '';
-  }
+  /* 协议转换委托：实现位于 core/model-protocol.js（纯函数）。 */
+  function textParts(x) { return MP().textParts(x); }
+  function streamDelta(shape, obj) { return MP().streamDelta(shape, obj); }
+  function mergeUsage(acc, shape, obj) { return MP().mergeUsage(acc, shape, obj); }
 
-  function streamDelta(shape, obj) {
-    if (!obj) return '';
-    if (shape === 'anthropic') {
-      if (obj.type === 'content_block_delta' && obj.delta) return String(obj.delta.text || '');
-      if (obj.type === 'content_block_start' && obj.content_block) return String(obj.content_block.text || '');
-      return '';
-    }
-    if (shape === 'gemini') {
-      var cand = (obj.candidates || [])[0];
-      if (!cand) return '';
-      return ((cand.content && cand.content.parts) || []).map(function (p) {
-        return p && p.text != null ? String(p.text) : '';
-      }).join('');
-    }
-    var ch = (obj.choices || [])[0];
-    if (!ch) return '';
-    /* reasoning_content 属内部思考，不进入正文 */
-    if (ch.delta) return textParts(ch.delta.content);
-    return textParts(ch.text);
-  }
-
-  function readNum() {
-    for (var i = 0; i < arguments.length; i++) {
-      var v = arguments[i];
-      if (v != null && typeof v === 'number' && isFinite(v)) return v;
-    }
-    return null;
-  }
-
-  /* 把不同 shape 的 usage 累加成一个统一结构；缺失字段保持 null，不估算。 */
-  function mergeUsage(acc, shape, obj) {
-    var u = null;
-    if (shape === 'anthropic') {
-      if (obj.type === 'message_start' && obj.message && obj.message.usage) u = obj.message.usage;
-      else if (obj.type === 'message_delta' && obj.usage) u = obj.usage;
-    } else if (shape === 'gemini') {
-      u = obj.usageMetadata || null;
-    } else {
-      u = obj.usage || null;
-    }
-    if (!u) return false;
-    var p = readNum(u.prompt_tokens, u.input_tokens, u.promptTokenCount);
-    var c = readNum(u.completion_tokens, u.output_tokens, u.candidatesTokenCount);
-    var t = readNum(u.total_tokens, u.totalTokenCount);
-    if (p != null) acc.usage.prompt = p;
-    if (c != null) acc.usage.completion = c;
-    if (t != null) acc.usage.total = t;
-    else if (acc.usage.prompt != null && acc.usage.completion != null) {
-      acc.usage.total = acc.usage.prompt + acc.usage.completion;
-    }
-    return true;
-  }
-
-  /* SSE 增量读取。
-   * 兼容三种真实格式：OpenAI data-only、Anthropic event+data、Gemini data。
-   * 某些代理不发送空行分隔，因此在遇到下一条 data 且上一条已是完整 JSON 时先派发。 */
+  /* SSE 增量读取委托：切分/UTF-8/取消语义位于 core/sse.js。 */
   function readSSE(res, shape, acc, onDelta) {
-    return new Promise(function (resolve, reject) {
-      var reader = res.body.getReader();
-      var dec = new TextDecoder('utf-8');
-      var buffer = '';
-      var dataLines = [];
-      var done = false;
-      var finished = false;
-
-      function emit(data) {
-        if (finished || done) return;
-        data = String(data || '').trim();
-        if (!data) return;
-        if (data === '[DONE]') { done = true; return; }
-        var obj;
-        try { obj = JSON.parse(data); } catch (e) { acc.parseErrors++; return; }
-        if (obj && obj.error) { acc.streamError = obj.error; return; }
-        var delta = streamDelta(shape, obj);
-        if (delta) onDelta(delta);
-        mergeUsage(acc, shape, obj);
-      }
-      function flushEvent() {
-        if (!dataLines.length) return;
-        var data = dataLines.join('\n');
-        dataLines = [];
-        emit(data);
-      }
-      function handleLine(line) {
-        if (done) return;
-        if (!line) { flushEvent(); return; }
-        if (line.charAt(0) === ':') return;
-        var idx = line.indexOf(':');
-        var field = idx < 0 ? line : line.slice(0, idx);
-        var value = idx < 0 ? '' : line.slice(idx + 1);
-        if (value.charAt(0) === ' ') value = value.slice(1);
-        if (field === 'data') {
-          if (dataLines.length) {
-            var prev = dataLines.join('\n').trim();
-            if (prev === '[DONE]') { done = true; dataLines = []; }
-            else {
-              try { JSON.parse(prev); flushEvent(); } catch (e) { /* 多行 data 继续累积 */ }
-            }
-          }
-          if (!done) dataLines.push(value);
-        }
-      }
-      function drain() {
-        var m;
-        while ((m = buffer.match(/\r?\n/))) {
-          var line = buffer.slice(0, m.index);
-          buffer = buffer.slice(m.index + m[0].length);
-          handleLine(line);
-          if (done) break;
-        }
-      }
-      function finish() {
-        if (finished) return;
-        finished = true;
-        resolve();
-      }
-      function pump() {
-        if (done) { finish(); return; }
-        return reader.read().then(function (r) {
-          if (r.done) {
-            buffer += dec.decode();
-            if (buffer) { handleLine(buffer); buffer = ''; }
-            flushEvent();
-            finish();
-            return;
-          }
-          buffer += dec.decode(r.value, { stream: true });
-          drain();
-          return pump();
-        }).catch(function (e) {
-          if (finished) return;
-          finished = true;
-          try { reader.cancel(); } catch (x) { /* 忽略 */ }
-          reject(e);
-        });
-      }
-      pump();
-    });
+    var sse = SSEM();
+    if (!sse || typeof sse.read !== 'function') {
+      return Promise.reject(new Error('AstroSSE 未加载'));
+    }
+    return sse.read(res, shape, acc, onDelta, { streamDelta: streamDelta, mergeUsage: mergeUsage });
   }
 
   function streamChat(id, payload, handlers) {
@@ -1081,19 +911,8 @@
     });
   }
 
-  function clean(text, max) {
-    /* V1.14：不再按 maxChars 截断。max 只作为调用方提示词长度目标，
-     * 最终答案必须完整交付；这里只做展示级清理并保留段落结构。 */
-    return String(text || '')
-      /* 去掉代码围栏行，但保留围栏内的正文/公式 */
-      .replace(/```[^\n]*\n?/g, '')
-      .replace(/^#+\s*/gm, '')
-      .replace(/\*\*/g, '')
-      /* 统一要点符号，不吞掉列表条目 */
-      .replace(/^\s*[-*•▪]\s+/gm, '· ')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim();
-  }
+  /* 展示级文本清理委托（保留段落结构、不按 maxChars 截断）。 */
+  function clean(text, max) { return MP().clean(text, max); }
 
   /* ---------- 设备端模型（Chrome 内置 Gemini Nano） ----------
    * 不需要密钥，也不走网络；是否可用取决于浏览器版本与设备资源。 */
@@ -1366,15 +1185,8 @@
   }
 
   /* ---------- 联网检索 ---------- */
-  function stripHtml(t) {
-    return String(t || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"')
-      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-      .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  function shortText(t, n) {
-    var s2 = stripHtml(t);
-    return s2.length > n ? s2.slice(0, n - 1) + '…' : s2;
-  }
+  function stripHtml(t) { return SA().stripHtml(t); }
+  function shortText(t, n) { return SA().shortText(t, n); }
 
   /* ---------- 统一错误分类 ---------- */
   var ERR_KIND = {
@@ -1509,42 +1321,8 @@
    * 注意：空查询必须直接返回空串。
    * 之前没有这道防线，'' 会命中星表里 cn 为空的条目（catalog.js 的 Naos），
    * 导致所有检索实际都在搜同一个无关词。 */
-  var PLANET_EN = { '水星': 'Mercury', '金星': 'Venus', '火星': 'Mars', '木星': 'Jupiter', '土星': 'Saturn', '天王星': 'Uranus', '海王星': 'Neptune', '月球': 'Moon', '太阳': 'Sun' };
-  function enQueryFor(q) {
-    var s2 = String(q == null ? '' : q).trim();
-    if (!s2) return '';
-    if (PLANET_EN[s2]) return PLANET_EN[s2];
-    var C = root.CATALOG, K = root.KNOWLEDGE;
-    /* 先查星表：知识库的 en 可能是口语别名，检索会跑偏。
-     * 例：M13 在知识库写作 "Hercules Cluster"，OpenAlex 会召回武仙座星系团
-     * （Abell 2151）而不是 M13 球状星团；星表 en 是正确的
-     * "Hercules Globular Cluster"。 */
-    if (C) {
-      var qLower = s2.toLowerCase();
-      for (var j = 0; j < C.dso.length; j++) {
-        var d = C.dso[j];
-        if ((d.cn && d.cn === s2) || (d.id && d.id.toLowerCase() === qLower) || (d.k && d.k === qLower)) {
-          return d.en || d.id;
-        }
-      }
-      for (var k = 0; k < C.stars.length; k++) {
-        var st = C.stars[k];
-        if ((st.cn && st.cn === s2) || (st.en && st.en.toLowerCase() === qLower)) return st.en;
-      }
-      for (var m = 0; m < C.constellations.length; m++) {
-        var co = C.constellations[m];
-        if (co.cn === s2 || co.abbr && co.abbr.toLowerCase() === qLower) return co.en;
-      }
-    }
-    if (K) {
-      for (var i = 0; i < K.entries.length; i++) {
-        var e = K.entries[i];
-        if (!e.cn) continue;
-        if (e.cn === s2 || (e.aliases || []).indexOf(s2) >= 0) return e.en || s2;
-      }
-    }
-    return s2;
-  }
+  /* 中文实体 → 英文检索词：查询转换位于 core/source-adapters.js。 */
+  function enQueryFor(q) { return SA().enQueryFor(q); }
 
   /* ---------- 各检索端点（全部带 CORS） ----------
    * 统一返回字段（缺项为 null，不省略，便于下游判断「没有」与「未知」）：
@@ -1555,70 +1333,18 @@
    *   - sourceType：paper | encyclopedia | image | database
    */
 
-  function blankItem() {
-    return {
-      date: null,
-      /* dateKind 说明 date 的语义，避免把「影像发布」「论文发表」「词条最后编辑」
-       * 混为一谈 —— 判断「最新发现」时三者含义完全不同：
-       *   published  论文/文章正式发表
-       *   released   机构发布的影像或新闻
-       *   edited     百科词条最后编辑
-       *   null       未提供时间 */
-      dateKind: null,
-      authors: [], doi: '', extra: {},
-      excerpt: '',
-      /* version：区分预印本与正式发表，'preprint' / 'published' / '' */
-      version: '',
-      /* uncertainty：从摘要中抽出的误差表述原文，无则空 */
-      uncertainty: ''
-    };
-  }
-
-  /* 从摘要里抽取误差表述（要求「保留必要的误差范围」）。
-   * 只抽取原文片段，不做换算，避免在展示层引入新的数值错误。 */
-  function findUncertainty(text) {
-    var t = String(text || '');
-    var m = t.match(/(?:[±]\s*[\d.]+(?:\s*[×x]\s*10\s*\^?\s*-?\d+)?)/) ||
-      t.match(/\b(?:uncertaint(?:y|ies)|error|errors|confidence interval|scatter)\b[^.;]{0,60}/i) ||
-      t.match(/[\d.]+\s*%\s*(?:error|uncertainty|uncertain)/i);
-    return m ? String(m[0]).replace(/\s+/g, ' ').trim().slice(0, 80) : '';
-  }
-
-  /* 判定预印本：DOI 指向 arXiv，或标题/来源带 preprint 标记 */
-  function versionOf(w, doi) {
-    var d = String(doi || '').toLowerCase();
-    if (/arxiv|biorxiv|medrxiv|ssrn|figshare|zenodo|osf/.test(d)) return 'preprint';
-    var type = String((w && w.type) || '').toLowerCase();
-    if (type === 'preprint') return 'preprint';
-    if (/arxiv|preprint/i.test(String((w && w.title) || ''))) return 'preprint';
-    return 'published';
-  }
+  /* 条目结构与字段语义（dateKind / version / uncertainty）：
+   * 统一由 core/source-adapters.js 维护，Sources 只做网络、缓存与健康。 */
+  function blankItem() { return SA().blankItem(); }
+  function findUncertainty(text) { return SA().findUncertainty(text); }
+  function versionOf(w, doi) { return SA().versionOf(w, doi); }
 
   /* NASA 图像与视频库：天文专用，ACAO: * */
   function nasaSearch(q, signal) {
     var eq = enQueryFor(q);
     var u = 'https://images-api.nasa.gov/search?q=' + encodeURIComponent(eq) + '&media_type=image';
     return fetchJSON(u, 7000, signal).then(function (d) {
-      var arr = (d.collection && d.collection.items) || [];
-      return arr.slice(0, 3).map(function (it) {
-        var md = (it.data && it.data[0]) || {};
-        var link = (it.links && it.links[0] && it.links[0].href) || '';
-        var body = md.description || md.title || '';
-        var o = blankItem();
-        o.title = md.title || q;
-        o.snippet = shortText(body, 180);
-        o.excerpt = shortText(body, 600);
-        o.url = 'https://images.nasa.gov/details/' + encodeURIComponent(md.nasa_id || '');
-        o.host = 'images.nasa.gov';
-        o.thumb = link;
-        o.date = md.date_created || null;
-        o.dateKind = o.date ? 'released' : null;   /* 影像发布/拍摄时间，非论文发表 */
-        o.sourceType = 'image';
-        o.uncertainty = findUncertainty(body);
-        o.authors = md.photographer ? [md.photographer] : [];
-        o.extra = { center: md.center || '', nasaId: md.nasa_id || '' };
-        return o;
-      }).filter(function (x) { return x.snippet; });
+      return SA().normalizeNasa(d, q);
     });
   }
 
@@ -1629,36 +1355,7 @@
       (providerConf('openalex').key ? '&api_key=' + encodeURIComponent(providerConf('openalex').key) : '');
     /* 相关度排序的默认行为即可；最新发现类问题由上层按 date 再排 */
     return fetchJSONBackoff(u, 8000, signal).then(function (d) {
-      return (d.results || []).slice(0, 3).map(function (w) {
-        var abs = invAbstract(w.abstract_inverted_index);
-        var authors = ((w.authorships || []).map(function (a) {
-          return a && a.author && a.author.display_name;
-        })).filter(Boolean);
-        var o = blankItem();
-        o.title = w.title || w.display_name || q;
-        o.snippet = shortText(abs || (w.concepts || []).map(function (c) { return c.display_name; }).join('、'), 180);
-        /* 摘要必须保留完整结果句：600 字截断会把 "d = 772 ± 44 kpc" 切掉，
-         * 后续只能得出没有数值的结论。展示层仍用 snippet 的 180 字。 */
-        o.excerpt = shortText(abs, 1600);
-        o.url = w.doi || w.id || '';
-        o.host = 'openalex.org';
-        o.date = w.publication_date || (w.publication_year ? String(w.publication_year) : null);
-        o.dateKind = o.date ? 'published' : null;
-        o.sourceType = 'paper';
-        /* doi 必须先算出：versionOf 依赖它判断是否预印本 */
-        o.doi = (w.doi || '').replace(/^https?:\/\/doi\.org\//, '');
-        o.version = versionOf(w, o.doi);
-        o.uncertainty = findUncertainty(abs);
-        o.authors = authors.slice(0, 6);
-        o.extra = {
-          citedBy: w.cited_by_count || 0, type: w.type || '',
-          venue: (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || '',
-          pdfUrl: (w.best_oa_location && w.best_oa_location.pdf_url) ||
-            (w.open_access && w.open_access.oa_url) || '',
-          arxivId: (w.ids && w.ids.arxiv) ? String(w.ids.arxiv).replace(/^https?:\/\/arxiv.org\/abs\//, '') : ''
-        };
-        return o;
-      }).filter(function (x) { return x.snippet; });
+      return SA().normalizeOpenAlex(d, q);
     });
   }
 
@@ -1676,52 +1373,15 @@
       }
       throw e;
     }).then(function (d) {
-      return (d.data || []).slice(0, 3).map(function (p) {
-        var ext = p.externalIds || {};
-        var link = p.url || (ext.DOI ? 'https://doi.org/' + ext.DOI : '') || '';
-        var o = blankItem();
-        /* 年份不再拼进 title，改放 date 字段，避免标题被污染 */
-        o.title = p.title || q;
-        o.snippet = shortText(p.abstract || p.title || '', 180);
-        o.excerpt = shortText(p.abstract, 1600);
-        o.url = link;
-        o.host = 'semanticscholar.org';
-        o.date = p.publicationDate || (p.year ? String(p.year) : null);
-        o.dateKind = o.date ? 'published' : null;
-        o.sourceType = 'paper';
-        o.doi = ext.DOI || '';
-        /* arXiv 编号存在即视为预印本 */
-        o.version = ext.ArXiv ? 'preprint' : versionOf({ type: '', title: p.title }, o.doi);
-        o.uncertainty = findUncertainty(p.abstract);
-        o.authors = (p.authors || []).map(function (a) { return a && a.name; }).filter(Boolean).slice(0, 6);
-        o.extra = {
-          venue: p.venue || '',
-          pdfUrl: (p.openAccessPdf && p.openAccessPdf.url) || '',
-          arxivId: ext.ArXiv || ''
-        };
-        return o;
-      }).filter(function (x) { return x.snippet; });
+      return SA().normalizeS2(d, q);
     });
   }
 
   /* Crossref：出版社元数据检索，ACAO: *。
    * OpenAlex / Semantic Scholar 的匿名检索池经常 429，Crossref 是当前网络下
    * 仍可用的真实论文来源；只保留期刊/会议/预印本/章节，不把学位论文当论文。 */
-  function crossrefText(s) {
-    return String(s == null ? '' : s)
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-      .replace(/\s+/g, ' ').trim();
-  }
-  function crossrefDate(it) {
-    var src = (it && (it.published || it.issued)) || {};
-    var p = src['date-parts'] && src['date-parts'][0];
-    if (!p || !p.length || !p[0]) return null;
-    return [p[0], p[1] || 1, p[2] || 1].map(function (n, i) {
-      return i === 0 ? String(n) : ('0' + n).slice(-2);
-    }).join('-');
-  }
+  function crossrefText(s) { return SA().crossrefText(s); }
+  function crossrefDate(it) { return SA().crossrefDate(it); }
   function crossrefSearch(q, signal) {
     var eq = enQueryFor(q);
     /* 中文查询不发给 Crossref：它只认英文题名/摘要，硬查会返回无关条目。 */
@@ -1729,48 +1389,8 @@
     var u = 'https://api.crossref.org/works?query=' + encodeURIComponent(eq) +
       '&rows=8&mailto=astrum@users.noreply.github.com' +
       '&select=title,DOI,URL,author,published,issued,abstract,container-title,type,is-referenced-by-count';
-    /* Crossref 是出版社元数据大杂烩，包含杂志新闻、学位论文、OSF 预印本。
-     * 只保留天文学/物理学期刊与会议论文，避免把“看起来像论文”的内容当科研证据。 */
-    var VENUE_OK = /(astronom|astrophys|monthly notices|mnras|physical review|nature|science|a&a|jcap|universe|galaxies|physics reports|journal of cosmology|cosmology and astroparticle|classical and quantum gravity|proceedings of the|aip conference|iau symposium)/i;
-    var VENUE_BAD = /(physics world|europhysics news|accessscience|osf|preprint|news|magazine|press release)/i;
     return fetchJSON(u, 8000, signal).then(function (d) {
-      var items = (d && d.message && d.message.items) || [];
-      return items.map(function (it) {
-        var type = String(it.type || '').toLowerCase();
-        if (!/journal-article|proceedings-article/.test(type)) return null;
-        var title = crossrefText((it.title || [])[0] || '');
-        var abs = crossrefText(it.abstract || '');
-        if (!title) return null;
-        var venue = crossrefText((it['container-title'] || [])[0] || '');
-        if (!VENUE_OK.test(venue) || VENUE_BAD.test(venue)) return null;
-        var o = blankItem();
-        var doi = String(it.DOI || '').replace(/^https?:\/\/doi\.org\//, '');
-        o.title = title;
-        /* 出版社元数据经常不提供摘要；保留题名与 DOI 作为可核验来源，
-         * 但明确标记“摘要缺失”，不把题名当成论文结论。 */
-        o.snippet = shortText(abs || title, 180);
-        o.excerpt = shortText(abs || title, 1600);
-        o.url = it.URL || (doi ? 'https://doi.org/' + doi : '');
-        o.host = 'crossref.org';
-        o.date = crossrefDate(it);
-        o.dateKind = o.date ? 'published' : null;
-        o.sourceType = 'paper';
-        o.doi = doi;
-        o.version = versionOf({ type: type, title: title }, doi);
-        o.authors = (it.author || []).map(function (a) {
-          return [a.given, a.family].filter(Boolean).join(' ') || a.name || '';
-        }).filter(Boolean).slice(0, 6);
-        o.uncertainty = findUncertainty(abs);
-        var arx = doi.match(/10\.48550\/arxiv\.([0-9]{4}\.[0-9]{4,})/i);
-        o.extra = {
-          citedBy: it['is-referenced-by-count'] || 0,
-          type: type,
-          venue: venue,
-          abstractMissing: !abs,
-          arxivId: arx ? arx[1] : ''
-        };
-        return o;
-      }).filter(Boolean).slice(0, 3);
+      return SA().normalizeCrossref(d);
     });
   }
 
@@ -1839,44 +1459,10 @@
       return r.json();
     }).catch(function (e) { timer.done(); throw e; });
   }
-  function xmlInner(block, tag) {
-    var m = String(block || '').match(new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)<\\/' + tag + '>'));
-    return m ? crossrefText(m[1]) : '';
-  }
+  function xmlInner(block, tag) { return SA().xmlInner(block, tag); }
 
-  /* 解析 arXiv Atom XML。单独导出，便于离线测试（不依赖网络）。 */
-  function parseArxivXml(xml) {
-    var blocks = String(xml || '').split('<entry>').slice(1);
-    return blocks.map(function (block) {
-      var title = xmlInner(block, 'title');
-      var summary = xmlInner(block, 'summary');
-      if (!title) return null;
-      var id = xmlInner(block, 'id');
-      var arxivId = (id.match(/abs\/([^<\s]+)/) || [])[1] || '';
-      var published = xmlInner(block, 'published');
-      var authors = (block.match(/<name>([\s\S]*?)<\/name>/g) || [])
-        .map(function (x) { return crossrefText(x.replace(/<\/?name>/g, '')); })
-        .filter(Boolean);
-      var o = blankItem();
-      o.title = title;
-      o.snippet = shortText(summary, 180);
-      o.excerpt = shortText(summary, 1600);
-      o.url = (id || (arxivId ? 'https://arxiv.org/abs/' + arxivId : '')).replace(/^http:\/\//i, 'https://');
-      o.host = 'arxiv.org';
-      o.date = published ? published.slice(0, 10) : null;
-      o.dateKind = o.date ? 'published' : null;
-      o.sourceType = 'paper';
-      o.doi = '';
-      o.version = 'preprint';
-      o.uncertainty = findUncertainty(summary);
-      o.authors = authors.slice(0, 6);
-      o.extra = {
-        venue: 'arXiv', arxivId: arxivId,
-        pdfUrl: arxivId ? 'https://arxiv.org/pdf/' + arxivId : ''
-      };
-      return o;
-    }).filter(function (x) { return x && x.title && x.snippet; }).slice(0, 3);
-  }
+  /* 解析 arXiv Atom XML：实现位于 core/source-adapters.js，入口保持稳定。 */
+  function parseArxivXml(xml) { return SA().parseArxivXml(xml); }
 
   /* arXiv Atom API（无需 Key，浏览器可直连 export.arxiv.org） */
   function arxivSearch(q, signal) {
@@ -1914,29 +1500,7 @@
       encodeURIComponent('abs:"' + eq + '"') +
       '&fl=title,abstract,author,year,doi,identifier,pubdate&rows=3';
     return fetchJSONAuth(u, token, 9000, signal).then(function (d) {
-      var docs = (d && d.response && d.response.docs) || [];
-      return docs.map(function (p) {
-        var title = String((p.title && p.title[0]) || '').trim();
-        if (!title) return null;
-        var abs = String((p.abstract || '') + '').trim();
-        var doi = (p.doi && p.doi[0]) || '';
-        var arx = (p.identifier || []).filter(function (s) { return /^arXiv:/i.test(s); })[0] || '';
-        var o = blankItem();
-        o.title = title;
-        o.snippet = shortText(abs || title, 180);
-        o.excerpt = shortText(abs || title, 1600);
-        o.url = doi ? 'https://doi.org/' + doi : (arx ? 'https://arxiv.org/abs/' + arx.replace(/^arXiv:/i, '') : '');
-        o.host = 'ui.adsabs.harvard.edu';
-        o.date = p.pubdate ? String(p.pubdate).slice(0, 10) : (p.year ? String(p.year) : null);
-        o.dateKind = o.date ? 'published' : null;
-        o.sourceType = 'paper';
-        o.doi = doi;
-        o.version = arx ? 'preprint' : versionOf({ type: '', title: title }, doi);
-        o.uncertainty = findUncertainty(abs);
-        o.authors = (Array.isArray(p.author) ? p.author : []).slice(0, 6);
-        o.extra = { venue: 'ADS', arxivId: arx.replace(/^arXiv:/i, ''), pdfUrl: '' };
-        return o;
-      }).filter(Boolean).slice(0, 3);
+      return SA().normalizeAds(d);
     });
   }
 
@@ -1989,18 +1553,7 @@
     var u = 'https://api.wikimedia.org/core/v1/wikipedia/zh/search/page?q=' +
       encodeURIComponent(q) + '&limit=3';
     return fetchJSON(u, 5000, signal).then(function (d) {
-      return (d.pages || []).slice(0, 3).map(function (pg) {
-        var o = blankItem();
-        o.title = pg.title;
-        o.snippet = shortText(pg.excerpt, 180);
-        o.excerpt = shortText(pg.excerpt, 600);
-        o.url = 'https://zh.wikipedia.org/wiki/' + encodeURIComponent(pg.key || pg.title);
-        o.host = 'zh.wikipedia.org';
-        o.date = null;                    /* Core REST 搜索不返回时间 */
-        o.sourceType = 'encyclopedia';
-        o.extra = { desc: pg.description || '' };
-        return o;
-      });
+      return SA().normalizeWikiCore(d);
     });
   }
 
@@ -2009,31 +1562,11 @@
     var u = 'https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch=' +
       encodeURIComponent(q) + '&srlimit=3&format=json&origin=*';
     return fetchJSON(u, 5000, signal).then(function (d) {
-      var arr = (d.query && d.query.search) || [];
-      return arr.slice(0, 3).map(function (it) {
-        var o = blankItem();
-        o.title = it.title;
-        o.snippet = shortText(it.snippet, 180);
-        o.excerpt = shortText(it.snippet, 600);
-        o.url = 'https://zh.wikipedia.org/wiki/' + encodeURIComponent(it.title);
-        o.host = 'zh.wikipedia.org';
-        o.date = it.timestamp || null;
-        o.dateKind = o.date ? 'edited' : null;   /* 最后编辑时间，非发布时间 */
-        o.sourceType = 'encyclopedia';
-        o.extra = { edited: it.timestamp || '' };
-        return o;
-      });
+      return SA().normalizeWikiAction(d);
     });
   }
 
-  function invAbstract(idx) {
-    if (!idx) return '';
-    var words = [];
-    Object.keys(idx).forEach(function (w) {
-      idx[w].forEach(function (i) { words[i] = w; });
-    });
-    return words.join(' ');
-  }
+  function invAbstract(idx) { return SA().invAbstract(idx); }
 
   /* ---------- 端点健康度、熔断与结果缓存 ---------- */
   var HEALTH = {};        /* id -> {ok, fails, cooldownUntil, lastErr, lastMs, total, success, cached} */
@@ -2540,278 +2073,27 @@
     return b ? (b.shape || 'openai') : 'openai';
   }
 
-  function toolParamsOf(t) {
-    return (t && t.parameters) || (t && t.parametersSchema) || { type: 'object', properties: {} };
-  }
-
+  function toolParamsOf(t) { return MP().toolParamsOf(t); }
   /* 供应商工具定义。tools 必须是已映射为供应商合法名称的数组。 */
-  function toolDefsPayload(shape, tools) {
-    var list = (tools || []).filter(function (t) { return t && t.name; });
-    if (shape === 'anthropic') {
-      return list.map(function (t) {
-        return { name: t.name, description: t.description || '', input_schema: toolParamsOf(t) };
-      });
-    }
-    if (shape === 'gemini') {
-      return [{
-        functionDeclarations: list.map(function (t) {
-          return { name: t.name, description: t.description || '', parameters: toolParamsOf(t) };
-        })
-      }];
-    }
-    return list.map(function (t) {
-      return { type: 'function', function: { name: t.name, description: t.description || '', parameters: toolParamsOf(t) } };
-    });
-  }
+  function toolDefsPayload(shape, tools) { return MP().toolDefsPayload(shape, tools); }
+  function toAnthropicMessages(messages) { return MP().toAnthropicMessages(messages); }
+  function toGeminiContents(messages) { return MP().toGeminiContents(messages); }
 
-  function toAnthropicMessages(messages) {
-    var system = [];
-    var out = [];
-    function push(role, blocks) {
-      if (!blocks.length) return;
-      var last = out[out.length - 1];
-      if (last && last.role === role) last.content = last.content.concat(blocks);
-      else out.push({ role: role, content: blocks });
-    }
-    (messages || []).forEach(function (m) {
-      m = m || {};
-      if (m.role === 'system') {
-        if (m.content) system.push({ type: 'text', text: String(m.content) });
-        return;
-      }
-      if (m.role === 'tool') {
-        push('user', [{
-          type: 'tool_result',
-          tool_use_id: m.toolCallId || m.id || '',
-          content: String(m.content == null ? '' : m.content)
-        }]);
-        return;
-      }
-      if (m.role === 'assistant') {
-        var blocks = [];
-        if (m.content) blocks.push({ type: 'text', text: String(m.content) });
-        (m.toolCalls || []).forEach(function (tc) {
-          blocks.push({
-            type: 'tool_use',
-            id: tc.id || ('toolu_' + Math.random().toString(36).slice(2, 10)),
-            name: tc.name,
-            input: tc.arguments && typeof tc.arguments === 'object' ? tc.arguments : {}
-          });
-        });
-        push('assistant', blocks);
-        return;
-      }
-      push('user', [{ type: 'text', text: m.content == null ? '' : String(m.content) }]);
-    });
-    if (!out.length) out.push({ role: 'user', content: [{ type: 'text', text: '（无输入）' }] });
-    return { system: system, messages: out };
-  }
-
-  function toGeminiContents(messages) {
-    var system = [];
-    var out = [];
-    function push(role, parts) {
-      if (!parts.length) return;
-      var last = out[out.length - 1];
-      if (last && last.role === role) last.parts = last.parts.concat(parts);
-      else out.push({ role: role, parts: parts });
-    }
-    (messages || []).forEach(function (m) {
-      m = m || {};
-      if (m.role === 'system') {
-        if (m.content) system.push({ text: String(m.content) });
-        return;
-      }
-      if (m.role === 'tool') {
-        push('user', [{
-          functionResponse: {
-            name: m.name || '',
-            response: { content: String(m.content == null ? '' : m.content) }
-          }
-        }]);
-        return;
-      }
-      if (m.role === 'assistant') {
-        var parts = [];
-        if (m.content) parts.push({ text: String(m.content) });
-        (m.toolCalls || []).forEach(function (tc) {
-          parts.push({
-            functionCall: {
-              name: tc.name,
-              args: tc.arguments && typeof tc.arguments === 'object' ? tc.arguments : {}
-            }
-          });
-        });
-        push('model', parts);
-        return;
-      }
-      push('user', [{ text: m.content == null ? '' : String(m.content) }]);
-    });
-    if (!out.length) out.push({ role: 'user', parts: [{ text: '（无输入）' }] });
-    return { system: system, contents: out };
-  }
-
-  /* 在 buildRequest 的 url/headers 基础上替换 body（协议实现仍在本文件）。 */
+  /* 在 buildRequest 的 url/headers 基础上替换 body。
+   * 供应商协议转换位于 core/model-protocol.js；本函数只提供注册表配置。 */
   function buildToolRequest(id, payload) {
-    payload = payload || {};
-    var shape = shapeOf(id);
-    var c = conf(id);
-    var req = buildRequest(id, payload);
-    var temperature = payload.temperature != null ? payload.temperature : c.temperature;
-    var maxTokens = payload.maxTokens != null ? payload.maxTokens : c.maxTokens;
-    var tools = payload.tools && payload.tools.length ? toolDefsPayload(shape, payload.tools) : null;
-
-    if (shape === 'anthropic') {
-      var a = toAnthropicMessages(payload.messages);
-      var abody = {
-        model: c.model,
-        max_tokens: maxTokens,
-        temperature: temperature,
-        system: a.system,
-        messages: a.messages
-      };
-      if (tools) { abody.tools = tools; abody.tool_choice = { type: 'auto' }; }
-      req.body = abody;
-    } else if (shape === 'gemini') {
-      var g = toGeminiContents(payload.messages);
-      var gbody = {
-        systemInstruction: g.system.length ? { parts: g.system } : undefined,
-        contents: g.contents,
-        generationConfig: { temperature: temperature, maxOutputTokens: maxTokens }
-      };
-      if (tools) { gbody.tools = tools; gbody.toolConfig = { functionCallingConfig: { mode: 'AUTO' } }; }
-      req.body = gbody;
-    } else {
-      var msgs = (payload.messages || []).map(function (m) {
-        m = m || {};
-        if (m.role === 'assistant' && m.toolCalls && m.toolCalls.length) {
-          return {
-            role: 'assistant',
-            content: m.content == null || m.content === '' ? null : String(m.content),
-            tool_calls: m.toolCalls.map(function (tc) {
-              return {
-                id: tc.id || ('call_' + Math.random().toString(36).slice(2, 10)),
-                type: 'function',
-                function: { name: tc.name, arguments: JSON.stringify(tc.arguments || {}) }
-              };
-            })
-          };
-        }
-        if (m.role === 'tool') {
-          return { role: 'tool', tool_call_id: m.toolCallId || m.id || '', content: String(m.content == null ? '' : m.content) };
-        }
-        return { role: m.role === 'system' ? 'system' : m.role, content: m.content == null ? '' : String(m.content) };
-      });
-      var obody = { model: c.model, temperature: temperature, max_tokens: maxTokens, messages: msgs };
-      if (tools) { obody.tools = tools; obody.tool_choice = 'auto'; }
-      req.body = obody;
-    }
-    /* 模型分级：允许调用方按档位覆盖模型；未指定时沿用来源配置。 */
-    if (payload.model) {
-      if (shape === 'gemini' && req.url) {
-        req.url = req.url.replace('/models/' + c.model, '/models/' + String(payload.model));
-      } else if (req.body) {
-        req.body.model = String(payload.model);
-      }
-    }
-    return req;
+    return MP().buildToolRequest({
+      shape: shapeOf(id), conf: conf(id), buildRequest: buildRequest
+    }, payload);
   }
 
-  function parseToolArgs(raw) {
-    if (raw == null || raw === '') return { ok: true, value: {} };
-    if (typeof raw === 'object') return { ok: true, value: raw };
-    try { return { ok: true, value: JSON.parse(String(raw)) }; }
-    catch (e) { return { ok: false, value: null }; }
-  }
-
-  function usageNormalized(u) {
-    if (!u) return { promptTokens: null, completionTokens: null, totalTokens: null };
-    var p = typeof u.prompt === 'number' ? u.prompt : null;
-    var c2 = typeof u.completion === 'number' ? u.completion : null;
-    var t = typeof u.total === 'number' ? u.total : (p == null && c2 == null ? null : (p || 0) + (c2 || 0));
-    return { promptTokens: p, completionTokens: c2, totalTokens: t };
-  }
+  function parseToolArgs(raw) { return MP().parseToolArgs(raw); }
+  function usageNormalized(u) { return MP().usageNormalized(u); }
 
   /* 统一响应结构；解析失败必须显式失败，不得当作成功。 */
   function parseRawResponse(id, data) {
-    var shape = shapeOf(id);
     var c = conf(id);
-    var text = '';
-    var calls = [];
-    var finish = '';
-    var parseError = '';
-    var requestId = (data && (data.id || data.requestId)) || null;
-
-    if (shape === 'anthropic') {
-      (data && data.content || []).forEach(function (b) {
-        if (!b) return;
-        if (b.type === 'text') text += (b.text || '');
-        else if (b.type === 'tool_use') {
-          calls.push({
-            id: b.id || ('toolu_' + calls.length),
-            name: b.name || '',
-            arguments: b.input && typeof b.input === 'object' ? b.input : {}
-          });
-        }
-      });
-      finish = (data && data.stop_reason) || '';
-    } else if (shape === 'gemini') {
-      var cand = ((data && data.candidates) || [])[0] || null;
-      var parts = (cand && cand.content && cand.content.parts) || [];
-      parts.forEach(function (p) {
-        if (!p) return;
-        if (p.text != null) text += String(p.text);
-        if (p.functionCall) {
-          calls.push({
-            id: 'call_' + calls.length,
-            name: p.functionCall.name || '',
-            arguments: p.functionCall.args && typeof p.functionCall.args === 'object' ? p.functionCall.args : {}
-          });
-        }
-      });
-      finish = (cand && cand.finishReason) || '';
-    } else {
-      var ch = ((data && data.choices) || [])[0] || null;
-      var msg = (ch && ch.message) || {};
-      text = (msg.content == null ? '' : String(msg.content)) || (ch && ch.text) || '';
-      (msg.tool_calls || []).forEach(function (tc) {
-        if (!tc) return;
-        var fn = tc.function || {};
-        var parsed = parseToolArgs(fn.arguments);
-        if (!parsed.ok) { parseError = '工具参数不是合法 JSON: ' + String(fn.arguments).slice(0, 80); return; }
-        calls.push({ id: tc.id || ('call_' + calls.length), name: fn.name || '', arguments: parsed.value });
-      });
-      finish = (ch && ch.finish_reason) || '';
-    }
-
-    text = clean(text);
-    var status = 'completed';
-    var error = null;
-    if (parseError) {
-      status = 'failed';
-      error = {
-        code: 'TOOL_CALL_PARSE_ERROR', kind: 'TOOL_CALL_PARSE_ERROR', message: parseError,
-        status: null, retryAfter: null, retriable: false, raw: ''
-      };
-    } else if (!text && !calls.length) {
-      status = 'failed';
-      error = {
-        code: 'INVALID_RESPONSE', kind: 'INVALID_RESPONSE', message: '模型返回空内容且无工具调用',
-        status: null, retryAfter: null, retriable: false, raw: ''
-      };
-    }
-    return {
-      status: status,
-      text: text,
-      toolCalls: calls,
-      finishReason: finish,
-      usage: usageNormalized(usageOf(shape, data)),
-      provider: id,
-      model: c ? c.model : '',
-      requestId: requestId,
-      error: error,
-      raw: data
-    };
+    return MP().parseRawResponse(shapeOf(id), data, { id: id, model: c ? c.model : '' });
   }
 
   function rawFailure(id, code, message, extra) {
@@ -2832,14 +2114,7 @@
     };
   }
 
-  function kindToCode(kind) {
-    return ({
-      auth: 'AUTH_ERROR', rate_limit: 'RATE_LIMITED', timeout: 'TIMEOUT',
-      network: 'NETWORK_ERROR', cors: 'NETWORK_ERROR', csp: 'NETWORK_ERROR',
-      server: 'PROVIDER_ERROR', notfound: 'INVALID_REQUEST', parse: 'INVALID_RESPONSE',
-      stream: 'PROVIDER_ERROR', empty: 'INVALID_RESPONSE'
-    })[kind] || 'UNKNOWN';
-  }
+  function kindToCode(kind) { return MP().kindToCode(kind); }
 
   /* 与 generate 并列的原始调用：不因空正文抛错，保留 toolCalls。 */
   function generateRaw(id, payload) {

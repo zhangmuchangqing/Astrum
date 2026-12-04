@@ -1,0 +1,168 @@
+# ASTRUM · 渐进重构 V3：行为基线、模块接口与迁移说明
+
+- 基线：`main == origin/main == b83b883f605adb2ca6bbea432c1357d0cf48c3c2`（开始前工作区干净）
+- 范围：阶段 A（基线）/ B（章节渲染）/ C（Sources 拆分）/ D（Control 阶段）
+- 原则：保行为重构优先；离线核心、证据链、任务状态、权限与部署方式不变
+- 未做：新前端框架、全仓 TS/ESM、后端账号、服务端队列、付费 API、天文算法重写
+
+---
+
+## 1. 真实调用路径（当前版本）
+
+| 路径 | 入口 | 关键实现 |
+|---|---|---|
+| UI → 请求 | `index.html`（普通 script，按序加载） | `core/app.js` 表单提交 → `core/request.js` |
+| 请求分流 | `AstroRequest.classify/handle` | `route.legacy` 或 `complexity < 2` → legacy；否则 `AstroControl.run` |
+| Control 主链 | `AstroControl.prepare/run` | `core/planner.js` → `core/orchestrator.js` → `core/tool-gateway.js` / `core/registry.js` |
+| 工具执行 | `AstroRegistry` 注册的本地工具 | 本地计算（`core/astro.js`）、知识库、`Sources.searchMany` |
+| 证据链 | `core/evidence.js` → `core/claims.js` → `core/reducer.js` → `core/report.js` | `evidenceGate` 位于 `core/agents.js`，随 `meta.review` 输出 |
+| 模型入口 | 旧 `AgentCore.buildAnswer` / Control 内 `Sources.generate*` | 表述与工具调用共用 `Sources`，但走不同协议分支 |
+| 任务持久化 | `core/task-store.js` | `revision` + `expectedRevision` CAS；Web Locks 可用时跨标签页串行 |
+| 附件/星图 | `core/attachments.js`、`core/fits.js`、`core/sky-*` | 解析结果进入证据；`visual` 章节保留 `_canvas` 约定 |
+
+> 说明：项目以普通 script + IIFE + 全局对象协作，静态 import 图不覆盖真实依赖；
+> 上表按运行时调用顺序核对，未依赖历史行号。
+
+---
+
+## 2. 场景矩阵（SC-01 ~ SC-14）
+
+| 场景 | 输入 / 配置 | 期望路径 | 外部请求 | 关键输出 | 停止原因 | 保存结果 | 覆盖检查 |
+|---|---|---|---|---|---|---|---|
+| SC-01 | 简单本地问题，无模型 Key | legacy / 本地计算 | 无 | 数值 + 依据，不出现模型请求 | 正常完成 | 不落任务或按旧路径 | `selftest.js`（smalltalk/compute）、`daily-test.js` |
+| SC-02 | 复杂研究，`network:false` | Control + 离线资料 | 无真实检索 | 空证据如实呈现，不伪造 | `network_disabled` | 任务可读 | `research-test.js`、`p0-relevance-test.js` |
+| SC-03 | 多源数值差异 | Control + 多 Provider | 按配置 | 保留来源/差异/限制，不静默覆盖 | 正常完成 | 证据保留 | `v1-6-research-quality-test.js`、`p0-closure-test.js` |
+| SC-04 | 空结果 / 认证失败 / 429 / 超时 / 网络失败 / 解析失败 | 各 Provider | 按场景 | 错误码区分，不伪造证据 | `failed` 或降级 | 失败原因入事件 | `p0-02-openalex-recovery-test.js`、`p0-source-connectivity-test.js`、`v1-9-provider-test.js` |
+| SC-05 | 图片 / 文本 / FITS / 成功与失败 PDF | 附件解析 | 按需 | 真实接管条件与模型输入范围受控 | 正常或跳过 | 附件证据保留 | `v1-2-attachment-test.js`、`v1-4-paper-attachment-test.js`、`v1-6-pdf-fixtures-test.js` |
+| SC-06 | 流式成功 / 流中取消 / 流中断 | `Sources.streamChat` | 模型 | 文本、完成状态、部分标记、实际用量一致 | `cancelled` / `stream` | 不覆盖新状态 | `v1-11-stream-test.js`、`v3-model-protocol-test.js`（SSE） |
+| SC-07 | 主执行 / 研究扩展 / Critic 补证运行中暂停 | Control 三阶段 | 按需 | 停止继续调度；保存成功后才确认暂停 | `PAUSED` | 持久化成功 | `v2-task-pause-resume-test.js`、`v2-pause-timeout-reconcile-test.js`、`v1-5-research-loop-test.js` |
+| SC-08 | 暂停保存失败 | 存储异常 | 无 | 不假报已暂停，不承诺刷新可恢复 | `PAUSE_PERSIST_FAILED` | 明确失败 | `v2-task-pause-resume-test.js`（V2-PR-15/16） |
+| SC-09 | 刷新后恢复 | 有效检查点 | 按需 | 校验主体/上下文/输入/有效期/版本 | 恢复或拒绝 | 不重复执行已完成步骤 | `v2-task-pause-resume-test.js`（V2-PR-17/18）、`v2-recovery-confirmation-test.js` |
+| SC-10 | 两标签页保存/暂停冲突 | 并发写 | 无 | 陈旧 revision 被拒；无 Web Locks 时降级可识别 | `STALE_WRITE` | 不覆盖新状态 | `v2-multi-tab-concurrency-test.js`、`v2-cross-tab-pause-test.js` |
+| SC-11 | 预算耗尽 / 重试或工具调用超限 | Control + ModelGateway | 不超预算 | 不再启动超预算工作，说明停止原因 | `budget_exhausted` 等 | 保留消耗 | `v1-5-research-loop-test.js`、`control-test.js` |
+| SC-12 | local/cloud、compare、legacy/Control、Agent Runtime/LLM Planner 组合 | 配置开关 | 按组合 | 分流、回退、执行状态语义保持 | 按配置 | 按配置 | `v1-1-routing/compat/e2e`、`v1-2-comparison-test.js`、`p2-runtime-e2e-test.js` |
+| SC-13 | 多文件 HTTP / standalone / file:// / 中英文 / 窄屏 | 部署方式 | 无 | 资源路径、CSP、内联顺序正确 | 正常 | 不适用 | `v1-2-deploy-test.js`、`v1-4-pages-test.js`、`csptest.js`、`selftest.js`、`a11y-test.js`、`rail-test.js` |
+| SC-14 | Profile/Project 不匹配、会话变化、旧任务写入 | 归属校验 | 无 | 不跨归属访问，不覆盖新会话 | 拒绝 | 拒绝写入 | `store-test.js`、`task-test.js`、`p2-agent-edge-test.js` |
+
+固定时钟与离线 fixture：Node 测试使用注入时钟/固定样本；未使用真实用户 Key，
+未向第三方提交对话或附件。本轮未发现既有失败。
+
+---
+
+## 3. 必须保护的契约（本轮未改语义）
+
+1. **Answer**：`sections`（含 `kind`/字段）、`trace`、`meta` 结构不变；`renderAnswer` 仍按原顺序组装主区/详情区。
+2. **章节渲染**：DOM 类名、CSS 钩子、可访问名称、转义规则、按钮行为、`visual._canvas` 保持。
+3. **TaskState**：`verdict` / `phase` / `status` 与暂停请求/暂停确认/审批等待分开表达；阶段内部 outcome 不直接替换持久化字段。
+4. **证据**：`evidenceId`、`provider`、`title`、`authors`、`publicationDate`、`DOI`、`arxivId`、`abstract`、`pdfUrl`、`sourceUrl`、`evidenceType`、`verificationStatus`、`executionId`、`retrievedAt` 语义不变；摘要不冒充全文，不造假 DOI/arXiv/pdfUrl。
+5. **持久化**：`expectedRevision` CAS、`STALE_WRITE`、事务后端一致性、localStorage 不宣称事务；Web Locks 缺失时降级可识别。
+6. **权限**：Profile/Project 归属、工具白名单、参数校验、审批、审计保持；未注册工具/身份注入/越权/失效会话被拒。
+
+---
+
+## 4. 新模块职责与接口
+
+### `core/answer-sections.js`（阶段 B）
+
+```js
+window.AstroAnswerSections = {
+  register(kind, renderer),   // 新增章节
+  render(section, ctx),       // 中央分派；未知 kind / 异常均降级
+  has(kind), kinds(),
+  diagnostics(),              // { unknownKinds, errors, last }
+  resetDiagnostics()
+}
+```
+
+- 渲染器签名 `(section, ctx) => HTMLElement`；`ctx` 显式注入
+  `el/esc/tn/L/T/pad/statusLabel/quoteBlock/stopReasonLabel/sourceTypeLabel`、
+  `mode/tier`、`copyText/ask/openViewerAt/$/openUrl`、`contentI18n`、`knowledgeSources`、`doc`。
+- 渲染器不取证、不调模型、不改 `TaskState`、不写业务存储。
+- 未知 kind 返回空容器并标记 `data-unknown-kind`；异常返回 `data-section-error` 并写 `diagnostics`。
+- `core/app.js` 的 `sectionNode` 仅组装 `ctx` 并分派；模块缺失时回退为空容器。
+
+### `core/model-protocol.js`（阶段 C）
+
+纯协议转换：`textParts`、`streamDelta`、`mergeUsage`、`parseResponse`、`usageOf`、
+`tokensOf`、`usageNormalized`、`toolParamsOf`、`toolDefsPayload`、
+`toAnthropicMessages`、`toGeminiContents`、`buildToolRequest(deps,payload)`、
+`parseToolArgs`、`clean`、`kindToCode`、`parseRawResponse(shape,data,opts)`。
+
+- 不读 `REGISTRY`、不发请求；供应商私有字段只在本层解读。
+- 工具参数非法 JSON 显式 `TOOL_CALL_PARSE_ERROR`；空内容 `INVALID_RESPONSE`。
+- usage 缺失保持 `null`，不伪造 token。
+
+### `core/sse.js`（阶段 C）
+
+`AstroSSE.read(res, shape, acc, onDelta, { streamDelta, mergeUsage })`
+
+- 跨 chunk、UTF-8 分段、`[DONE]`、流内 `error`、多行 `data`、非法 JSON 计数。
+- 不重试、不切换来源；取消/异常交回 `Sources` 分类。
+
+### `core/source-adapters.js`（阶段 C）
+
+查询转换与条目归一化：`enQueryFor`、`parseArxivXml`、`normalizeNasa/OpenAlex/S2/Crossref/Ads/Wiki*`、
+`blankItem/findUncertainty/versionOf/crossrefText/crossrefDate/xmlInner/invAbstract`。
+
+- 不 fetch、不读缓存、不改健康度；缺失字段保持空值，不编造 DOI/arXiv/pdfUrl。
+- `Sources` 保留 `generate/generateRaw/streamChat/searchMany/diagnose/parseArxivXml` 等公开入口，
+  内部委托到以上模块。
+
+### `core/control.js`（阶段 D）
+
+- 新增 `settleInterruption(env, runner)`：统一处理 `aborted / paused / waitingApproval`，
+  返回 `resultOf(...)`；暂停仅在 `confirmPauseWith` 持久化成功后确认。
+- `run` 内新增两个显式阶段：
+  - `researchPhase(plan, research, freshAnswer, lastCoverage)` → `{settled, plan, runner, research, freshAnswer, lastCoverage}`
+  - `criticPhase(plan, answer, freshAnswer)` → `{settled, criticResult, freshAnswer}`
+- 阶段只返回最新输入/输出与停止原因；`TaskState` 推进与最终交付仍由 `run` 协调。
+- 主执行、重规划、研究扩展、Critic 补证共用同一中断/保存语义；补证成功必须重建答案。
+
+---
+
+## 5. 迁移与回退
+
+- 迁移方式：新增文件 + `index.html` 显式加载顺序（协议/SSE/适配 → Sources；
+  章节注册表 → app），旧公开入口保持，内部委托。
+- Node 单文件测试兼容：`Sources` 在缺少全局模块且有 `require` 时按相对路径补齐依赖。
+- 构建：`node tools/sync-csp-hash.js`（无变更时提示已最新）、`node tools/build-standalone.js`
+  （95 个内联脚本，4407 KB）；`astrum-standalone.html` 为忽略产物，不纳入提交。
+- 回退：撤销本次 `core/app.js`、`core/control.js`、`core/sources.js` 的委托改动与
+  `index.html` 新增 script 行即可恢复旧实现；新模块为独立文件，删除不影响其他模块。
+
+---
+
+## 6. 验证记录（本地实测）
+
+| 检查 | 命令 | 结果 |
+|---|---|---|
+| 协议/SSE/适配 | `node tools/v3-model-protocol-test.js` | 28/28 |
+| 章节注册表 | `node tools/v3-answer-sections-test.js` | 24/24 |
+| 离线核心（CI 同款） | 提取 `.github/workflows/test.yml` offline-core 全部 `run` | 62/62 命令通过 |
+| 浏览器/file://（CI 同款） | 提取 offline-browser 全部 `run` | 23/23 命令通过 |
+| 部署静态 | `node tools/v1-2-deploy-test.js` | 21/21 |
+| CI 配置 | `node tools/v1-4-ci-test.js` | 22/22 |
+| Pages 子路径 | `node tools/v1-4-pages-test.js` | 32/32 |
+| CSP 行为 | `node tools/csptest.js` | 6/6 |
+| 每日增量 | `node tools/daily-test.js` | 通过 |
+| 国际化扫描 | `node tools/i18n-scan.js --quiet --max=0` | 界面 0 条（0 ≤ 0） |
+| 构建 | `node tools/sync-csp-hash.js`、`node tools/build-standalone.js` | 哈希最新；单文件构建成功 |
+
+未执行 / 未覆盖：
+
+- 真实 Provider 网络调用（无用户 Key；`v1-9-provider-test` 在无 Key 时返回 exit 2 属预期）。
+- GitHub Actions 远端运行与 Pages 线上验证（本轮禁止远程写入）。
+- 真实移动设备与多浏览器矩阵（仅本机 Chrome headless）。
+- 真实长时间流式/大附件压力（仅固定 fixture）。
+
+本轮过程中 `csptest.js` 首次失败，原因是探针只加载 `core/sources.js` 而未加载新协议模块；
+已按真实加载顺序补充三个 `<script>` 后 6/6 通过（属接线修正，未改断言）。
+
+---
+
+## 7. 风险与后续建议
+
+- 风险：`answer-sections.js` 与 `app.js` 的界面能力通过 `ctx` 耦合，新增能力需同步扩展 `ctx`；
+  协议层签名变化需同步 `Sources` 包装；本地 Chrome 与 Linux CI 存在细微差异。
+- 建议（不在本轮实施）：全仓 ESM/TS 化、渲染器快照测试、真实 Provider 契约测试、
+  观察规划产品化、后端任务队列。

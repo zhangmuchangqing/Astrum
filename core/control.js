@@ -351,6 +351,44 @@
     return out;
   }
 
+  /* 统一中断收尾：主执行、重规划、研究扩展、Critic 补证共用同一语义。
+   * 返回 null 表示可继续；返回对象表示本阶段必须立即结束。
+   * 暂停只有在持久化成功后才确认；保存失败不承诺刷新后可恢复。 */
+  async function settleInterruption(env, runner) {
+    if (!runner || !(runner.aborted || runner.paused || runner.waitingApproval)) return null;
+    var T = root.AstroTask;
+    var state = env.state;
+    releaseRun(state.id, env.runCtl);
+    function done(extra) {
+      return resultOf(env.prepared, state, runner, null, null, extra);
+    }
+    if (runner.aborted) {
+      if (T) T.appendEvent(state, 'task.cancelled', { reason: 'user' });
+      if (T) T.transition(state, 'ABORTED');
+      env.emit();
+      var cp = { ok: true, error: null };
+      try { await env.persist(); } catch (e) {
+        cp = { ok: false, error: (e && e.code) || 'PERSIST_TX_FAILED' };
+      }
+      return done({ cancelled: true, verdict: 'ABORTED', legacy: false,
+        persistFailed: !cp.ok, error: cp.error });
+    }
+    if (runner.paused) {
+      var fin = await confirmPauseWith(state, env.persist);
+      env.emit();
+      if (!fin.ok) {
+        return done({ paused: false, pauseRequested: true, verdict: 'PAUSE_PERSIST_FAILED',
+          error: fin.error, resumable: true, legacy: false });
+      }
+      return done({ paused: true, verdict: 'PAUSED', resumable: true, legacy: false });
+    }
+    env.emit();
+    await env.persist();
+    return done({ paused: false, waitingApproval: !!runner.waitingApproval,
+      waitingStepId: runner.stepId || null, verdict: 'WAITING_APPROVAL',
+      resumable: true, legacy: false });
+  }
+
   async function run(query, ctx, cfg, opts) {
     opts = opts || {};
     var AC = root.AgentCore;
@@ -511,6 +549,12 @@
      * activeRuns / makeRunController / runSignalOf / releaseRun 均定义在本文件顶部。 */
     var runCtl = makeRunController(state.id, opts.signal || null, state);
     var runSignal = runSignalOf(runCtl, opts);
+    /* 阶段环境：中断/保存/事件共用的最小依赖集合，显式传给子阶段。 */
+    var runEnv = {
+      state: state, prepared: prepared, runCtl: runCtl, opts: opts,
+      persist: function () { return persist(); },
+      emit: function () { emitNew(state, eventIndex, opts); }
+    };
     var runner = await O.runPlan(prepared.plan, state, {
       registry: rt.registry, ctx: ctx, cfg: cfg, adapter: rt.adapter,
       signal: runSignal,
@@ -521,49 +565,9 @@
       onStepStarted: notifyStepStarted
     });
 
-    if (runner && runner.aborted) {
-      releaseRun(state.id, runCtl);
-      T.appendEvent(state, 'task.cancelled', { reason: 'user' });
-      T.transition(state, 'ABORTED');
-      emitNew(state, eventIndex, opts);
-      var cancelPersist = { ok: true, error: null };
-      try { await persist(); } catch (e) {
-        cancelPersist = { ok: false, error: (e && e.code) || 'PERSIST_TX_FAILED' };
-      }
-      return resultOf(prepared, state, runner, null, null, {
-        cancelled: true, verdict: 'ABORTED', legacy: false,
-        persistFailed: !cancelPersist.ok, error: cancelPersist.error
-      });
-    }
-
-    /* P3：暂停/待审批时不推进阶段，持久化后原样返回，等待用户恢复。
-     * V2-B：暂停必须先确认持久化成功，再返回 PAUSED。 */
-    if (runner && (runner.paused || runner.waitingApproval)) {
-      releaseRun(state.id, runCtl);
-      if (runner.paused) {
-        var pauseFin = await confirmPauseWith(state, persist);
-        emitNew(state, eventIndex, opts);
-        if (!pauseFin.ok) {
-          return resultOf(prepared, state, runner, null, null, {
-            paused: false, pauseRequested: true, verdict: 'PAUSE_PERSIST_FAILED',
-            error: pauseFin.error, resumable: true, legacy: false
-          });
-        }
-        return resultOf(prepared, state, runner, null, null, {
-          paused: true, verdict: 'PAUSED', resumable: true, legacy: false
-        });
-      }
-      emitNew(state, eventIndex, opts);
-      await persist();
-      return resultOf(prepared, state, runner, null, null, {
-        paused: false,
-        waitingApproval: !!runner.waitingApproval,
-        waitingStepId: runner.stepId || null,
-        verdict: 'WAITING_APPROVAL',
-        resumable: true,
-        legacy: false
-      });
-    }
+    /* 主执行后的取消/暂停/待审批统一收尾（含持久化确认）。 */
+    var mainSettled = await settleInterruption(runEnv, runner);
+    if (mainSettled) return mainSettled;
 
     /* C4：关键步骤失败且尚有预算 → 仅重组 compose 依赖，保留成功结果 */
     var replans = 0;
@@ -607,231 +611,196 @@
       });
       currentPlan = newPlan;
 
-      if (runner && runner.aborted) {
-        releaseRun(state.id, runCtl);
-        T.appendEvent(state, 'task.cancelled', { reason: 'user' });
-        T.transition(state, 'ABORTED');
-        emitNew(state, eventIndex, opts);
-        var cancelPersistX = { ok: true, error: null };
-        try { await persist(); } catch (e) {
-          cancelPersistX = { ok: false, error: (e && e.code) || 'PERSIST_TX_FAILED' };
-        }
-        return resultOf(prepared, state, runner, null, null, {
-          cancelled: true, verdict: 'ABORTED', legacy: false,
-          persistFailed: !cancelPersistX.ok, error: cancelPersistX.error
-        });
-      }
-      if (runner && runner.paused) {
-        releaseRun(state.id, runCtl);
-        var pauseFin2 = await confirmPauseWith(state, persist);
-        emitNew(state, eventIndex, opts);
-        if (!pauseFin2.ok) {
-          return resultOf(prepared, state, runner, null, null, {
-            paused: false, pauseRequested: true, verdict: 'PAUSE_PERSIST_FAILED',
-            error: pauseFin2.error, resumable: true, legacy: false
-          });
-        }
-        return resultOf(prepared, state, runner, null, null, {
-          paused: true, verdict: 'PAUSED', resumable: true, legacy: false
-        });
-      }
+      var replanSettled = await settleInterruption(runEnv, runner);
+      if (replanSettled) return replanSettled;
     }
 
     checkpointCriticalSteps(state, cpWritten);
 
-    /* V1.5：Research Loop。只在显式启用时运行，保持旧测试与旧调用默认行为不变。
-     * 只追加 evidence.search，不改写已完成步骤；受 appends/searches 预算与 2 轮上限约束。 */
-    var appendRounds = 0;
-    var research = (runner && runner.answer && runner.answer.research) ? runner.answer.research : null;
-    var freshAnswer = null;
-    var lastCoverage = null;
-    while (opts.researchLoop && appendRounds < 2 && root.AstroEvaluator &&
-      root.AstroPlanner && currentPlan && !(opts.signal && opts.signal.aborted)) {
-      var decision = null;
-      try {
-        decision = root.AstroEvaluator.decide({
-          state: state, plan: currentPlan,
-          research: research || null,
-          opts: { query: prepared.query, signal: runSignal, maxAppends: 2 }
-        });
-      } catch (e) { decision = null; }
-      if (!decision) break;
-      if (decision.coverage) lastCoverage = decision.coverage;
-      T.appendEvent(state, 'progress.decided', {
-        action: decision.action, reason: String(decision.reason || '').slice(0, 80)
-      });
-      if (decision.action !== 'append') break;
-
-      var expanded = null;
-      try {
-        expanded = root.AstroPlanner.expand(currentPlan, {
-          gaps: decision.gaps || [],
-          basis: decision.append ? [decision.append] : [],
-          direction: decision.direction || 'positive',
-          conflicts: [],
-          conflictKeys: root.AstroEvaluator.conflictKeysFrom
-            ? root.AstroEvaluator.conflictKeysFrom(decision) : []
-        }, { registry: rt.registry, budget: state.budget, query: prepared.query });
-      } catch (e) { expanded = null; }
-      if (!expanded) break;
-      /* ADR-001/预算：追加动作只扣 appends；searches 由 Runner 按实际工具成本扣减（避免双重扣减）。 */
-      try { T.spend(state.budget, { appends: 1 }); }
-      catch (e) { break; }
-
-      var known = {};
-      state.steps.forEach(function (s) { known[s.id] = 1; });
-      expanded.steps.forEach(function (s) {
-        if (!known[s.id]) { state.steps.push(T.makeStep(s)); known[s.id] = 1; }
-      });
-      state.plan = expanded;
-      currentPlan = expanded;
-      T.appendEvent(state, 'plan.expanded', {
-        action: 'append', reason: String(decision.reason || '').slice(0, 80)
-      });
-      T.transition(state, 'PROGRESS');
-      T.transition(state, 'PLAN');
-      T.transition(state, 'EXECUTE');
-      runner = await O.runPlan(expanded, state, {
-        registry: rt.registry, ctx: ctx, cfg: cfg, adapter: rt.adapter,
-        signal: runSignal,
-        onBatchSettled: onBatchSettled,
-        onStepStarted: notifyStepStarted
-      });
-      appendRounds += 1;
-      checkpointCriticalSteps(state, cpWritten);
-      if (runner && runner.aborted) {
-        releaseRun(state.id, runCtl);
-        T.appendEvent(state, 'task.cancelled', { reason: 'user' });
-        T.transition(state, 'ABORTED');
-        emitNew(state, eventIndex, opts);
-        var cancelPersistX = { ok: true, error: null };
-        try { await persist(); } catch (e) {
-          cancelPersistX = { ok: false, error: (e && e.code) || 'PERSIST_TX_FAILED' };
-        }
-        return resultOf(prepared, state, runner, null, null, {
-          cancelled: true, verdict: 'ABORTED', legacy: false,
-          persistFailed: !cancelPersistX.ok, error: cancelPersistX.error
-        });
-      }
-      if (runner && runner.paused) {
-        releaseRun(state.id, runCtl);
-        var pauseFin3 = await confirmPauseWith(state, persist);
-        emitNew(state, eventIndex, opts);
-        if (!pauseFin3.ok) {
-          return resultOf(prepared, state, runner, null, null, {
-            paused: false, pauseRequested: true, verdict: 'PAUSE_PERSIST_FAILED',
-            error: pauseFin3.error, resumable: true, legacy: false
-          });
-        }
-        return resultOf(prepared, state, runner, null, null, {
-          paused: true, verdict: 'PAUSED', resumable: true, legacy: false
-        });
-      }
-
-      /* 每轮用最新成功步骤重建 research，供下一轮判断；不改变旧 answer 契约。 */
-      try {
-        var fresh = rt.adapter.deliverWithDelivery(prepared.query, ctx, cfg, successfulStepResults(state),
-          { compare: state.mode === 'compare' || !!opts.forceCompare });
-        if (fresh && fresh.answer) {
-          freshAnswer = fresh;
-          if (fresh.answer.research) research = fresh.answer.research;
-        }
-      } catch (e) { /* 刷新失败不阻断；下一轮沿用已有 research */ }
-    }
-
-    /* V2 P0-D：Critic 独立评审。仅对 postCritic 计划生效；可用 opts.critic=false 关闭。
-     * 审查只读：不删除证据、不改写 Agent 成果，只附加评审结果与边界说明。 */
-    var criticResult = null;
-    if (currentPlan && currentPlan.postCritic && opts.critic !== false && root.AstroCriticAgent) {
-      var criticAnswer = freshAnswer ? freshAnswer.answer : (runner ? runner.answer : null);
-      if (criticAnswer) {
+    /* 阶段：研究扩展。受预算/轮数约束；中断与保存语义复用 settleInterruption。
+     * 返回最新的 plan/runner/research/answer 与停止结果，不直接改任务终态。 */
+    var researchPhase = async function (planIn, researchIn, freshAnswerIn, lastCoverageIn) {
+      var plan = planIn;
+      var research = researchIn;
+      var freshAnswer = freshAnswerIn;
+      var lastCoverage = lastCoverageIn;
+      var appendRounds = 0;
+      while (opts.researchLoop && appendRounds < 2 && root.AstroEvaluator &&
+        root.AstroPlanner && plan && !(opts.signal && opts.signal.aborted)) {
+        var decision = null;
         try {
-          criticResult = root.AstroCriticAgent.review({
-            state: state, plan: currentPlan, answer: criticAnswer,
-            stepResults: successfulStepResults(state), query: prepared.query
+          decision = root.AstroEvaluator.decide({
+            state: state, plan: plan,
+            research: research || null,
+            opts: { query: prepared.query, signal: runSignal, maxAppends: 2 }
           });
-        } catch (e) { criticResult = null; }
+        } catch (e) { decision = null; }
+        if (!decision) break;
+        if (decision.coverage) lastCoverage = decision.coverage;
+        T.appendEvent(state, 'progress.decided', {
+          action: decision.action, reason: String(decision.reason || '').slice(0, 80)
+        });
+        if (decision.action !== 'append') break;
 
-        /* 最多一次补充取证：NEEDS_EVIDENCE 且预算允许时，追加一个定向检索步骤。 */
-        if (criticResult && criticResult.verdict === 'NEEDS_EVIDENCE' && criticResult.retryable &&
-          !opts._criticRetried && root.AstroPlanner && root.AstroPlanner.expand &&
-          T.canAfford(state.budget, { appends: 1, searches: 1 }) &&
-          !(runSignal && runSignal.aborted)) {
-          var expPlan = null;
-          try {
-            expPlan = root.AstroPlanner.expand(currentPlan, {
-              basis: [{ code: 'critical_claim_without_support', text: criticResult.missingEvidence[0] || prepared.query }],
-              direction: 'positive', conflicts: [], conflictKeys: []
-            }, { registry: rt.registry, budget: state.budget, query: criticResult.missingEvidence[0] || prepared.query });
-          } catch (e2) { expPlan = null; }
-          if (expPlan) {
-            T.spend(state.budget, { appends: 1 });
-            var knownCritic = {};
-            state.steps.forEach(function (s) { knownCritic[s.id] = 1; });
-            expPlan.steps.forEach(function (s) {
-              if (!knownCritic[s.id]) { state.steps.push(T.makeStep(s)); knownCritic[s.id] = 1; }
-            });
-            state.plan = expPlan;
-            currentPlan = expPlan;
-            T.appendEvent(state, 'critic.supplement', { reason: String(criticResult.missingEvidence[0] || '').slice(0, 80) });
-            T.transition(state, 'PROGRESS');
-            T.transition(state, 'PLAN');
-            T.transition(state, 'EXECUTE');
-            runner = await O.runPlan(expPlan, state, {
-              registry: rt.registry, ctx: ctx, cfg: cfg, adapter: rt.adapter,
-              signal: runSignal,
-              onBatchSettled: onBatchSettled,
-              onStepStarted: notifyStepStarted
-            });
-            /* 补充取证同样必须尊重取消/暂停：不得在中断后继续交付。 */
-            if (runner && (runner.aborted || runner.paused || runner.waitingApproval)) {
-              releaseRun(state.id, runCtl);
-              if (runner.aborted) T.transition(state, 'ABORTED');
-              emitNew(state, eventIndex, opts);
-              await persist();
-              return resultOf(prepared, state, runner, null, null, runner.aborted
-                ? { cancelled: true, verdict: 'ABORTED', legacy: false }
-                : { paused: !!runner.paused, waitingApproval: !!runner.waitingApproval, resumable: true,
-                  verdict: runner.paused ? 'PAUSED' : 'WAITING_APPROVAL', legacy: false });
-            }
-            /* W2：补证后必须用最新成功步骤重建答案，否则新证据不会进入最终汇总。
-             * 与研究循环保持同一刷新路径；刷新失败才退回 Runner 自带答案。 */
-            var supAnswer = null;
-            try {
-              supAnswer = rt.adapter.deliverWithDelivery(prepared.query, ctx, cfg, successfulStepResults(state),
-                { compare: state.mode === 'compare' || !!opts.forceCompare });
-            } catch (e6) { supAnswer = null; }
-            if (supAnswer && supAnswer.answer) {
-              freshAnswer = supAnswer;
-              criticAnswer = supAnswer.answer;
-            } else if (runner && runner.answer) {
-              freshAnswer = { answer: runner.answer, delivery: extractDelivery(state) };
-              criticAnswer = runner.answer;
-            }
-            try {
-              criticResult = root.AstroCriticAgent.review({
-                state: state, plan: currentPlan, answer: criticAnswer,
-                stepResults: successfulStepResults(state), query: prepared.query, retried: true
-              });
-            } catch (e3) { /* 保留首次评审结果 */ }
-          }
+        var expanded = null;
+        try {
+          expanded = root.AstroPlanner.expand(plan, {
+            gaps: decision.gaps || [],
+            basis: decision.append ? [decision.append] : [],
+            direction: decision.direction || 'positive',
+            conflicts: [],
+            conflictKeys: root.AstroEvaluator.conflictKeysFrom
+              ? root.AstroEvaluator.conflictKeysFrom(decision) : []
+          }, { registry: rt.registry, budget: state.budget, query: prepared.query });
+        } catch (e) { expanded = null; }
+        if (!expanded) break;
+        /* 追加动作只扣 appends；searches 由 Runner 按实际工具成本扣减。 */
+        try { T.spend(state.budget, { appends: 1 }); }
+        catch (e) { break; }
+
+        var known = {};
+        state.steps.forEach(function (s) { known[s.id] = 1; });
+        expanded.steps.forEach(function (s) {
+          if (!known[s.id]) { state.steps.push(T.makeStep(s)); known[s.id] = 1; }
+        });
+        state.plan = expanded;
+        plan = expanded;
+        T.appendEvent(state, 'plan.expanded', {
+          action: 'append', reason: String(decision.reason || '').slice(0, 80)
+        });
+        T.transition(state, 'PROGRESS');
+        T.transition(state, 'PLAN');
+        T.transition(state, 'EXECUTE');
+        runner = await O.runPlan(expanded, state, {
+          registry: rt.registry, ctx: ctx, cfg: cfg, adapter: rt.adapter,
+          signal: runSignal,
+          onBatchSettled: onBatchSettled,
+          onStepStarted: notifyStepStarted
+        });
+        appendRounds += 1;
+        checkpointCriticalSteps(state, cpWritten);
+        var extSettled = await settleInterruption(runEnv, runner);
+        if (extSettled) {
+          return { settled: extSettled, plan: plan, runner: runner, research: research,
+            freshAnswer: freshAnswer, lastCoverage: lastCoverage };
         }
 
-        if (criticResult) {
-          state.eval = state.eval || {};
-          state.eval.critic = criticResult;
-          if (criticAnswer) root.AstroCriticAgent.applyToAnswer(criticAnswer, criticResult);
+        /* 每轮用最新成功步骤重建 research，供下一轮判断。 */
+        try {
+          var fresh = rt.adapter.deliverWithDelivery(prepared.query, ctx, cfg, successfulStepResults(state),
+            { compare: state.mode === 'compare' || !!opts.forceCompare });
+          if (fresh && fresh.answer) {
+            freshAnswer = fresh;
+            if (fresh.answer.research) research = fresh.answer.research;
+          }
+        } catch (e) { /* 刷新失败不阻断；下一轮沿用已有 research */ }
+      }
+      return { settled: null, plan: plan, runner: runner, research: research,
+        freshAnswer: freshAnswer, lastCoverage: lastCoverage };
+    };
+
+    /* 阶段：Critic 评审与一次补证。评审只读；补证成功后必须重建答案。 */
+    var criticPhase = async function (planIn, criticAnswerIn, freshAnswerIn) {
+      var plan = planIn;
+      var criticAnswer = criticAnswerIn;
+      var freshAnswer = freshAnswerIn;
+      var criticResult = null;
+      if (!(plan && plan.postCritic && opts.critic !== false && root.AstroCriticAgent) || !criticAnswer) {
+        return { settled: null, criticResult: null, freshAnswer: freshAnswer };
+      }
+      try {
+        criticResult = root.AstroCriticAgent.review({
+          state: state, plan: plan, answer: criticAnswer,
+          stepResults: successfulStepResults(state), query: prepared.query
+        });
+      } catch (e) { criticResult = null; }
+
+      /* 最多一次补充取证：NEEDS_EVIDENCE 且预算允许时，追加一个定向检索步骤。 */
+      if (criticResult && criticResult.verdict === 'NEEDS_EVIDENCE' && criticResult.retryable &&
+        !opts._criticRetried && root.AstroPlanner && root.AstroPlanner.expand &&
+        T.canAfford(state.budget, { appends: 1, searches: 1 }) &&
+        !(runSignal && runSignal.aborted)) {
+        var expPlan = null;
+        try {
+          expPlan = root.AstroPlanner.expand(plan, {
+            basis: [{ code: 'critical_claim_without_support', text: criticResult.missingEvidence[0] || prepared.query }],
+            direction: 'positive', conflicts: [], conflictKeys: []
+          }, { registry: rt.registry, budget: state.budget, query: criticResult.missingEvidence[0] || prepared.query });
+        } catch (e2) { expPlan = null; }
+        if (expPlan) {
+          T.spend(state.budget, { appends: 1 });
+          var knownCritic = {};
+          state.steps.forEach(function (s) { knownCritic[s.id] = 1; });
+          expPlan.steps.forEach(function (s) {
+            if (!knownCritic[s.id]) { state.steps.push(T.makeStep(s)); knownCritic[s.id] = 1; }
+          });
+          state.plan = expPlan;
+          plan = expPlan;
+          T.appendEvent(state, 'critic.supplement', { reason: String(criticResult.missingEvidence[0] || '').slice(0, 80) });
+          T.transition(state, 'PROGRESS');
+          T.transition(state, 'PLAN');
+          T.transition(state, 'EXECUTE');
+          runner = await O.runPlan(expPlan, state, {
+            registry: rt.registry, ctx: ctx, cfg: cfg, adapter: rt.adapter,
+            signal: runSignal,
+            onBatchSettled: onBatchSettled,
+            onStepStarted: notifyStepStarted
+          });
+          /* 补充取证同样必须尊重取消/暂停：不得在中断后继续交付。 */
+          var supSettled = await settleInterruption(runEnv, runner);
+          if (supSettled) {
+            return { settled: supSettled, criticResult: criticResult, freshAnswer: freshAnswer };
+          }
+          /* W2：补证后必须用最新成功步骤重建答案，否则新证据不会进入最终汇总。 */
+          var supAnswer = null;
           try {
-            T.appendEvent(state, 'critic.reviewed', {
-              verdict: criticResult.verdict,
-              fixes: (criticResult.requiredFixes || []).length
+            supAnswer = rt.adapter.deliverWithDelivery(prepared.query, ctx, cfg, successfulStepResults(state),
+              { compare: state.mode === 'compare' || !!opts.forceCompare });
+          } catch (e6) { supAnswer = null; }
+          if (supAnswer && supAnswer.answer) {
+            freshAnswer = supAnswer;
+            criticAnswer = supAnswer.answer;
+          } else if (runner && runner.answer) {
+            freshAnswer = { answer: runner.answer, delivery: extractDelivery(state) };
+            criticAnswer = runner.answer;
+          }
+          try {
+            criticResult = root.AstroCriticAgent.review({
+              state: state, plan: plan, answer: criticAnswer,
+              stepResults: successfulStepResults(state), query: prepared.query, retried: true
             });
-          } catch (e4) { /* ignore */ }
+          } catch (e3) { /* 保留首次评审结果 */ }
         }
       }
-    }
 
-    releaseRun(state.id, runCtl);
+      if (criticResult) {
+        state.eval = state.eval || {};
+        state.eval.critic = criticResult;
+        if (criticAnswer) root.AstroCriticAgent.applyToAnswer(criticAnswer, criticResult);
+        try {
+          T.appendEvent(state, 'critic.reviewed', {
+            verdict: criticResult.verdict,
+            fixes: (criticResult.requiredFixes || []).length
+          });
+        } catch (e4) { /* ignore */ }
+      }
+      return { settled: null, criticResult: criticResult, freshAnswer: freshAnswer };
+    };
+
+    var research0 = (runner && runner.answer && runner.answer.research) ? runner.answer.research : null;
+    var ext = await researchPhase(currentPlan, research0, null, null);
+    if (ext.settled) return ext.settled;
+    currentPlan = ext.plan;
+    runner = ext.runner;
+    var freshAnswer = ext.freshAnswer;
+    var lastCoverage = ext.lastCoverage;
+
+    var criticOut = await criticPhase(currentPlan,
+      freshAnswer ? freshAnswer.answer : (runner ? runner.answer : null), freshAnswer);
+    if (criticOut.settled) return criticOut.settled;
+    var criticResult = criticOut.criticResult;
+    freshAnswer = criticOut.freshAnswer;
+
     var answer = runner ? runner.answer : null;
     var delivery = extractDelivery(state);
     if (freshAnswer) { answer = freshAnswer.answer; delivery = freshAnswer.delivery; }
