@@ -10,10 +10,374 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-03",
-    "generatedAt": "2026-12-04T01:48:17.374Z",
+    "updated": "2026-12-04",
+    "generatedAt": "2026-12-04T01:48:35.986Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.03957",
+        "title": "Soft-photon heating in a bubbly Universe: impact of phenomenological radio excess on 21-cm observables",
+        "authors": [
+          "Jiten Dhandha",
+          "Sidharth Chambocheri Veetil",
+          "Bryce Cyr"
+        ],
+        "summary": "The tentative EDGES detection of a deep 21-cm absorption trough at $z\\approx17$ has motivated models of bright early radio backgrounds from conventional and exotic sources. While such backgrounds deepen the absorption si…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T14:56:01Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T14:56:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.03957",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.03968",
+        "title": "Agentic program search for primordial black hole models in single-field inflation",
+        "authors": [
+          "Ze-Yu Peng",
+          "Qing-Yu Lan",
+          "Zhan-He Wang"
+        ],
+        "summary": "A single-field model of inflation responsible for primordial black hole (PBH) dark matter while remaining consistent with the cosmic microwave background (CMB) is difficult to construct. In this paper, we automate this c…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T15:03:48Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T15:03:48Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.03968",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04001",
+        "title": "Potential detection of embedded planets with circumplanetary disks in the near- to mid-infrared, from VLT/ERIS to ELT/METIS",
+        "authors": [
+          "Lukas Hildebrandt",
+          "Davide Fedele",
+          "Sebastian Wolf"
+        ],
+        "summary": "Direct detection of embedded protoplanets in circumstellar disks (CSDs) is a key challenge in planet formation studies. We investigate the feasibility of observing embedded, accreting massive protoplanets and their circu…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T15:25:46Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T15:25:46Z",
+        "doi": "10.1051/0004-6361/202660165",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04001",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04041",
+        "title": "A Two-Station Search for Extragalactic Sub-Minute Optical Bursts",
+        "authors": [
+          "G. Megias Homar",
+          "W. J. Marshall",
+          "H. Corbett"
+        ],
+        "summary": "Searches for sub-minute optical bursts (SMOBs) are limited by false positives from satellites and space debris glints, making single-station detections difficult to validate. We report results from a two-station pilot ca…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T15:46:58Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T15:46:58Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04041",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04112",
+        "title": "Cross-Correlating Lyman-$α$ Absorption and FRB Dispersion at Cosmic Noon --- Complementary Tracers of the IGM",
+        "authors": [
+          "Kito Liao",
+          "Kentaro Nagamine",
+          "Yuri Oku"
+        ],
+        "summary": "The Ly$α$ forest absorption and fast radio burst dispersion measure provide complementary probes of cosmic baryons, tracing neutral hydrogen and ionized gas, respectively. Using the CROCODILE cosmological hydrodynamical…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T16:26:43Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T16:26:43Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04112",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04127",
+        "title": "Relativistic Tensor Virial Theorem in FLRW Spacetimes",
+        "authors": [
+          "P. P. Avelino",
+          "S. R. Pinto"
+        ],
+        "summary": "We derive a relativistic tensor virial identity for spatially localized systems with negligible self-gravity in a spatially flat Friedmann-Lemaître-Robertson-Walker spacetime, explicitly accounting for the effects of cos…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T16:35:19Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T16:35:19Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04127",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04150",
+        "title": "Circumstellar Disk Depletion Despite Continued Streamer Infall in Ideal MHD",
+        "authors": [
+          "Nadine H. Soliman",
+          "Philip F. Hopkins"
+        ],
+        "summary": "Using a high-resolution, ideal magnetohydrodynamic (MHD) STARFORGE simulation, we follow the formation of a solar-mass protostar and its circumstellar disk from molecular cloud scales ($3\\,\\mathrm{pc}$) down to sub-au re…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T16:49:04Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T16:49:04Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04150",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04173",
+        "title": "Homogeneous Analysis of the Most Distant Old Open Cluster Berkeley 29",
+        "authors": [
+          "Seliz Koç"
+        ],
+        "summary": "In this study, we investigate the remarkably distant open cluster Berkeley 29 and present a comprehensive astrophysical and kinematic analysis utilizing the high-precision \\textit{Gaia} DR3 database. By applying the five…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T17:02:38Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T17:02:38Z",
+        "doi": "10.1002/asna.70183",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04173",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04198",
+        "title": "The importance of void environment in cosmological statistics: A comparison across different void definitions",
+        "authors": [
+          "Jorge F. Bustillos",
+          "Carlos M. Correa",
+          "Dante J. Paz"
+        ],
+        "summary": "The void-in-void and void-in-cloud dichotomy governs cosmic void evolution, yet existing classification schemes are calibrated to specific void-finding algorithms and cannot be applied across heterogeneous catalogues. We…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T17:26:18Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T17:26:18Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04198",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04247",
+        "title": "Gaia Data Release 4: Scientific validation of the astrophysical parameters",
+        "authors": [
+          "U. Heiter",
+          "A. Lobel",
+          "R. Carballo"
+        ],
+        "summary": "In Gaia Data Release 4 (GDR4) astrophysical parameters are derived by the Apsis processing system, which delivers classifications for almost two billion sources, and redshifts, stellar atmospheric and evolutionary parame…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T17:55:43Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T17:55:43Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04247",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04279",
+        "title": "Gaia Data Release 4: Dormant black holes discovered in binaries",
+        "authors": [
+          "Gaia Collaboration",
+          "T. Mazeh",
+          "P. Panuzzo"
+        ],
+        "summary": "Context. Stellar mass black holes (BHs) in binary systems provide key constraints on massive-star evolution and supernova mechanisms. The millions of binaries identified in Gaia DR4 now offer an unprecedented opportunity…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T18:20:36Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T18:20:36Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04279",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04297",
+        "title": "Compact groups of galaxies in DESI DR1",
+        "authors": [
+          "Ailen R. Callen",
+          "Eugenia Diaz-Gimenez",
+          "Ariel Zandivarez"
+        ],
+        "summary": "[Abridged] Compact groups (CGs) of galaxies are among the densest galaxy environments in the Universe and are ideal for studying galaxy interactions and evolution, but most available CG catalogues are limited to the loca…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T18:33:21Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T18:33:21Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04297",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04307",
+        "title": "Evidence of cluster-dynamical effects in the formation of Gaia DR4 black holes",
+        "authors": [
+          "Daniel Marín Pina",
+          "Stefano Rinaldi",
+          "Michela Mapelli"
+        ],
+        "summary": "The Gaia Data Release 4 (DR4) contains 26 candidate dormant black holes (BHs) in detached binaries with luminous companions, the first sample large enough for population studies. Their formation channel, isolated binarie…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T18:39:38Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T18:39:38Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04307",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04310",
+        "title": "Untangling binary star systems with single-epoch APOGEE spectra",
+        "authors": [
+          "Rhys Seeburger",
+          "Andrew K. Saydjari",
+          "Hans-Walter Rix"
+        ],
+        "summary": "The third Gaia data release provides $\\sim$440,000 non-single-star (NSS) solutions -- astrometric, spectroscopic (SB1, SB2), and eclipsing -- the largest homogeneous ensemble of binary orbits to date. Yet most characteri…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T18:41:28Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T18:41:28Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04310",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04337",
+        "title": "Signatures of Nucleosynthesis from Type Ia Supernovae in the MeV Background",
+        "authors": [
+          "Nikita S. Khatiya",
+          "Dhruv S. Bal",
+          "Dieter H. Hartmann"
+        ],
+        "summary": "Although Type Ia Supernova (SN Ia) are widely used as standard candles, the nature of their progenitors remains unclear. The progenitor channel guides the delay-time distribution (DTD), a key probe into these systems. We…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T18:55:05Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T18:55:05Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04337",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "id": "2612.04351",
+        "title": "Architecture-Agnostic Exascale Star-by-Star Simulation of Our Galaxy",
+        "authors": [
+          "Keiya Hirashima",
+          "Naoto Harada",
+          "Takayuki R. Saitoh"
+        ],
+        "summary": "Resolving individual stars in simulations of the Milky Way (MW), where we live, is essential to understanding its formation and time evolution. Recent multi-wavelength, multi-modal observations have shown the detailed st…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-02",
+        "publishedAt": "2026-12-02T18:59:18Z",
+        "updated": "2026-12-02",
+        "updatedAt": "2026-12-02T18:59:18Z",
+        "doi": "10.1109/sc51908.2026.00007",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.04351",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
       {
         "id": "2612.03013",
         "title": "A CNN-based Morphological Examination of Two Galaxy Mergers & their Observability Timescales in the High-Temporal-Resolution TNG50 Subboxes",
@@ -376,7 +740,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-03",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "id": "2612.03616",
@@ -399,7 +763,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-03",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "id": "2612.03619",
@@ -422,7 +786,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-03",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "id": "2612.03621",
@@ -445,7 +809,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-03",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "id": "2612.03649",
@@ -9370,6 +9734,30 @@
     ],
     "news": [
       {
+        "title": "Astronomers discover a triple-star system that should not exist just 28 light-years away",
+        "summary": "Astronomers hunting for exoplanets have discovered a bizarre triple-star system just 28 light-years from Earth that seemingly should not exist. The system conta…",
+        "source": "ScienceDaily",
+        "date": "2026-12-03",
+        "url": "https://www.sciencedaily.com/releases/2026/11/261130075004.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
+        "title": "Galileo may have built a remarkable telescope that history forgot",
+        "summary": "A forgotten 1666 manuscript may reveal a previously unknown technological achievement by Galileo Galilei. A researcher discovered detailed descriptions and draw…",
+        "source": "ScienceDaily",
+        "date": "2026-12-03",
+        "url": "https://www.sciencedaily.com/releases/2026/11/261129061051.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-04",
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
+      },
+      {
         "title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
         "summary": "Future astronauts could grow their own potatoes on the Moon using little more than lunar soil and recycled organic waste. NASA-funded researchers discovered tha…",
         "source": "ScienceDaily",
@@ -9379,7 +9767,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "title": "NASA’s Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean",
@@ -9391,7 +9779,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "title": "The Milky Way appears to stare back at Earth in a stunning cosmic illusion",
@@ -9403,7 +9791,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "title": "A star exploded nearly 850 years ago but somehow survived",
@@ -9415,7 +9803,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
@@ -9427,7 +9815,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -9439,7 +9827,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-03T03:21:48.895Z"
+        "fetchedAt": "2026-12-04T01:48:35.986Z"
       },
       {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
@@ -10040,30 +10428,6 @@
         ],
         "firstSeen": "2026-11-06",
         "fetchedAt": "2026-11-07T06:52:30.519Z"
-      },
-      {
-        "title": "NASA is racing against time to save the Hubble Space Telescope",
-        "summary": "NASA is exploring a daring plan to save the legendary Hubble Space Telescope from its eventual fiery plunge into Earth's atmosphere. After more than 35 years of…",
-        "source": "ScienceDaily",
-        "date": "2026-11-04",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261104012254.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-05",
-        "fetchedAt": "2026-11-10T12:00:04.795Z"
-      },
-      {
-        "title": "A hidden star is plowing through Betelgeuse’s atmosphere, new evidence suggests",
-        "summary": "Something mysterious is disturbing Betelgeuse, and astronomers believe they have identified the culprit: a hidden companion star called Siwarha. New radio obser…",
-        "source": "ScienceDaily",
-        "date": "2026-11-04",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261103003149.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-05",
-        "fetchedAt": "2026-11-08T10:58:08.344Z"
       }
     ],
     "community": [
@@ -10117,12 +10481,12 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-04T01:48:17.374Z",
-      "lastSuccessAt": "2026-12-03T03:21:48.895Z",
-      "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 412,
+      "lastAttemptAt": "2026-12-04T01:48:35.986Z",
+      "lastSuccessAt": "2026-12-04T01:48:35.986Z",
+      "newPapers": 16,
+      "updatedPapers": 4,
+      "newNews": 2,
+      "totalPapers": 428,
       "totalNews": 58,
       "sources": {
         "papers": [
@@ -10142,9 +10506,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
