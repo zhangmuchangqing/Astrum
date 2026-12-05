@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-05",
-    "generatedAt": "2026-12-05T12:50:50.761Z",
+    "generatedAt": "2026-12-05T12:51:22.933Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -35,7 +35,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06171",
@@ -58,7 +58,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06181",
@@ -81,7 +81,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06195",
@@ -103,7 +103,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06208",
@@ -124,7 +124,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06217",
@@ -147,7 +147,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06229",
@@ -170,7 +170,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06246",
@@ -193,7 +193,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06265",
@@ -216,7 +216,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06266",
@@ -239,7 +239,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06268",
@@ -261,7 +261,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06269",
@@ -284,7 +284,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06282",
@@ -307,7 +307,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06296",
@@ -330,7 +330,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-05",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.04802",
@@ -537,7 +537,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.05932",
@@ -560,7 +560,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.05933",
@@ -629,7 +629,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.05997",
@@ -675,7 +675,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06031",
@@ -766,7 +766,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.06151",
@@ -789,7 +789,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "id": "2612.03957",
@@ -10520,7 +10520,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "Galileo may have built a remarkable telescope that history forgot",
@@ -10532,7 +10532,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
@@ -10544,7 +10544,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "NASA’s Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean",
@@ -10556,7 +10556,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "The Milky Way appears to stare back at Earth in a stunning cosmic illusion",
@@ -10568,7 +10568,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "A star exploded nearly 850 years ago but somehow survived",
@@ -10580,7 +10580,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
@@ -10592,7 +10592,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -10604,7 +10604,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-05T08:51:22.395Z"
+        "fetchedAt": "2026-12-05T12:51:22.933Z"
       },
       {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
@@ -11258,10 +11258,10 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-05T12:50:50.761Z",
-      "lastSuccessAt": "2026-12-05T08:51:22.395Z",
+      "lastAttemptAt": "2026-12-05T12:51:22.933Z",
+      "lastSuccessAt": "2026-12-05T12:51:22.933Z",
       "newPapers": 0,
-      "updatedPapers": 0,
+      "updatedPapers": 20,
       "newNews": 0,
       "totalPapers": 462,
       "totalNews": 58,
@@ -11283,9 +11283,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
