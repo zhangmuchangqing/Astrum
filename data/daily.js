@@ -10,10 +10,328 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-04",
-    "generatedAt": "2026-12-05T08:50:49.487Z",
+    "updated": "2026-12-05",
+    "generatedAt": "2026-12-05T08:51:22.395Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.06165",
+        "title": "Gaia Data Release 4: Global patterns in the quasar proper motions",
+        "authors": [
+          "Gaia Collaboration",
+          "S. A. Klioner",
+          "E. Gerlach"
+        ],
+        "summary": "Gaia Data Release 4 includes Gaia-CRF4, a catalogue of 2827696 quasars with high-quality astrometric data that define the celestial reference frame of Gaia DR4. The measured parallaxes and proper motions of quasars are i…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T17:51:50Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T17:51:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06165",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06171",
+        "title": "Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets",
+        "authors": [
+          "Gaia Collaboration",
+          "D. Ségransan",
+          "J. -B. Delisle"
+        ],
+        "summary": "Gaia DR4 delivers astrometric orbital solutions for 150 059 sources, mainly within 200 pc, with photocentric mass functions <0.5 M_sun, including 1088 two-Keplerian solutions. A significant fraction are spurious, and for…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T17:59:53Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T17:59:53Z",
+        "doi": "10.1051/0004-6361/202663",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06171",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06181",
+        "title": "Spatially Resolved Dust Obscuration at $z=5$: Insights from Live Dust Modelling",
+        "authors": [
+          "Changyeon Yu",
+          "J. K. Jang",
+          "Yohan Dubois"
+        ],
+        "summary": "Dust absorbs stellar UV/optical emission and re-emits the energy at infrared wavelengths, shaping the spectral energy distributions and observed morphologies of galaxies. Yet its spatial distribution relative to stellar…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:05:26Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:05:26Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06181",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06195",
+        "title": "A rotating black-hole mimicker at all spins: the black shell, its thermodynamics and its electromagnetic observables",
+        "authors": [
+          "Ulf Danielsson",
+          "Suvendu Giri"
+        ],
+        "summary": "Testing whether the dark compact objects we observe are Kerr black holes requires concrete alternatives. The black shell, motivated by string theory, is one such horizonless black-hole mimicker. It has an anti--de Sitter…",
+        "cat": "gr-qc",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:15:17Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:15:17Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06195",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06208",
+        "title": "GRAVITAX: testing gravity with a differentiable Boltzmann code",
+        "authors": [
+          "Alessio Spurio Mancini"
+        ],
+        "summary": "Departures from general relativity on cosmological scales can be described by two functions of time and scale, $μ$ and $Σ$, which modify the Poisson and lensing equations. The most general tests let both vary in bins of…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:18:51Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:18:51Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06208",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06217",
+        "title": "Microlensing black holes from Gaia Data Release 4",
+        "authors": [
+          "Zofia Kaczmarek",
+          "Łukasz Wyrzykowski",
+          "Mauritz Wicker"
+        ],
+        "summary": "Gaia Data Release 4 (DR4) has provided a rich dataset of time-resolved photometric and astrometric measurements. We revisit the 28 microlensing events designated as dark remnant (neutron star or black hole) lens candidat…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:25:35Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:25:35Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06217",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06229",
+        "title": "The vertex deviation of young giants with Gaia DR4: Two types of spiral arm in the Milky Way disc?",
+        "authors": [
+          "Natsuki Funakoshi",
+          "Daisuke Kawata",
+          "Brian Thorsbro"
+        ],
+        "summary": "The nature of the spiral arms of the Milky Way is still under debate. The vertex deviation, $l_{\\mathrm{v}}$, measures the tilt of the velocity ellipse in the radial--azimuthal velocity plane and provides a critical test…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:32:01Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:32:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06229",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06246",
+        "title": "Probing Regular Black Holes Through Their Explosions",
+        "authors": [
+          "Michael J. Baker",
+          "Joaquim Iguaz Juan",
+          "Aidan Symons"
+        ],
+        "summary": "The Schwarzschild metric, which describes the spacetime of a non-rotating, uncharged black hole, has a curvature singularity at the origin. Proposals to regularise this singularity modify the event horizon and the predic…",
+        "cat": "gr-qc",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:41:01Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:41:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06246",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06265",
+        "title": "Neglecting mesoscale emission plumes underestimates aerosol-cloud-climate cooling",
+        "authors": [
+          "Benjamin Hernandez",
+          "Johanna Mayer",
+          "Franziska Glassmeier"
+        ],
+        "summary": "Stratocumulus are a major source of uncertainty for recent and future trends in aerosol-cloud-climate cooling because anthropogenic aerosols can modulate non-linear transitions in their radiative properties. Using a phys…",
+        "cat": "physics.ao-ph",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:48:49Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:48:49Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06265",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06266",
+        "title": "CLS-Gaia. II. Mutual Inclinations of Giant Planets",
+        "authors": [
+          "Luke B. Handley",
+          "Andrew W. Howard",
+          "Aniket Sanghi"
+        ],
+        "summary": "Along with the masses, eccentricities, and orbital spacings of extrasolar planets, mutual inclinations between orbits are key architectural features of planetary systems. They encode the exchange of angular momentum betw…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:49:20Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:49:20Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06266",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06268",
+        "title": "The most metal-poor star cluster stream of the Sagittarius dwarf galaxy near the Sun",
+        "authors": [
+          "Akshara Viswanathan",
+          "Madeleine McKenzie"
+        ],
+        "summary": "Context: Stellar streams from dissolved star clusters retain the chemistry and orbits of their progenitors and the galaxies that once hosted them. Aim: We confirm and characterise Vaigai (Stream #17), a nearby stream can…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:50:04Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:50:04Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06268",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06269",
+        "title": "The blueprint of primeval galaxy assembly: strong UV line boosts tracing hard radiation fields unveiled in $z > 9$ JADES NIRCam galaxies",
+        "authors": [
+          "James A. A. Trussler",
+          "Daniel J. Eisenstein",
+          "William M. Baker"
+        ],
+        "summary": "The first stars and black holes power extremely hard radiation fields, traceable through high ionisation emission lines in the ultraviolet. We conduct a photometric search for such signatures of massive star formation /…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:50:06Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:50:06Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06269",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06282",
+        "title": "Tracing baryons with kinematic Sunyaev-Zel'dovich effect and Fast Radio Bursts",
+        "authors": [
+          "Alina Sabyr",
+          "Simone Ferraro",
+          "Boryana Hadzhiyska"
+        ],
+        "summary": "Kinematic Sunyaev-Zel'dovich effect (kSZ) and dispersion measure (DM) of Fast Radio Bursts (FRBs) are direct probes of the electron density in the Universe. In this work, we study their complementarity in mapping the dis…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:54:00Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:54:00Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06282",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
+      {
+        "id": "2612.06296",
+        "title": "Gaia DR4 Reveals the Coplanarity of Giant-Planet Pairs",
+        "authors": [
+          "Caleb Lammers",
+          "Juan I. Espinoza-Retamal",
+          "Joshua N. Winn"
+        ],
+        "summary": "Planetary systems that formed in a common plane can become misaligned through planet-planet scattering, secular interactions, and other dynamical disruptions. Although compact systems of small planets are known to be cop…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-03",
+        "publishedAt": "2026-12-03T18:57:01Z",
+        "updated": "2026-12-03",
+        "updatedAt": "2026-12-03T18:57:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.06296",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-05",
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
+      },
       {
         "id": "2612.04802",
         "title": "Gaia Data Release 4: The astrophysical parameters",
@@ -219,7 +537,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "id": "2612.05932",
@@ -242,7 +560,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "id": "2612.05933",
@@ -311,7 +629,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "id": "2612.05997",
@@ -357,7 +675,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "id": "2612.06031",
@@ -448,7 +766,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "id": "2612.06151",
@@ -471,7 +789,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "id": "2612.03957",
@@ -10202,7 +10520,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "Galileo may have built a remarkable telescope that history forgot",
@@ -10214,7 +10532,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
@@ -10226,7 +10544,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "NASA’s Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean",
@@ -10238,7 +10556,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "The Milky Way appears to stare back at Earth in a stunning cosmic illusion",
@@ -10250,7 +10568,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "A star exploded nearly 850 years ago but somehow survived",
@@ -10262,7 +10580,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
@@ -10274,7 +10592,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -10286,7 +10604,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-04T04:55:54.264Z"
+        "fetchedAt": "2026-12-05T08:51:22.395Z"
       },
       {
         "title": "James Webb discovers a nearly pristine galaxy from 13 billion years ago",
@@ -10940,12 +11258,12 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-05T08:50:49.487Z",
-      "lastSuccessAt": "2026-12-04T04:55:54.264Z",
-      "newPapers": 0,
-      "updatedPapers": 0,
+      "lastAttemptAt": "2026-12-05T08:51:22.395Z",
+      "lastSuccessAt": "2026-12-05T08:51:22.395Z",
+      "newPapers": 14,
+      "updatedPapers": 6,
       "newNews": 0,
-      "totalPapers": 448,
+      "totalPapers": 462,
       "totalNews": 58,
       "sources": {
         "papers": [
@@ -10965,9 +11283,9 @@
           "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
         }
       ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
