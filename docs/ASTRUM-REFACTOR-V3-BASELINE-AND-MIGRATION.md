@@ -148,12 +148,22 @@ window.AstroAnswerSections = {
 | 国际化扫描 | `node tools/i18n-scan.js --quiet --max=0` | 界面 0 条（0 ≤ 0） |
 | 构建 | `node tools/sync-csp-hash.js`、`node tools/build-standalone.js` | 哈希最新；单文件构建成功 |
 
+### 6.1 遗留验证补测（2026-12-06，基线 a23e33b）
+
+| 任务 | 结论 | 证据 |
+|---|---|---|
+| 远端 CI | VERIFIED | test run `47275947262`（`8d802f1`）的 offline-core / offline-browser / static 全 success；pages run `47276538479` 对同一提交 build/deploy success |
+| Pages 线上 | VERIFIED | 线上 7 个 core 文件 SHA-256 与本地一致（LF 归一）；`index.html` 仅差 `build-pages.js` 注入的 `defer`；脚本顺序正确、CSP meta 存在；Chrome/Edge 加载后 8 个全局模块齐全、28 个章节 kind、未知 kind 降级正常、无未捕获异常 |
+| 浏览器矩阵 | VERIFIED（Chromium 系） | Chrome：`v1-12-answer-ui-test` 21/21、`v1-14-stream-browser-test` 21/21；Edge：`v1-1-browser-test` 全 PASS、`v1-4-pages-test` 32/32 |
+| 大附件 / 长任务 | VERIFIED | `v1-5-bigfile-test` 13/13（FITS 200MB 解析 26ms；PDF 10MB 1435ms；超限返回 `pdf_too_large`；重复 10 次无持续堆增长）；`v1-5-longrun-test` 18/18（IndexedDB 236 成功 0 失败，页面错误与未处理 Promise 均为 0） |
+| 长流式 SSE | VERIFIED | 本地合成压力：10 万事件 / 15.3MB / 1868 个跨多字节边界 chunk / 367ms，10 万增量、无 U+FFFD、`parseErrors=0`、RSS +23.9MB；20 万事件 520ms；读取中断正确 reject；流内 error 记录为 `streamError` 并由 Sources 转为错误 |
+| 真实 Provider | INCONCLUSIVE | 环境无 `ASTRUM_LIVE_API_KEY`；`v1-9-provider-test` 离线协议 21/21 后返回 `BLOCKED_API_KEY`(exit 2)，`v1-6-provider-test` 同样 `BLOCKED_API_KEY` |
+
 未执行 / 未覆盖：
 
-- 真实 Provider 网络调用（无用户 Key；`v1-9-provider-test` 在无 Key 时返回 exit 2 属预期）。
-- GitHub Actions 远端运行与 Pages 线上验证（本轮禁止远程写入）。
-- 真实移动设备与多浏览器矩阵（仅本机 Chrome headless）。
-- 真实长时间流式/大附件压力（仅固定 fixture）。
+- 真实 Provider 网络调用（无用户 Key，仍为 `BLOCKED_API_KEY`；未使用无关密钥发起付费调用）。
+- Firefox / Safari 与真实移动设备、真实移动网络矩阵（本机仅 Chrome 与 Edge 可用）。
+- 真实公网环境下的长时间流式与大附件（本轮为固定 fixture 与本地合成流，非公网链路）。
 
 本轮过程中 `csptest.js` 首次失败，原因是探针只加载 `core/sources.js` 而未加载新协议模块；
 已按真实加载顺序补充三个 `<script>` 后 6/6 通过（属接线修正，未改断言）。
@@ -164,5 +174,5 @@ window.AstroAnswerSections = {
 
 - 风险：`answer-sections.js` 与 `app.js` 的界面能力通过 `ctx` 耦合，新增能力需同步扩展 `ctx`；
   协议层签名变化需同步 `Sources` 包装；本地 Chrome 与 Linux CI 存在细微差异。
-- 建议（不在本轮实施）：全仓 ESM/TS 化、渲染器快照测试、真实 Provider 契约测试、
-  观察规划产品化、后端任务队列。
+- 建议（不在本轮实施）：全仓 ESM/TS 化、渲染器快照测试、
+  真实 Provider 契约测试（待配置 Key 后执行）、观察规划产品化、后端任务队列。
