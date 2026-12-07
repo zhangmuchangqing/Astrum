@@ -80,12 +80,25 @@ window.AstroAnswerSections = {
 - 渲染器不取证、不调模型、不改 `TaskState`、不写业务存储。
 - 未知 kind 返回空容器并标记 `data-unknown-kind`；异常返回 `data-section-error` 并写 `diagnostics`。
 - `core/app.js` 的 `sectionNode` 仅组装 `ctx` 并分派；模块缺失时回退为空容器。
+- 28 个渲染器已具名化，并按同变化原因拆到三个族文件（均由注册表按 kind 分派）：
+  `core/answer-sections-local.js`（10 个）、`core/answer-sections-research.js`（7 个）、
+  `core/answer-sections-interactive.js`（11 个）。
+
+### `core/answer-plan.js`（阶段 B / P3）
+
+`AstroAnswerPlan.buildSectionPlan(ans, ctx) => {summaryMode, main, basis, verify, detail, filtered}`
+
+- 纯函数，只决定章节去留与顺序，不创建 DOM、不读全局设置。
+- `ctx`：`mode / tier / consumed / hasPapers / verifyKinds`。
+- `main` 项携带 `stripSummary`（仅“此前已出现 verdict”的 analysis 为 true）。
+- `renderAnswer` 只消费该计划并渲染；模块缺失时退化为“全部章节进正文”。
 
 ### `core/model-protocol.js`（阶段 C）
 
 纯协议转换：`textParts`、`streamDelta`、`mergeUsage`、`parseResponse`、`usageOf`、
 `tokensOf`、`usageNormalized`、`toolParamsOf`、`toolDefsPayload`、
 `toAnthropicMessages`、`toGeminiContents`、`buildToolRequest(deps,payload)`、
+`buildChatRequest(deps,payload)`、`buildStreamRequest(deps)`、
 `parseToolArgs`、`clean`、`kindToCode`、`parseRawResponse(shape,data,opts)`。
 
 - 不读 `REGISTRY`、不发请求；供应商私有字段只在本层解读。
@@ -108,6 +121,27 @@ window.AstroAnswerSections = {
 - `Sources` 保留 `generate/generateRaw/streamChat/searchMany/diagnose/parseArxivXml` 等公开入口，
   内部委托到以上模块。
 
+### `core/sources-prompt.js` / `sources-device.js` / `sources-search.js`（P2）
+
+- `sources-prompt.js`：提示词与图像片段构造（`sysPrompt/userPrompt/imageParts/base64Of` 等），纯字符串拼装。
+- `sources-device.js`：Chrome 内置 AI 探测与生成；状态写入能力由 `create(deps)` 注入。
+- `sources-search.js`：端点健康/熔断/缓存、限流、重试、跨源检索与去重、体检；
+  网络函数、错误分类、配置由 `Sources` 注入，检索结果仍由 `Sources` 对外返回。
+
+### 加载顺序（`index.html`）
+
+```text
+answer-sections.js
+  → answer-sections-local.js → research.js → interactive.js
+  → answer-plan.js
+  → app.js
+
+protocol-agent 等基础模块
+  → model-protocol.js → sse.js → source-adapters.js
+  → sources-prompt.js → sources-device.js → sources-search.js
+  → sources.js
+```
+
 ### `core/control.js`（阶段 D）
 
 - 新增 `settleInterruption(env, runner)`：统一处理 `aborted / paused / waitingApproval`，
@@ -122,11 +156,13 @@ window.AstroAnswerSections = {
 
 ## 5. 迁移与回退
 
-- 迁移方式：新增文件 + `index.html` 显式加载顺序（协议/SSE/适配 → Sources；
-  章节注册表 → app），旧公开入口保持，内部委托。
+- 迁移方式：新增文件 + `index.html` 显式加载顺序（协议/SSE/适配 → Sources 子模块 → Sources；
+  章节注册表 → 三个族文件 → answer-plan → app），旧公开入口保持，内部委托。
 - Node 单文件测试兼容：`Sources` 在缺少全局模块且有 `require` 时按相对路径补齐依赖。
 - 构建：`node tools/sync-csp-hash.js`（无变更时提示已最新）、`node tools/build-standalone.js`
-  （95 个内联脚本，4407 KB）；`astrum-standalone.html` 为忽略产物，不纳入提交。
+  （102 个内联脚本，4449 KB）；`astrum-standalone.html` 为忽略产物，不纳入提交。
+- 任一内联脚本（含启动守卫）修改后必须重新执行 `sync-csp-hash`，否则页面会被 CSP 拦截；
+  `v1-4-pages-test` 会在这种状态下稳定失败，不是随机抖动。
 - 回退：撤销本次 `core/app.js`、`core/control.js`、`core/sources.js` 的委托改动与
   `index.html` 新增 script 行即可恢复旧实现；新模块为独立文件，删除不影响其他模块。
 
@@ -136,8 +172,9 @@ window.AstroAnswerSections = {
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 协议/SSE/适配 | `node tools/v3-model-protocol-test.js` | 28/28 |
-| 章节注册表 | `node tools/v3-answer-sections-test.js` | 24/24 |
+| 协议/SSE/适配/对话请求 | `node tools/v3-model-protocol-test.js` | 44/44 |
+| 章节注册表（28 kind 逐项） | `node tools/v3-answer-sections-test.js` | 67/67 |
+| 章节编排纯函数 | `node tools/v3-answer-plan-test.js` | 17/17 |
 | 离线核心（CI 同款） | 提取 `.github/workflows/test.yml` offline-core 全部 `run` | 62/62 命令通过 |
 | 浏览器/file://（CI 同款） | 提取 offline-browser 全部 `run` | 23/23 命令通过 |
 | 部署静态 | `node tools/v1-2-deploy-test.js` | 21/21 |
@@ -167,6 +204,58 @@ window.AstroAnswerSections = {
 
 本轮过程中 `csptest.js` 首次失败，原因是探针只加载 `core/sources.js` 而未加载新协议模块；
 已按真实加载顺序补充三个 `<script>` 后 6/6 通过（属接线修正，未改断言）。
+
+### 6.2 `v1-4-pages-test` 17/18 的根因（CSP 哈希过期，不是随机抖动）
+
+失败断言原文：
+
+```text
+FAIL | H1.14 控制台无加载/CSP 错误 | http://127.0.0.1:<port>/Astrum/index.html
+Executing inline script violates the following Content Security Policy directive
+'script-src 'self' 'sha256-...' 'sha256-...''.
+Either the 'unsafe-inline' keyword, a hash ('sha256-ZLXpixO/...'), or a nonce ('nonce-...')
+is required to enable inline execution. The action has been blocked.
+```
+
+证据链：
+
+- 在 `index.html` 的内联启动守卫被修改、但尚未执行 `sync-csp-hash` 的窗口内连续运行，
+  每次都在 H1.14 以同一条 CSP 报错失败（本轮观察到连续 5 次，非同一断言以外的形态）。
+- 执行 `node tools/sync-csp-hash.js`（输出“已同步 CSP 内联脚本哈希: 2 个”）后，
+  连续运行 `v1-4-pages-test` **10 次，全部 exit 0（32/32）**。
+- 端口由 `server.listen(0)` 分配、Chrome profile 与 DevTools 端口均为一次性，
+  未发现端口占用、临时目录冲突或跨用例残留；失败与执行顺序无关，只与哈希是否最新有关。
+
+结论：这是“内联脚本改动后未同步 CSP 哈希”的确定性失败，不是测试自身抖动；
+未修改断言、未加重试。约束：任何内联脚本（含启动守卫）改动后必须先跑 `sync-csp-hash`。
+
+### 6.3 二级模块守卫验证
+
+- `MISSING` 列表已覆盖：`AstroAnswerSections`、`AstroAnswerPlan`、`AstroModelProtocol`、
+  `AstroSSE`、`AstroSourceAdapters`、`AstroSourcePrompt`、`AstroSourceDevice`、`AstroSourceSearch`。
+- 运行时验证：临时从 `index.html` 副本删除 `core/answer-plan.js` 的 `<script>`，
+  用 Chrome headless 打开后，启动守卫显示“缺失的模块：`AstroAnswerPlan`”。
+- `Sources` 的 `dep()`/`require` 回退保留，仅用于 Node 单文件测试，与浏览器守卫并存。
+
+### 6.4 度量固化与软目标偏差
+
+- 脚本：`node tools/v3-complexity-metrics.js`（`--json`、`--base=<sha>`）。
+- 口径：复杂度 = 1 + `if/for/while/case/catch/&&/||/?`；不是 Archify 口径，
+  不能与历史 Archify 数据直接对比；Archify receipt 由外部复核。
+- 最新实测（脚本输出）：`answer-sections.js` 77 行；三个族文件 178 / 283 / 285 行；
+  `answer-plan.js` 68 行；`sources.js` 1429 行；`sources-prompt.js` 283 行；
+  `sources-device.js` 115 行；`sources-search.js` 499 行；`model-protocol.js` 530 行。
+- 渲染器复杂度合计 261 → 187，最大 46 → 14，≥25 的渲染器 0 个；
+  `renderAnswer` 约 162 → 139（如实记录，未声称“已充分拆分”）。
+- 软目标偏差：`sources-search.js`（499）与 `model-protocol.js`（530）超过 400 行。
+  本轮选择“接受现状”，理由：两者分别承载单一显式职责（检索编排 / 供应商协议边界），
+  继续拆分需要扩大注入面或新增中间接口，收益低于回归风险；未为凑行数移动代码。
+
+未覆盖（Archify 门槛由外部完成）：
+
+- 真实 Provider 网络调用与真实计费/限流场景（无 Key）。
+- Firefox / Safari 与真实移动设备、真实移动网络。
+- Archify 同配置 receipt（本机未安装 Archify）。
 
 ---
 

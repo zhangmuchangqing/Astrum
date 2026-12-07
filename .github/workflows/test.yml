@@ -135,6 +135,9 @@ jobs:
       - name: V3 章节渲染注册表 v3-answer-sections-test
         run: node tools/v3-answer-sections-test.js
 
+      - name: V3 答案章节编排 v3-answer-plan-test
+        run: node tools/v3-answer-plan-test.js
+
       - name: 数据闭环 b8-test
         run: node tools/b8-test.js
 
