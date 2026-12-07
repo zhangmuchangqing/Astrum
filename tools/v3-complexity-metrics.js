@@ -89,11 +89,13 @@ let before = null;
 try {
   const baseSrc = execFileSync('git', ['show', BASE + ':core/answer-sections.js'], { cwd: ROOT, encoding: 'utf8' });
   const oldR = functionsIn(baseSrc, true);
+  const baseApp = execFileSync('git', ['show', BASE + ':core/app.js'], { cwd: ROOT, encoding: 'utf8' });
   before = {
     ref: BASE,
     fileLines: linesOf(baseSrc).length,
     renderers: stats(oldR),
-    renderAnswer: fnByName(execFileSync('git', ['show', BASE + ':core/app.js'], { cwd: ROOT, encoding: 'utf8' }), 'renderAnswer')
+    renderAnswer: fnByName(baseApp, 'renderAnswer'),
+    renderSettings: fnByName(baseApp, 'renderSettings')
   };
 } catch (e) {
   before = { ref: BASE, unavailable: true };
@@ -113,7 +115,9 @@ const moduleLines = {
   'core/sources-prompt.js': linesOf(read('core/sources-prompt.js')).length,
   'core/sources-device.js': linesOf(read('core/sources-device.js')).length,
   'core/sources-search.js': linesOf(read('core/sources-search.js')).length,
-  'core/model-protocol.js': linesOf(read('core/model-protocol.js')).length
+  'core/model-protocol.js': linesOf(read('core/model-protocol.js')).length,
+  'core/settings-model.js': linesOf(read('core/settings-model.js')).length,
+  'core/settings-renderers.js': linesOf(read('core/settings-renderers.js')).length
 };
 
 const report = {
@@ -126,7 +130,14 @@ const report = {
     families: familyStats,
     allFunctionsOver25: allNamed.filter(function (x) { return x.complexity >= 25; }),
     modules: moduleLines,
-    renderAnswer: fnByName(read('core/app.js'), 'renderAnswer')
+    renderAnswer: fnByName(read('core/app.js'), 'renderAnswer'),
+    renderSettings: fnByName(read('core/app.js'), 'renderSettings'),
+    settingsFunctions: functionsIn(read('core/settings-renderers.js'), false).map(function (x) {
+      return { name: x.name, complexity: x.complexity };
+    }),
+    modelFunctions: functionsIn(read('core/settings-model.js'), false).map(function (x) {
+      return { name: x.name, complexity: x.complexity };
+    })
   }
 };
 
@@ -142,13 +153,17 @@ if (asJson) {
       ' total=' + before.renderers.total +
       ' max=' + before.renderers.max);
     console.log('before: renderAnswer=' + before.renderAnswer);
+    console.log('before: renderSettings=' + before.renderSettings);
   }
   console.log('after: renderers=' + report.after.renderers.count +
     ' total=' + report.after.renderers.total +
     ' max=' + report.after.renderers.max +
     ' over25=' + report.after.renderers.over25);
   console.log('after: renderAnswer=' + report.after.renderAnswer);
+  console.log('after: renderSettings=' + report.after.renderSettings);
   familyStats.forEach(function (x) { console.log('file: ' + x.file + '=' + x.lines); });
   Object.keys(moduleLines).forEach(function (k) { console.log('file: ' + k + '=' + moduleLines[k]); });
+  report.after.settingsFunctions.forEach(function (x) { console.log('settings: ' + x.name + '=' + x.complexity); });
+  report.after.modelFunctions.forEach(function (x) { console.log('model: ' + x.name + '=' + x.complexity); });
   console.log('after: namedFunctionsOver25=' + report.after.allFunctionsOver25.length);
 }
