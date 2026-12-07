@@ -160,6 +160,47 @@ function bytes(s) { return new TextEncoder().encode(s); }
   var nonAscii = SA.enQueryFor('M13');
   ok('查询转换对未知中文保持原样', SA.enQueryFor('中文查询') === '中文查询' && typeof nonAscii === 'string');
 
+  /* ---------------- 普通对话请求构造（三种 shape） ---------------- */
+  function chatDeps(shape, endpoint, images) {
+    return {
+      shape: shape,
+      conf: { endpoint: endpoint, key: 'sk-secret-value', model: 'test-model', temperature: 0.3, maxTokens: 64 },
+      sysPrompt: function () { return 'SYS'; },
+      userPrompt: function () { return 'USR'; },
+      imageParts: function () { return images || []; },
+      base64Of: function (u) { return String(u).split(',')[1] || ''; }
+    };
+  }
+  var img = [{ mime: 'image/png', dataUrl: 'data:image/png;base64,QUJD' }];
+
+  var oaChat = MP.buildChatRequest(chatDeps('openai', 'https://api.example.test/v1/chat/completions'), {});
+  ok('OpenAI 鉴权头', oaChat.headers.Authorization === 'Bearer sk-secret-value');
+  ok('OpenAI 密钥不进 URL', oaChat.url.indexOf('sk-secret') < 0);
+  ok('OpenAI 无图 content 为字符串', typeof oaChat.body.messages[1].content === 'string');
+  ok('OpenAI 温度与 max_tokens', oaChat.body.temperature === 0.3 && oaChat.body.max_tokens === 64);
+  var oaImg = MP.buildChatRequest(chatDeps('openai', 'https://api.example.test/v1/chat/completions', img), {});
+  ok('OpenAI 有图 content 为数组', Array.isArray(oaImg.body.messages[1].content) && oaImg.body.messages[1].content[1].type === 'image_url');
+
+  var anChat = MP.buildChatRequest(chatDeps('anthropic', 'https://api.anthropic.com/v1/messages', img), {});
+  ok('Anthropic x-api-key', anChat.headers['x-api-key'] === 'sk-secret-value');
+  ok('Anthropic version 头', anChat.headers['anthropic-version'] === '2023-06-01');
+  ok('Anthropic 浏览器直连头', anChat.headers['anthropic-dangerous-direct-browser-access'] === 'true');
+  ok('Anthropic 系统独立与图像 base64', anChat.body.system === 'SYS' &&
+    anChat.body.messages[0].content[1].source.data === 'QUJD');
+  ok('Anthropic 密钥不进 URL', anChat.url.indexOf('sk-secret') < 0);
+
+  var gmChat = MP.buildChatRequest(chatDeps('gemini', 'https://generativelanguage.googleapis.com/v1beta', img), {});
+  ok('Gemini x-goog-api-key', gmChat.headers['x-goog-api-key'] === 'sk-secret-value');
+  ok('Gemini 密钥不进 URL', gmChat.url.indexOf('sk-secret') < 0 && gmChat.url.indexOf('key=') < 0);
+  ok('Gemini 端点与模型', /\/models\/test-model:generateContent$/.test(gmChat.url));
+  ok('Gemini inline_data', gmChat.body.contents[0].parts[1].inline_data.data === 'QUJD');
+
+  var st1 = MP.buildStreamRequest({ req: oaChat, shape: 'openai', id: 'deepseek' });
+  ok('流式 OpenAI 请求 usage', st1.req.body.stream === true && st1.req.body.stream_options.include_usage === true && st1.usageOption === true);
+  var gmReq = MP.buildChatRequest(chatDeps('gemini', 'https://generativelanguage.googleapis.com/v1beta'), {});
+  var st2 = MP.buildStreamRequest({ req: gmReq, shape: 'gemini', id: 'gemini' });
+  ok('流式 Gemini 改 SSE 端点', /:streamGenerateContent\?alt=sse$/.test(st2.req.url) && st2.usageOption === false);
+
   console.log('\nRESULT ' + pass + '/' + (pass + fail));
   process.exitCode = fail ? 1 : 0;
 })().catch(function (e) {

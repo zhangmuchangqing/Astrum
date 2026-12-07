@@ -425,6 +425,86 @@
     };
   }
 
+  /* 普通对话请求构造（纯函数）：不读 REGISTRY、不读 localStorage、不发请求。
+   * deps: { shape, conf, sysPrompt, userPrompt, imageParts, base64Of } */
+  function buildChatRequest(deps, payload) {
+    deps = deps || {};
+    var shape = deps.shape;
+    var c = deps.conf || {};
+    var sys = typeof deps.sysPrompt === 'function' ? deps.sysPrompt(payload) : '';
+    var usr = typeof deps.userPrompt === 'function' ? deps.userPrompt(payload) : '';
+    var imgs = typeof deps.imageParts === 'function' ? (deps.imageParts(payload) || []) : [];
+    var b64 = typeof deps.base64Of === 'function' ? deps.base64Of : function (u) {
+      var i = String(u || '').indexOf(',');
+      return i >= 0 ? String(u).slice(i + 1) : '';
+    };
+    var headers = { 'Content-Type': 'application/json' };
+    var url = c.endpoint, body;
+
+    if (shape === 'anthropic') {
+      headers['x-api-key'] = c.key;
+      headers['anthropic-version'] = '2023-06-01';
+      headers['anthropic-dangerous-direct-browser-access'] = 'true';
+      var aContent = [{ type: 'text', text: usr }];
+      imgs.forEach(function (im) {
+        aContent.push({
+          type: 'image',
+          source: { type: 'base64', media_type: im.mime || 'image/png', data: b64(im.dataUrl) }
+        });
+      });
+      body = {
+        model: c.model, max_tokens: c.maxTokens, temperature: c.temperature,
+        system: sys, messages: [{ role: 'user', content: aContent }]
+      };
+    } else if (shape === 'gemini') {
+      /* 密钥走请求头而不是 URL 查询串，避免进入浏览器历史与网关日志 */
+      url = c.endpoint.replace(/\/$/, '') + '/models/' + encodeURIComponent(c.model) + ':generateContent';
+      headers['x-goog-api-key'] = c.key;
+      var gParts = [{ text: usr }];
+      imgs.forEach(function (im) {
+        gParts.push({ inline_data: { mime_type: im.mime || 'image/png', data: b64(im.dataUrl) } });
+      });
+      body = {
+        systemInstruction: { parts: [{ text: sys }] },
+        contents: [{ role: 'user', parts: gParts }],
+        generationConfig: { temperature: c.temperature, maxOutputTokens: c.maxTokens }
+      };
+    } else {
+      headers['Authorization'] = 'Bearer ' + c.key;
+      /* OpenAI 兼容：有图时 content 用数组，无图保持字符串（兼容老端点） */
+      var oContent = usr;
+      if (imgs.length) {
+        oContent = [{ type: 'text', text: usr }];
+        imgs.forEach(function (im) {
+          oContent.push({ type: 'image_url', image_url: { url: im.dataUrl } });
+        });
+      }
+      body = {
+        model: c.model, temperature: c.temperature, max_tokens: c.maxTokens,
+        messages: [{ role: 'system', content: sys }, { role: 'user', content: oContent }]
+      };
+    }
+    return { url: url, headers: headers, body: body };
+  }
+
+  /* 流式参数（纯函数）：只改 URL/body，不负责网络、超时与重试。 */
+  function buildStreamRequest(deps) {
+    deps = deps || {};
+    var req = deps.req, shape = deps.shape, id = deps.id;
+    var usageOption = false;
+    if (!req) return { req: req, usageOption: false };
+    if (shape === 'gemini') {
+      req.url = String(req.url).replace(/:generateContent/, ':streamGenerateContent?alt=sse');
+    } else {
+      req.body.stream = true;
+      if (shape === 'openai' && (id === 'openai' || id === 'deepseek')) {
+        req.body.stream_options = { include_usage: true };
+        usageOption = true;
+      }
+    }
+    return { req: req, usageOption: usageOption };
+  }
+
   root.AstroModelProtocol = {
     textParts: textParts,
     streamDelta: streamDelta,
@@ -442,6 +522,8 @@
     clean: clean,
     kindToCode: kindToCode,
     buildToolRequest: buildToolRequest,
+    buildChatRequest: buildChatRequest,
+    buildStreamRequest: buildStreamRequest,
     parseRawResponse: parseRawResponse
   };
 })(typeof window !== 'undefined' ? window : globalThis);
