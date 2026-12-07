@@ -44,9 +44,12 @@ var ARXIV_CATS = ['astro-ph.GA', 'astro-ph.CO', 'astro-ph.EP', 'astro-ph.HE', 'a
 
 /* 报道来源：ESA 与 ScienceDaily 的公开 RSS。
  * 选这两个是因为它们长期存在、无 key、只发机构口径的成果报道；
- * 聚合站的标题常带夸大措辞，与「事实优先」的调性冲突。 */
+ * 聚合站的标题常带夸大措辞，与「事实优先」的调性冲突。
+ * 2026-12-07：ESA 旧地址 Our_Activities/Space_Science 已 404，
+ * 改用官方 RSS 页仍在提供的 Human_Spaceflight（实测 200、rss+xml，
+ * 条目含 ExoMars、月球地质等空间科学内容）。 */
 var NEWS_FEEDS = [
-  { name: 'ESA', url: 'https://www.esa.int/rssfeed/Our_Activities/Space_Science' },
+  { name: 'ESA', url: 'https://www.esa.int/rssfeed/Our_Activities/Human_Spaceflight' },
   { name: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/space_time.xml' }
 ];
 
