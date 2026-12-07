@@ -12,7 +12,7 @@
 | 知识问答 | 天文条目带来源、共识等级与核验日期 |
 | 联网检索 | OpenAlex / NASA / 维基百科 / Semantic Scholar 多源聚合 |
 | 证据分级 | 标注「可溯源 / 待核验」，跨源分歧并列呈现 |
-| 附件解析 | 图片、文本、FITS 头信息；解出坐标可直接定位星图 |
+| 附件解析 | 图片、文本、FITS 头信息 + HDU/统计/WCS 摘要；解出坐标可直接定位星图 |
 | 实时星图 | 9,096 颗实测星表、LOD 分级、通量亮度与 B−V 颜色 |
 | 可选模型 | 本地内核 / Chrome 内置 AI / Ollama / 多家云端 API |
 
@@ -30,7 +30,10 @@ python -m http.server 8080
 - **本地模型**：Ollama / LM Studio / vLLM，端点填入设置即可，密钥留空。
 - **云端模型**：OpenAI / Anthropic / Gemini / DeepSeek 等，需自备 Key；Key 只存浏览器 `localStorage`。
 
-> 模型只负责表述层，不会改变星历数值与知识库事实。
+> 模型只负责表述层，不会改变星历数值与知识库事实。默认来源下模型仅做表述；
+> 显式开启 Agent Runtime（设置开关或 `?agentRuntime=1`）且存在可用云模型来源时，
+> 模型可经工具白名单（Agent 定义 ∩ registry）调用检索/计算等注册工具，结果仍进入证据链；
+> LLM Planner 默认关闭，仅在显式开启时参与规划。
 
 ## 隐私
 
@@ -68,7 +71,7 @@ node tools/build-star-data.js --help
 ## 已知限制
 
 - Semantic Scholar 匿名调用有共享限流，429 属常见，链路会自动降级。
-- FITS 仅解析头信息，不做像素拉伸、伪彩或测光。
+- FITS 仅做头信息、HDU 结构与基础统计/WCS 摘要，不做像素拉伸、伪彩或测光。
 - PDF 解析文本层，扫描件无 OCR；DOCX 暂不支持。
 - 实时云量、空间天气等外部数据未接入。
 

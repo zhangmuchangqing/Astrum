@@ -411,3 +411,19 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
   `a11y-test` 12/13（关闭设置后焦点落在 `ctxPlace`）、
   `i18n-scan --max=0` 界面残留 27 条（观测台地点面板）。
 - 分支 `refactor/v3-round5` 保留，未删除。
+
+### 第六轮：小债清理（2026-12-07）
+
+- **每日同步 ESA 源**：`Our_Activities/Space_Science` 实测 404，改用官方 RSS 页仍在提供的
+  `Our_Activities/Human_Spaceflight`（HTTP 200、`application/rss+xml`，
+  样例条目含 ExoMars 巡视器、月球地质等空间科学内容）。`sync-daily --dry-run`
+  显示 ESA 抓取 8 条、无失败；未手工改 `data/daily.js`。
+- **a11y 焦点回归**：根因是定位失败回调无条件 `#ctxPlace.focus()`，异步抢走用户焦点。
+  已限定“用户空闲且无弹层打开”才聚焦；`a11y-test` 12/13 → 13/13。
+- **i18n 地点面板**：基线 27 条界面残留全部来自地点搜索面板。
+  地点名优先使用数据已有的 `en` 字段；类型标签在 `i18n.en-extra.js` 补英文键；
+  行政层级/国家暂无 `en` 字段，保留原文。英文抽查：`Beijing | Capital`、
+  `Beijing | Settlement`、`Beijing | Railway`。`i18n-scan --quiet --max=0` 通过（界面 0 条）。
+- **README**：FITS 能力改为“头信息 + HDU/统计/WCS 摘要”；模型边界补充
+  “默认仅表述；显式 Agent Runtime + 可用云模型时可经工具白名单调用检索/计算；
+  LLM Planner 默认关闭”。
