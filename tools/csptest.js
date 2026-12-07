@@ -48,6 +48,7 @@ var PROBE = [
   '<script src="core/answer-sections-local.js"></script>',
   '<script src="core/answer-sections-research.js"></script>',
   '<script src="core/answer-sections-interactive.js"></script>',
+  '<script src="core/answer-plan.js"></script>',
   '<script>',
   'var out = [];',
   'Sources.setConfig("zhipu", { key: "test-key" });',
