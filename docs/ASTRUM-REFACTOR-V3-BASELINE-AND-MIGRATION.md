@@ -243,19 +243,39 @@ is required to enable inline execution. The action has been blocked.
 - 口径：复杂度 = 1 + `if/for/while/case/catch/&&/||/?`；不是 Archify 口径，
   不能与历史 Archify 数据直接对比；Archify receipt 由外部复核。
 - 最新实测（脚本输出）：`answer-sections.js` 77 行；三个族文件 178 / 283 / 285 行；
-  `answer-plan.js` 68 行；`sources.js` 1429 行；`sources-prompt.js` 283 行；
-  `sources-device.js` 115 行；`sources-search.js` 499 行；`model-protocol.js` 530 行。
-- 渲染器复杂度合计 261 → 187，最大 46 → 14，≥25 的渲染器 0 个；
-  `renderAnswer` 约 162 → 139（如实记录，未声称“已充分拆分”）。
+  `answer-plan.js` 97 行；`sources.js` 1429 行（外部 Archify 计 1428，行尾切分差异）；
+  `sources-prompt.js` 283 行；`sources-device.js` 115 行；
+  `sources-search.js` 499 行；`model-protocol.js` 530 行。
+- 渲染器复杂度合计 261 → 187，最大 46 → 14，≥25 的渲染器 0 个（外部复核最大 17，info 级）。
+- `buildSectionPlan` 拆分后：`isBoundarySuppressed` 3、`isReviewSuppressed` 5、
+  `classifyEvidence` 4、`classifySection` 8、`tagMainEntries` 4、`placeSection` 5、
+  `buildSectionPlan` 11（外部复核拆分前 33）。
+- `renderAnswer` 本地近似 162 → 139；外部 Archify 复核 134（如实记录，未声称“已充分拆分”）。
 - 软目标偏差：`sources-search.js`（499）与 `model-protocol.js`（530）超过 400 行。
   本轮选择“接受现状”，理由：两者分别承载单一显式职责（检索编排 / 供应商协议边界），
   继续拆分需要扩大注入面或新增中间接口，收益低于回归风险；未为凑行数移动代码。
 
-未覆盖（Archify 门槛由外部完成）：
+未覆盖：
 
 - 真实 Provider 网络调用与真实计费/限流场景（无 Key）。
 - Firefox / Safari 与真实移动设备、真实移动网络。
-- Archify 同配置 receipt（本机未安装 Archify）。
+
+### 6.5 外部 Archify 复核记录（2026-12-07）
+
+- 渲染器聚合告警消失，单个渲染器最大复杂度 17（info 级）。
+- `core/sources.js` 1428 行，低于 1500。
+- `renderAnswer` 134。
+- 启动守卫覆盖 8 个二级模块。
+- `buildSectionPlan` 复核前 33；本轮拆分后组合门面 11、各子函数均 <15。
+- flaky 根因已确认为 CSP 哈希过期的确定性失败，记录见 6.2。
+- 复核结论：**通过**。
+
+### 6.6 场景矩阵复验补充
+
+SC-06（流式/取消）、SC-12（分流/Runtime 开关）、SC-13（多文件 HTTP / standalone /
+file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/21、
+`v1-4-pages-test` 32/32、`v1-2-deploy-test` 21/21、`csptest` 6/6；
+`p2-runtime-e2e-test` 在修复 storage 初始化竞态后通过。
 
 ---
 
@@ -265,3 +285,24 @@ is required to enable inline execution. The action has been blocked.
   协议层签名变化需同步 `Sources` 包装；本地 Chrome 与 Linux CI 存在细微差异。
 - 建议（不在本轮实施）：全仓 ESM/TS 化、渲染器快照测试、
   真实 Provider 契约测试（待配置 Key 后执行）、观察规划产品化、后端任务队列。
+
+---
+
+## 8. 合并与部署记录
+
+- 分支：`refactor/v3-round2`，合并前 tip `c020539`（含 `origin/main` 的每日数据合并提交 `9893152`）。
+- 合并方式：`main` 先 `pull --ff-only` 到 `72e3470`，再 `merge --ff-only refactor/v3-round2`，
+  快进 `72e3470..c020539`；无合并提交、无 force push。
+- 分支 CI（workflow_dispatch）：
+  - `47769776212`（`c74f0f9`）：offline-core / offline-browser / static 全 success；
+    V3 结果 44/44、67/67、38/38。
+  - `47771364134`（`9893152`）：offline-browser 的 `p2-runtime-e2e-test` 因
+    file:// localStorage 初始化竞态失败；已在测试中改为“写入后读回一致 + 有界重试”。
+  - `47772968703`（`c020539`）：三个 job 全 success。
+- main CI：`47773727319`（`c020539`）offline-core / offline-browser / static 全 success。
+- Pages：`47774408493` build / deploy 均 success，`version.json.buildTime=2026-12-07T07:45:28Z`。
+- 线上核对（`https://zhangmuchangqing.github.io/Astrum/`）：
+  - 脚本顺序：`answer-sections.js` → 三个族文件 → `answer-plan.js` → `app.js`；
+    `model-protocol.js` → `sources-prompt/device/search` → `sources.js`。
+  - `core/answer-plan.js` 返回 HTTP 200。
+- 分支 `refactor/v3-round2` 保留，未删除。
