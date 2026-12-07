@@ -134,6 +134,7 @@ window.AstroAnswerSections = {
 answer-sections.js
   → answer-sections-local.js → research.js → interactive.js
   → answer-plan.js
+  → settings-model.js → settings-renderers.js
   → app.js
 
 protocol-agent 等基础模块
@@ -141,6 +142,32 @@ protocol-agent 等基础模块
   → sources-prompt.js → sources-device.js → sources-search.js
   → sources.js
 ```
+
+### `core/settings-model.js`（第五轮）
+
+`AstroSettingsModel` 纯函数数据层，不创建 DOM、不读写 localStorage：
+
+- `mergeSettings(defaults, saved)`：默认值合并；`local-pro/local-pop` 回落 `local`。
+- `normalizeLayers(layers)`：星图图层缺失/非布尔值视为开启，未知键保留。
+- `normalizeText`、`clampTemperature`、`clampMaxTokens`、`normalizePatch`：
+  端点/模型/Key 去空白，温度夹取 `[0,2]`，最大输出夹取 `[32,4000]`。
+- `maskKey(rawKey)`：与 `Sources.maskKey` 显示规则逐字一致。
+- `serializePayload` / `parsePayload`：持久化载荷序列化与解析；非法输入返回
+  `PARSE_FAILED` / `NOT_OBJECT` / `INVALID_PAYLOAD`，空存储降级为 `{}`。
+- `KEYS`：`astrum.v2`（档案命名空间基名）与 `astrum.theme` 常量。
+- 存储读写仍在 `app.js`：`load()`/`persist()` 只调用上述函数。
+
+### `core/settings-renderers.js`（第五轮）
+
+设置页三个大分区的构建器，签名 `build*(ctx) => [{ title, node }]`：
+
+- `buildProviderSection`：来源卡片（本地/联网）、云端模型统一配置
+  （供应商选择、模型/Key/端点/温度/最大输出、测试连接、设为默认）。
+- `buildDataSection`：数据与核验、运行时自检（模型/证据源体检、Agent 开关）。
+- `buildDiagnosticsSection`：`?debug=1` 的运行状态（渲染耗时、端点健康、意图/任务/错误）。
+- `ctx` 显式注入 `el/esc/L/T/$$/S/state/model/initials/statusTone/switchRow`、
+  `toast/persist/renderSources/renderSettings`、导出与自检回调；
+  渲染器不校验数据、不直接持久化。
 
 ### `core/control.js`（阶段 D）
 
@@ -232,7 +259,8 @@ is required to enable inline execution. The action has been blocked.
 ### 6.3 二级模块守卫验证
 
 - `MISSING` 列表已覆盖：`AstroAnswerSections`、`AstroAnswerPlan`、`AstroModelProtocol`、
-  `AstroSSE`、`AstroSourceAdapters`、`AstroSourcePrompt`、`AstroSourceDevice`、`AstroSourceSearch`。
+  `AstroSSE`、`AstroSourceAdapters`、`AstroSourcePrompt`、`AstroSourceDevice`、`AstroSourceSearch`、
+  `AstroSettingsModel`、`AstroSettingsRenderers`。
 - 运行时验证：临时从 `index.html` 副本删除 `core/answer-plan.js` 的 `<script>`，
   用 Chrome headless 打开后，启动守卫显示“缺失的模块：`AstroAnswerPlan`”。
 - `Sources` 的 `dep()`/`require` 回退保留，仅用于 Node 单文件测试，与浏览器守卫并存。
@@ -254,6 +282,11 @@ is required to enable inline execution. The action has been blocked.
 - 软目标偏差：`sources-search.js`（499）与 `model-protocol.js`（530）超过 400 行。
   本轮选择“接受现状”，理由：两者分别承载单一显式职责（检索编排 / 供应商协议边界），
   继续拆分需要扩大注入面或新增中间接口，收益低于回归风险；未为凑行数移动代码。
+- 第五轮设置拆分后（同一脚本）：`settings-model.js` 145 行、
+  `settings-renderers.js` 542 行；`renderSettings` 146 → 42；
+  分区构建器最大 16（`buildCloudPanel`、`buildRuntimeRows`），其余 ≤ 11；
+  数据层函数最大 7。两个 16 属约定允许的 15–20 例外：
+  继续拆分需要把同一表单的状态与回调拆到多个函数，可读性下降。
 
 未覆盖：
 
@@ -276,6 +309,51 @@ SC-06（流式/取消）、SC-12（分流/Runtime 开关）、SC-13（多文件 
 file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/21、
 `v1-4-pages-test` 32/32、`v1-2-deploy-test` 21/21、`csptest` 6/6；
 `p2-runtime-e2e-test` 在修复 storage 初始化竞态后通过。
+
+### 6.7 最终指标表（V3 收口）
+
+口径说明：表中“本地”为 `tools/v3-complexity-metrics.js` 的近似口径
+（复杂度 = 1 + `if/for/while/case/catch/&&/||/?`），**不是 Archify 口径**，
+不能与历史 Archify 数字直接对比；Archify 复核数字由外部提供后补入。
+
+| 指标 | 95e02fd 基线 | 第三/四轮后 | 本轮后 | 口径 |
+|---|---|---|---|---|
+| 渲染器匿名聚合 | 231（warning） | 消失（最大 17，info） | 消失（本地最大 14） | Archify / 本地 |
+| `Control.run` | 172 | 82 | 82 | 外部/本地 |
+| `core/sources.js` | 2964 行 | 1428 行 | 1429 行（行尾差异） | Archify / 本地 |
+| `buildSectionPlan` | 33 | 11 | 11 | 本地 |
+| `renderAnswer` | —（未同口径采集） | 134（Archify）/ 139（本地） | 139 | Archify / 本地 |
+| `renderSettings` | —（未同口径采集） | 146（本地） | 42（本地） | 本地 |
+| 告警总数 | 168 | 166 | 166（外部复核后补入） | Archify |
+
+补充：本轮新增 `v3-settings-model-test.js` 42 条；设置数据层函数复杂度
+`mergeSettings` 5、`normalizePatch` 7、`clampTemperature` 6、`clampMaxTokens` 6、
+`maskKey` 4、`serializePayload` 4、`parsePayload` 6、`normalizeLayers` 3、
+`normalizeText` 2、`isPlainObject` 3。
+
+### 6.8 剩余热点处置记录
+
+以下函数保留现状，未在 V3 收口轮拆分：
+
+| 函数 | 复杂度（外部） | 保留理由 |
+|---|---|---|
+| `report.build` | 148 | 契约校验/领域合成型分支，需先建领域 fixture 才能安全拆分 |
+| `composeTarget` | 147 | 同上，合成目标与来源优先级耦合，缺少 fixture 时回归风险高 |
+| `task.validate` | 119 | 契约校验以分支穷举为主，拆分收益低于测试成本 |
+| `ask` | 116 | 入口编排串联多域，需先固化端到端 fixture |
+| `agent-executor.run` | 111 | 执行链阶段与工具结果耦合，需先建执行链 fixture |
+
+统一结论：这些区域属于“契约校验/领域合成型分支”，需先建领域 fixture 才能安全拆分，
+当前收益低于回归风险；后续若迭代这些区域，再按“fixture 先行”立项。
+
+### 6.9 V3 initiative 收口
+
+- 范围：渲染聚合、Sources 拆分、答案章节编排、设置页渲染与数据层、启动守卫与度量固化。
+- 四轮成果：渲染器聚合告警消失并可独立注册；`sources.js` 降至 1428 行；
+  `buildSectionPlan` 11；二级模块守卫覆盖 10 个全局；设置 `renderSettings` 42。
+- 外部复核结论：**通过**（渲染器最大 17/info、sources.js 1428、renderAnswer 134）。
+- 遗留未覆盖：真实 Provider 网络调用与计费/限流；Firefox / Safari 与真实移动设备。
+- 本轮不新增框架/打包器/依赖，保持 IIFE + 全局对象与 `index.html` 显式加载顺序。
 
 ---
 
@@ -306,3 +384,30 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
     `model-protocol.js` → `sources-prompt/device/search` → `sources.js`。
   - `core/answer-plan.js` 返回 HTTP 200。
 - 分支 `refactor/v3-round2` 保留，未删除。
+
+### 第五轮：renderSettings 拆分与 V3 收口（2026-12-07）
+
+- 分支：`refactor/v3-round5`，代码提交 `44f810e`
+  （`core/settings-model.js`、`core/settings-renderers.js`、`tools/v3-settings-model-test.js`、
+  `app.js`、`index.html`、`test.yml`、度量脚本）。
+- main 在合并前被每日机器人推进到 `ad2b693`（仅 `data/daily.js`）。
+  未改 data、未强推：先把 `main` 合入特性分支（`afd761c`），再让 main 快进。
+- 分支 CI（workflow_dispatch）：
+  - `47802652442`（`44f810e`）：static / offline-core / offline-browser 全 success。
+  - `47803612020`（`afd761c`，含每日数据）：static / offline-core / offline-browser 全 success。
+- main 合并：`ad2b693..afd761c` fast-forward，推送 `afd761c`。
+- main CI：`47804513280`（`afd761c`）三个 job 全 success。
+- Pages：`47805277293` build / deploy 均 success。
+- 线上核对（`https://zhangmuchangqing.github.io/Astrum/`）：
+  - 脚本顺序：`answer-plan.js` → `settings-model.js` → `settings-renderers.js` → `app.js`。
+  - `core/settings-model.js`、`core/settings-renderers.js` 均返回 HTTP 200。
+  - 本地 `v1-11-provider-browser-test` 14/14 覆盖设置页 Key/Endpoint 保存、
+    掩码、测试连接、切换 Provider 与刷新恢复。
+- 本地回归：`v3-settings-model-test` 42/42、`v3-answer-plan-test` 38/38、
+  `v3-answer-sections-test` 67/67、`v3-model-protocol-test` 44/44、`csptest` 6/6、
+  `settings-test` 18/18、`v1-11-stream-browser-test` 19/19、
+  `v1-2-deploy-test` 21/21、`v1-4-pages-test` 32/32。
+- 本机两项既有偏差（`246b325` 基线 worktree 同样复现，与本次改动无关）：
+  `a11y-test` 12/13（关闭设置后焦点落在 `ctxPlace`）、
+  `i18n-scan --max=0` 界面残留 27 条（观测台地点面板）。
+- 分支 `refactor/v3-round5` 保留，未删除。
