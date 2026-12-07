@@ -2011,39 +2011,26 @@
       main.appendChild(narr.el);
       narr.consumed.forEach(function (i) { consumed[i] = 1; });
     }
-    var verifyList = [];
-    var summaryMode = CURRENT_MODE === 'C' || CURRENT_MODE === 'D' || CURRENT_MODE === 'E';
-    var hasSummaryVerdict = false;
     var hasPapers = !!(ans.research && ans.research.papers && ans.research.papers.length);
-    ans.sections.forEach(function (s, i) {
-      if (consumed[i]) return;
-      /* 失败态已有紧凑缺口三行说明，不再叠加边界卡（即使折叠也不加）。 */
-      if (s.kind === 'boundary' && (CURRENT_TIER === 'unknown' ||
-        (ans.sections || []).some(function (x) { return x && x.kind === 'gap'; }))) return;
-      /* V1.14：标记为 detail 的章节（研究结论列表、边界、追问）只进科研详情，
-       * 不再与正文承担同一份答案。 */
-      if (s.detail) { detailSecs.push(s); return; }
-      /* 问候类输入没有事实可评审，跳过评审章节，避免出现「存在缺口」的噪音 */
-      if ((ans.intent === 'smalltalk' || CURRENT_TIER === 'unknown') && s.kind === 'review') return;
-      /* 简单答案不需要内部评审；meta.review 仍保留供反馈诊断。 */
-      if ((CURRENT_MODE === 'A' || CURRENT_MODE === 'B') && s.kind === 'review') return;
-      /* 核对类章节统一收进一个折叠条，不再各自占一块 */
-      if (VERIFY_KINDS[s.kind]) { verifyList.push(s); return; }
-      if (s.kind === 'evidence') {
-        /* 论文型“研究证据”由 research-panel 统一展示；本地参数/星历数据仍留在依据区。 */
-        if (hasPapers && /研究证据/.test(String(s.title || ''))) { detailSecs.push(s); return; }
-        basisSecs.push(s); return;
-      }
-      if (s.kind === 'sources' || s.kind === 'review' || s.kind === 'consensus') {
-        detailSecs.push(s);
-        return;
-      }
-      /* 推荐问题属于后续入口，不占据正文阅读顺序。 */
-      if (s.kind === 'followup') { detailSecs.push(s); return; }
-      if (s.kind === 'verdict' && summaryMode) hasSummaryVerdict = true;
+    /* 章节去留判定抽成纯函数（core/answer-plan.js），本函数只负责渲染与接线。 */
+    var plan = window.AstroAnswerPlan
+      ? window.AstroAnswerPlan.buildSectionPlan(ans, {
+        mode: CURRENT_MODE, tier: CURRENT_TIER, consumed: consumed,
+        hasPapers: hasPapers, verifyKinds: VERIFY_KINDS
+      })
+      /* 编排模块缺失时退化为「全部进正文」，至少不丢内容。 */
+      : {
+        summaryMode: CURRENT_MODE === 'C' || CURRENT_MODE === 'D' || CURRENT_MODE === 'E',
+        main: (ans.sections || []).map(function (s) { return { section: s, stripSummary: false }; }),
+        basis: [], verify: [], detail: [], filtered: []
+      };
+    var verifyList = plan.verify;
+    detailSecs = plan.detail;
+    basisSecs = plan.basis;
+    plan.main.forEach(function (item) {
+      var s = item.section;
       var n = sectionNode(s);
-      /* 结论已在上方强调区完整表达时，综合分析里重复的「核心结论：」段不再重复展示。 */
-      if (s.kind === 'analysis' && hasSummaryVerdict) {
+      if (item.stripSummary) {
         var abody = n.querySelector('.analysis-body');
         if (abody) Array.prototype.slice.call(abody.querySelectorAll('.analysis-p')).forEach(function (p) {
           if (/^核心结论/.test(String(p.textContent || '').trim())) abody.removeChild(p);
