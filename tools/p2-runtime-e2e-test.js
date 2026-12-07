@@ -35,22 +35,35 @@ var script = `
     document.body.appendChild(pre);
   }
   if (SEED && !sessionStorage.getItem('__rt_phase')) {
-    try {
-      var cur = {};
-      try { cur = JSON.parse(localStorage.getItem('astrum.v2') || '{}') || {}; } catch (e) { cur = {}; }
-      var st = Object.assign({}, cur.settings || {}, { agentRuntime: true });
-      var raw = JSON.stringify(Object.assign({}, cur, { settings: st }));
-      var keys = [];
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (/astrum\\.v2/.test(k)) keys.push(k);
-      }
-      if (!keys.length) keys.push('astrum.v2');
-      keys.forEach(function (k) { try { localStorage.setItem(k, raw); } catch (e) {} });
-      sessionStorage.setItem('__rt_phase', 'seeded');
-      location.reload();
-      return;
-    } catch (e) { /* 继续，用当前状态断言 */ }
+    /* file:// 下 localStorage 可能随 Chrome 配置目录初始化而短暂不可用。
+     * 以“写入后读回一致”为确定条件，短暂重试后再刷新，避免把未种入当默认值断言。 */
+    var tries = 0;
+    var seedNow = function () {
+      try {
+        var cur = {};
+        try { cur = JSON.parse(localStorage.getItem('astrum.v2') || '{}') || {}; } catch (e) { cur = {}; }
+        var st = Object.assign({}, cur.settings || {}, { agentRuntime: true });
+        var raw = JSON.stringify(Object.assign({}, cur, { settings: st }));
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (/astrum\\.v2/.test(k)) keys.push(k);
+        }
+        if (!keys.length) keys.push('astrum.v2');
+        keys.forEach(function (k) { try { localStorage.setItem(k, raw); } catch (e) {} });
+        var seeded = keys.every(function (k) { return localStorage.getItem(k) === raw; });
+        if (seeded) {
+          sessionStorage.setItem('__rt_phase', 'seeded');
+          location.reload();
+          return;
+        }
+      } catch (e) { /* 存储暂不可用，继续重试 */ }
+      tries++;
+      if (tries < 20) setTimeout(seedNow, 50);
+      else emit();
+    };
+    seedNow();
+    return;
   }
   setTimeout(emit, 500);
 })();
