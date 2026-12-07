@@ -286,13 +286,15 @@
       syncPlaceAria();
       return;
     }
+    var isEn = window.I18N && window.I18N.current && window.I18N.current() === 'en';
     for (var i = 0; i < items.length; i++) {
       var p = items[i];
       var row = el('div', 'pl-row' + (i === placeSearchState.active ? ' on' : ''));
       row.setAttribute('role', 'option');
       row.setAttribute('data-idx', String(i));
       var main = el('div', 'pl-main');
-      main.appendChild(el('div', 'pl-name', p.n));
+      /* 地点名优先用数据自带的英文名；行政层级与国家暂无 en 字段，保留原文。 */
+      main.appendChild(el('div', 'pl-name', (isEn && p.en) ? p.en : p.n));
       var meta = [];
       if (p.admin1) meta.push(p.admin1);
       if (p.admin2 && p.admin2 !== p.admin1) meta.push(p.admin2);
@@ -300,7 +302,7 @@
       if (meta.length) main.appendChild(el('div', 'pl-meta', meta.join(' · ')));
       row.appendChild(main);
       var right = el('div', 'pl-right');
-      if (p.kind) right.appendChild(el('span', 'pl-kind', p.kind));
+      if (p.kind) right.appendChild(el('span', 'pl-kind', L(p.kind)));
       right.appendChild(el('span', 'pl-coord', p.lat.toFixed(3) + '°, ' + p.lon.toFixed(3) + '°'));
       row.appendChild(right);
       (function (idx) {
@@ -660,9 +662,19 @@
         else if (allBlocked) msg = L('定位服务被网络策略拦截，请手动选择地点');
         else msg = L('IP 定位不可用，请手动选择地点');
 
-        /* 把焦点交给可直接输入的地点框，并说明可用的输入格式 */
+        /* 把焦点交给可直接输入的地点框，并说明可用的输入格式。
+         * 只有用户尚未操作、且没有打开任何弹层时才抢焦点：
+         * 定位失败是异步的，若用户已在设置/抽屉里操作，
+         * 这里的 focus 会把焦点从当前控件上夺走。 */
         var inp = $('#ctxPlace');
-        if (inp) {
+        var active = document.activeElement;
+        var idle = !active || active === document.body || active === document.documentElement;
+        var sheetOpen = ['settings', 'drawer', 'feedback', 'frontier', 'topic', 'coord', 'viewer']
+          .some(function (id) {
+            var node = $('#' + id);
+            return node && node.classList.contains('on');
+          });
+        if (inp && idle && !sheetOpen) {
           try {
             inp.focus();
             inp.select();
