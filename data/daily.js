@@ -10,10 +10,463 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-06",
-    "generatedAt": "2026-12-06T12:48:39.553Z",
+    "updated": "2026-12-07",
+    "generatedAt": "2026-12-07T09:32:23.092Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.07214",
+        "title": "Three-type Classification and Characterization of Galactic Molecular Clouds",
+        "authors": [
+          "Qing-Zeng Yan",
+          "Ji Yang",
+          "Chen Wang"
+        ],
+        "summary": "In this work, we perform a classification and statistical analysis of molecular clouds based on a catalog of 103,517 clouds from the Milky Way Imaging Scroll Painting (MWISP) survey. On the basis of detections of three C…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T10:16:34Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T10:16:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07214",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07224",
+        "title": "Characterising turbulent HII regions with pulsar dispersion measure variations and scintillation",
+        "authors": [
+          "F. Iraci",
+          "S. K. Ocker",
+          "J. P. W. Verbiest"
+        ],
+        "summary": "Radio pulsars probe the ionised interstellar medium, as their signals are delayed in proportion to the electron column density along the line of sight (LoS). Over 600 known pulsar LoSs intersect catalogued HII regions (O…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T10:22:05Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T10:22:05Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07224",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07296",
+        "title": "Revisiting the nature of two giants with undepleted lithium abundances in the open cluster Trumpler 20",
+        "authors": [
+          "R. Smiljanic",
+          "S. Özdemir",
+          "J. E. Martínez Fernández"
+        ],
+        "summary": "[abridged] A previous study of Li in 38 giants of Trumpler 20 found that most are Li-depleted with A(Li) <= 0.77 dex. Two giants stood out with A(Li) ~ 1.20-1.30 dex: one in the luminosity bump and one close to the red c…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T11:11:32Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T11:11:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07296",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07661",
+        "title": "Gravitational-wave tomography of the Galactic warp with double white dwarfs",
+        "authors": [
+          "Wen-Fan Feng",
+          "Yang Huang",
+          "Ziming Wang"
+        ],
+        "summary": "Optical and infrared maps reveal the Galactic warp, but extinction and uneven coverage complicate comparisons across populations with different formation histories. Gravitational waves from double white dwarf binaries gi…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T15:33:02Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T15:33:02Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07661",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07677",
+        "title": "The Magpie project II: evolution of the plane of faintest satellite galaxies around Milky Way alike haloes",
+        "authors": [
+          "Xu Zhao",
+          "Shi Shao",
+          "Carlos S. Frenk"
+        ],
+        "summary": "The classical satellite galaxies of the Milky Way form a thin, kinematically coherent plane, known as the \"plane of satellites\". Whether this anisotropy extends to the much more numerous ultra-faint satellites has been d…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T15:43:01Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T15:43:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07677",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07721",
+        "title": "The Discovery of Two Warm DQs with Resolved Companions: The True Age of a Merger Remnant",
+        "authors": [
+          "Mukremin Kilic",
+          "Sergi Galan Escorihuela",
+          "Pierre Bergeron"
+        ],
+        "summary": "We use archival images to identify bound companions to two ultramassive warm DQ white dwarfs, which are confirmed through Gaia DR4 astrometry. Warm DQs have relatively short cooling ages and total age estimates of $\\sim$…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T16:03:37Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T16:03:37Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07721",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07751",
+        "title": "Gravitational waves and pulsar timing can tell a rotating black-hole mimicker from a Kerr black hole",
+        "authors": [
+          "Ulf Danielsson",
+          "Suvendu Giri"
+        ],
+        "summary": "GW241011 gave the first informative measurement of the shape of a black hole, finding its spin-induced quadrupole moment within about ten per cent of Kerr's. For a black hole the horizon fixes this shape through the mass…",
+        "cat": "gr-qc",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T16:22:58Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T16:22:58Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07751",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07753",
+        "title": "Astrophysical rates of gravitational wave lensing by dark matter subhalos",
+        "authors": [
+          "April Qiu Cheng",
+          "Mark Ho-Yeuk Cheung"
+        ],
+        "summary": "The lensing of gravitational waves (GWs) from dark matter substructure has garnered significant interest recently. GWs observable by ground-based detectors can probe the dark matter substructure within galaxy lenses, and…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T16:23:22Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T16:23:22Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07753",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07816",
+        "title": "Comparison of Kalb--Ramond and field theory simulations for global strings",
+        "authors": [
+          "Richard A. Battye",
+          "Lasse Gerblich",
+          "Oleksandr Shelestiuk"
+        ],
+        "summary": "The Kalb--Ramond action is a well-established effective description for global cosmic strings, but exactly how well it actually reproduces the dynamics of the underlying field theory has remained unclear. In this letter…",
+        "cat": "hep-th",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T17:01:58Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T17:01:58Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07816",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07817",
+        "title": "The Robustness of Analytic Marginalization in Cosmology",
+        "authors": [
+          "Tianke Zhuang",
+          "Otavio Alves",
+          "Jiaming Pan"
+        ],
+        "summary": "Marginalization over the nuisance parameters is becoming increasingly important with increasing complexity of modeling in cosmological analyses. While numerical marginalizations that use Markov chain Monte Carlo type met…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T17:03:08Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T17:03:08Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07817",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07860",
+        "title": "A persistent $τ$ension? Constraints on the CMB optical depth with kSZ power spectrum and trispectrum limits and the Ly$α$ forest",
+        "authors": [
+          "Joseph Thornton",
+          "Christopher Cain",
+          "Blake D. Sherwin"
+        ],
+        "summary": "The latest results from DESI, when combined with CMB data, provide a preference for evolving dark energy or a neutrino mass posterior that lies low relative to the expected minimum. These tensions within $Λ$CDM could be…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T17:39:50Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T17:39:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07860",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07861",
+        "title": "Robust Bayesian Time-Delay Inference through Posterior Repartitioning",
+        "authors": [
+          "Alex Drane",
+          "Namu Kroupa",
+          "Will Handley"
+        ],
+        "summary": "Measuring the time delays for multiply-imaged quasars with quantified uncertainty is a crucial part of time-delay cosmography. Bayesian frameworks for this problem offer principled interpretable uncertainty quantificatio…",
+        "cat": "astro-ph.IM",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T17:39:59Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T17:39:59Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07861",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07913",
+        "title": "Mutual Orbital Inclinations between Cold Jupiters and Inner Super-Earths from Gaia DR4",
+        "authors": [
+          "Kento Masuda"
+        ],
+        "summary": "We study 13 systems with short-period transiting super-Earths ($R_{\\rm p}<4\\,R_\\oplus$, $P_{\\rm in}<30\\,\\mathrm{days}$) and outer companions ($P_{\\rm out}=1.4$-$6.3\\,\\mathrm{yr}$) reported in Gaia Data Release 4, at leas…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:18:12Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:18:12Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07913",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07923",
+        "title": "An extended 190 kpc HI tail consistent with ram-pressure stripping revealed with MeerKAT and eROSITA observations of Abell 3408",
+        "authors": [
+          "Xola Ndaliso",
+          "Roger P. Deane",
+          "John P. Hughes"
+        ],
+        "summary": "Galaxy clusters are laboratories for studying the interplay between the hot intra-cluster medium and the galaxies embedded within it, offering key insights into the environmental processes driving galaxy evolution. We us…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:27:46Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:27:46Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07923",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07955",
+        "title": "Gaia DR4 excludes co-periodic companions as the cause of red-giant long secondary periods",
+        "authors": [
+          "Yuyang Li",
+          "Cunshi Wang"
+        ],
+        "summary": "Roughly one-third of luminous red giants exhibit slow brightness and radial-velocity cycles termed long secondary periods (LSPs), debated for decades between orbiting dusty companions and intrinsic stellar oscillations.…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:47:23Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:47:23Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07955",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07962",
+        "title": "JWST/MIRI coronagraph discovers an inner belt in the HD 181327 system",
+        "authors": [
+          "Margot Courtoux",
+          "Anthony Boccaletti",
+          "Eric Pantin"
+        ],
+        "summary": "Debris disks trace the evolution of planetary systems and their architectures, in which the dynamical influence of planets can produce cavities and multiple belts. While most debris disks are observed at visible, near-IR…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:53:41Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:53:41Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07962",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07969",
+        "title": "Implications of Gaia DR4 proper motions for the Dynamics of the Local Group",
+        "authors": [
+          "Till Sawala",
+          "Jenni Jenni Häkkinen",
+          "Kaneli Kivekäs"
+        ],
+        "summary": "For the past two decades, measurements of the proper motion of the Andromeda galaxy (M31) have constrained its velocity relative to the Milky Way (MW) and informed reconstructions of the formation and the future fate of…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:56:13Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:56:13Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07969",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07970",
+        "title": "Bubble hydrodynamics with a conserved particle number",
+        "authors": [
+          "Matti Heikinheimo",
+          "Martin Vasar",
+          "Hardi Veermäe"
+        ],
+        "summary": "The hydrodynamics of expanding bubbles in first-order phase transitions typically assumes a plasma in chemical equilibrium. We show that it changes qualitatively when the particle number is conserved during the transitio…",
+        "cat": "hep-ph",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:56:32Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:56:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07970",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07971",
+        "title": "Rapid solidification of the mushy magma ocean traps water in the mantle and suppresses chemical fractionation",
+        "authors": [
+          "Yoshinori Miyazaki"
+        ],
+        "summary": "The solidification of a magma ocean often marks the final stage of planetary accretion, during which volatiles may outgas and the mantle chemically fractionate. In this study, a 1-D thermochemical model of a coupled atmo…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:56:59Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:56:59Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07971",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
+      {
+        "id": "2612.07982",
+        "title": "Testing the Limits of Neutrino-Assisted Early Dark Energy",
+        "authors": [
+          "Mary Gerhardinger",
+          "Tanvi Karwal",
+          "Justin Khoury"
+        ],
+        "summary": "The Hubble tension may point to new physics around matter-radiation equality. Early Dark Energy (EDE) is a family of models which can relieve this tension through a scalar field that contributes $\\sim$10\\% of the total e…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-04",
+        "publishedAt": "2026-12-04T18:59:47Z",
+        "updated": "2026-12-04",
+        "updatedAt": "2026-12-04T18:59:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.07982",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
+      },
       {
         "id": "2612.06165",
         "title": "Gaia Data Release 4: Global patterns in the quasar proper motions",
@@ -10520,7 +10973,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-06",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "Astronomers discover a triple-star system that should not exist just 28 light-years away",
@@ -10532,7 +10985,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "Galileo may have built a remarkable telescope that history forgot",
@@ -10544,7 +10997,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
@@ -10556,7 +11009,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "NASA’s Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean",
@@ -10568,7 +11021,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "The Milky Way appears to stare back at Earth in a stunning cosmic illusion",
@@ -10580,7 +11033,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "A star exploded nearly 850 years ago but somehow survived",
@@ -10592,7 +11045,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
@@ -10604,7 +11057,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-06T12:48:39.553Z"
+        "fetchedAt": "2026-12-07T09:32:23.092Z"
       },
       {
         "title": "Black hole collisions may obey a surprisingly simple law of nature",
@@ -11157,18 +11610,6 @@
         ],
         "firstSeen": "2026-11-09",
         "fetchedAt": "2026-11-10T12:00:04.795Z"
-      },
-      {
-        "title": "Rubin Observatory discovers two hidden companions of the Milky Way. Hundreds more may be waiting",
-        "summary": "The Vera C. Rubin Observatory has already uncovered two previously unknown companions of the Milky Way using preliminary observations covering just 7% of the ni…",
-        "source": "ScienceDaily",
-        "date": "2026-11-07",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261104012252.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-07",
-        "fetchedAt": "2026-11-09T07:42:54.701Z"
       }
     ],
     "community": [
@@ -11222,13 +11663,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-06T12:48:39.553Z",
-      "lastSuccessAt": "2026-12-06T12:48:39.553Z",
-      "newPapers": 0,
-      "updatedPapers": 20,
-      "newNews": 1,
-      "totalPapers": 462,
-      "totalNews": 55,
+      "lastAttemptAt": "2026-12-07T09:32:23.092Z",
+      "lastSuccessAt": "2026-12-07T09:32:23.092Z",
+      "newPapers": 20,
+      "updatedPapers": 0,
+      "newNews": 0,
+      "totalPapers": 482,
+      "totalNews": 54,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
