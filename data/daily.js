@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-07",
-    "generatedAt": "2026-12-07T14:32:25.881Z",
+    "generatedAt": "2026-12-07T14:32:44.305Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -35,7 +35,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07224",
@@ -58,7 +58,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07296",
@@ -81,7 +81,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07661",
@@ -104,7 +104,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07677",
@@ -127,7 +127,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07721",
@@ -150,7 +150,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07751",
@@ -172,7 +172,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07753",
@@ -194,7 +194,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07816",
@@ -217,7 +217,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07817",
@@ -240,7 +240,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07860",
@@ -263,7 +263,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07861",
@@ -286,7 +286,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07913",
@@ -307,7 +307,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07923",
@@ -330,7 +330,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07955",
@@ -352,7 +352,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07962",
@@ -375,7 +375,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07969",
@@ -398,7 +398,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07970",
@@ -421,7 +421,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07971",
@@ -442,7 +442,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.07982",
@@ -465,7 +465,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "id": "2612.06165",
@@ -10964,6 +10964,30 @@
     ],
     "news": [
       {
+        "title": "Uranus and Neptune look like twins, but their origins may be worlds apart",
+        "summary": "Uranus and Neptune may look like planetary twins, but their hidden chemistry suggests they have remarkably different origins. Using atmospheric observations and…",
+        "source": "ScienceDaily",
+        "date": "2026-12-07",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261201200725.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
+      },
+      {
+        "title": "Astronomers are running out of time to study a bizarre giant planet",
+        "summary": "Astronomers have discovered an extreme planet that circles a scorching-hot star every two days in a bizarre orbit that hints at a violent cosmic past. The rare…",
+        "source": "ScienceDaily",
+        "date": "2026-12-06",
+        "url": "https://www.sciencedaily.com/releases/2026/11/261130075021.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
+      },
+      {
         "title": "The same physics that holds matter together could be driving the universe apart",
         "summary": "One of the greatest mysteries in modern physics may have an unexpectedly familiar explanation. Researchers at the University of British Columbia and the Univers…",
         "source": "ScienceDaily",
@@ -10973,7 +10997,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-06",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "Astronomers discover a triple-star system that should not exist just 28 light-years away",
@@ -10985,7 +11009,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "Galileo may have built a remarkable telescope that history forgot",
@@ -10997,7 +11021,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "Scientists grow potatoes in simulated Moon soil with remarkable results",
@@ -11009,7 +11033,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "NASA’s Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean",
@@ -11021,7 +11045,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "The Milky Way appears to stare back at Earth in a stunning cosmic illusion",
@@ -11045,7 +11069,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
@@ -11300,6 +11324,18 @@
         "fetchedAt": "2026-11-22T12:12:07.671Z"
       },
       {
+        "title": "Europe goes to Mars in search of life’s big answers",
+        "summary": "Mars has always intrigued humankind. Ancient civilisations saw a reddish dot in the night sky and filled it with fiery deities and omens. Today, we know it is a…",
+        "source": "ESA",
+        "date": "2026-11-18",
+        "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/mars/europe-goes-to-mars-in-search-of-life-s-big-answers",
+        "sources": [
+          "ESA"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
+      },
+      {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
         "summary": "NASA has successfully tested Mars helicopter rotor blades at supersonic speeds, boosting potential lift by 30% and overcoming a major obstacle to more powerful…",
         "source": "ScienceDaily",
@@ -11442,6 +11478,18 @@
         ],
         "firstSeen": "2026-11-14",
         "fetchedAt": "2026-11-16T12:21:10.754Z"
+      },
+      {
+        "title": "ESA astronaut reserve celebrates completion of training",
+        "summary": "Several Members of ESA’s astronaut reserve have returned to the European Astronaut Centre (EAC) in Cologne, Germany, for a special ceremony celebrating the comp…",
+        "source": "ESA",
+        "date": "2026-11-12",
+        "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/esa-astronaut-reserve-celebrates-completion-of-training",
+        "sources": [
+          "ESA"
+        ],
+        "firstSeen": "2026-12-07",
+        "fetchedAt": "2026-12-07T14:32:44.305Z"
       },
       {
         "title": "NASA’s Perseverance confirms a key ingredient for life hidden in ancient Mars rocks",
@@ -11663,13 +11711,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-07T14:32:25.881Z",
-      "lastSuccessAt": "2026-12-07T09:32:23.092Z",
+      "lastAttemptAt": "2026-12-07T14:32:44.305Z",
+      "lastSuccessAt": "2026-12-07T14:32:44.305Z",
       "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
+      "updatedPapers": 20,
+      "newNews": 6,
       "totalPapers": 482,
-      "totalNews": 54,
+      "totalNews": 58,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -11679,18 +11727,14 @@
           "astro-ph.SR(8)"
         ],
         "news": [
+          "ESA(8)",
           "ScienceDaily(8)"
         ]
       },
-      "failures": [
-        {
-          "source": "ESA",
-          "msg": "HTTP 404 https://www.esa.int/rssfeed/Our_Activities/Space_Science"
-        }
-      ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "failures": [],
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
