@@ -86,5 +86,47 @@ ok('summaryMode 仅 C/D/E',
   Plan.buildSectionPlan({ sections: [] }, { mode: 'C' }).summaryMode === true &&
   Plan.buildSectionPlan({ sections: [] }, { mode: 'B' }).summaryMode === false);
 
+/* ---------------- 拆分后的纯子函数最小用例 ---------------- */
+ok('边界抑制：gap 存在时 boundary 被抑制', Plan.isBoundarySuppressed(sec('boundary'), 'fact', true) === true);
+ok('边界抑制：unknown tier 抑制 boundary', Plan.isBoundarySuppressed(sec('boundary'), 'unknown', false) === true);
+ok('边界抑制：普通事实边界不抑制', Plan.isBoundarySuppressed(sec('boundary'), 'fact', false) === false);
+ok('边界抑制：非 boundary 不适用', Plan.isBoundarySuppressed(sec('verdict'), 'fact', true) === false);
+
+ok('评审抑制：smalltalk', Plan.isReviewSuppressed(sec('review'), { intent: 'smalltalk' }, { mode: 'C', tier: 'fact' }) === true);
+ok('评审抑制：unknown tier', Plan.isReviewSuppressed(sec('review'), { intent: 'x' }, { mode: 'C', tier: 'unknown' }) === true);
+ok('评审抑制：A/B 模式', Plan.isReviewSuppressed(sec('review'), { intent: 'x' }, { mode: 'A', tier: 'fact' }) === true);
+ok('评审抑制：C 模式保留', Plan.isReviewSuppressed(sec('review'), { intent: 'x' }, { mode: 'C', tier: 'fact' }) === false);
+ok('评审抑制：非 review 不适用', Plan.isReviewSuppressed(sec('evidence'), { intent: 'x' }, { mode: 'A', tier: 'fact' }) === false);
+
+ok('evidence 分流：无论文进依据区', Plan.classifyEvidence(sec('evidence'), { hasPapers: false }) === 'basis');
+ok('evidence 分流：论文研究证据进详情',
+  Plan.classifyEvidence(sec('evidence', { title: '研究证据' }), { hasPapers: true }) === 'detail');
+ok('evidence 分流：论文但本地数据仍进依据区',
+  Plan.classifyEvidence(sec('evidence', { title: '本地参数' }), { hasPapers: true }) === 'basis');
+
+ok('分区：核验类进 verify', Plan.classifySection(sec('citation'), { verifyKinds: { citation: true } }) === 'verify');
+ok('分区：sources/consensus/followup 进详情',
+  Plan.classifySection(sec('sources'), {}) === 'detail' &&
+  Plan.classifySection(sec('consensus'), {}) === 'detail' &&
+  Plan.classifySection(sec('followup'), {}) === 'detail');
+ok('分区：普通章节进主区', Plan.classifySection(sec('verdict'), {}) === 'main');
+
+var tagged = Plan.tagMainEntries([sec('verdict'), sec('analysis'), sec('analysis')], true);
+ok('去重标记：verdict 后 analysis 为 true', tagged[1].stripSummary && tagged[2].stripSummary);
+var tagged2 = Plan.tagMainEntries([sec('analysis'), sec('verdict')], true);
+ok('去重标记：verdict 前 analysis 为 false', tagged2[0].stripSummary === false);
+ok('去重标记：非 summaryMode 全为 false',
+  Plan.tagMainEntries([sec('verdict'), sec('analysis')], false).every(function (x) { return !x.stripSummary; }));
+
+var box = { filtered: [], detail: [], basis: [], verify: [], main: [] };
+var ms = [];
+Plan.placeSection(sec('boundary'), { intent: 'x' }, { mode: 'C', tier: 'fact' }, true, box, ms);
+ok('placeSection：gap 边界进 filtered', box.filtered.length === 1 && ms.length === 0);
+Plan.placeSection(sec('evidence', { title: '本地参数' }), { intent: 'x' },
+  { mode: 'C', tier: 'fact', hasPapers: true }, false, box, ms);
+ok('placeSection：本地证据进 basis', box.basis.length === 1);
+Plan.placeSection(sec('verdict'), { intent: 'x' }, { mode: 'C', tier: 'fact' }, false, box, ms);
+ok('placeSection：普通章节进主区候选', ms.length === 1 && ms[0].kind === 'verdict');
+
 console.log('\nRESULT ' + pass + '/' + (pass + fail));
 process.exitCode = fail ? 1 : 0;
