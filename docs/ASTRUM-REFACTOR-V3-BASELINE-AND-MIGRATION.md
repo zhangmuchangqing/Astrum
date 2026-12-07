@@ -427,3 +427,7 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
 - **README**：FITS 能力改为“头信息 + HDU/统计/WCS 摘要”；模型边界补充
   “默认仅表述；显式 Agent Runtime + 可用云模型时可经工具白名单调用检索/计算；
   LLM Planner 默认关闭”。
+- **合并**：分支 `refactor/v3-round6`（`8950dd1` / `59a59b2` / `4cdda46`）；
+  dispatch CI `47830947734` 三 job 全 success；main `1457cb1..4cdda46` fast-forward；
+  main CI `47831998885` success；Pages `47832891124` success；
+  线上 `version.json` 的 `commit` 为 `4cdda46`。
