@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-07",
-    "generatedAt": "2026-12-07T14:32:44.305Z",
+    "generatedAt": "2026-12-08T11:42:06.665Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -11711,11 +11711,11 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-07T14:32:44.305Z",
+      "lastAttemptAt": "2026-12-08T11:42:06.665Z",
       "lastSuccessAt": "2026-12-07T14:32:44.305Z",
       "newPapers": 0,
-      "updatedPapers": 20,
-      "newNews": 6,
+      "updatedPapers": 0,
+      "newNews": 0,
       "totalPapers": 482,
       "totalNews": 58,
       "sources": {
@@ -11732,9 +11732,9 @@
         ]
       },
       "failures": [],
-      "ok": true,
-      "partial": false,
-      "status": "ok"
+      "ok": null,
+      "partial": null,
+      "status": "running"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
