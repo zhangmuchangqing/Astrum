@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-09",
-    "generatedAt": "2026-12-09T17:33:56.154Z",
+    "generatedAt": "2026-12-09T17:34:15.168Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -35,7 +35,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13446",
@@ -56,7 +56,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13499",
@@ -79,7 +79,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13527",
@@ -102,7 +102,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13539",
@@ -125,7 +125,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13545",
@@ -148,7 +148,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13602",
@@ -171,7 +171,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13622",
@@ -194,7 +194,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13635",
@@ -217,7 +217,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13643",
@@ -240,7 +240,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13648",
@@ -262,7 +262,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13654",
@@ -285,7 +285,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13661",
@@ -308,7 +308,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13669",
@@ -331,7 +331,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13677",
@@ -354,7 +354,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13680",
@@ -377,7 +377,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13687",
@@ -400,7 +400,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13695",
@@ -423,7 +423,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13696",
@@ -446,7 +446,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.13698",
@@ -469,7 +469,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "id": "2612.10883",
@@ -11883,7 +11883,19 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
+      },
+      {
+        "title": "James Webb reveals the surprisingly rocky past of giant gas planets",
+        "summary": "James Webb observations reveal that seven giant exoplanets likely acquired most of their heavier elements by devouring asteroid-like objects. Their atmospheres…",
+        "source": "ScienceDaily",
+        "date": "2026-12-09",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261207182456.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-09",
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "Saturn’s icy moon may be making alien life easier to find",
@@ -11895,7 +11907,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "MIT physicists push a surprisingly large object to the brink of the quantum world",
@@ -11907,7 +11919,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "Tiny grains of sand could reveal what Mars was like billions of years ago",
@@ -11919,7 +11931,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "The Sun contains 55% more silver than we thought, solving a cosmic mystery",
@@ -11931,7 +11943,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "Uranus and Neptune look like twins, but their origins may be worlds apart",
@@ -11943,7 +11955,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "Astronomers are running out of time to study a bizarre giant planet",
@@ -12003,7 +12015,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-02",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "NASA’s Europa Clipper is about to slingshot past Earth on its way to a hidden alien ocean",
@@ -12303,7 +12315,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
@@ -12459,7 +12471,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-09T12:25:06.406Z"
+        "fetchedAt": "2026-12-09T17:34:15.168Z"
       },
       {
         "title": "NASA’s Perseverance confirms a key ingredient for life hidden in ancient Mars rocks",
@@ -12621,13 +12633,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-09T17:33:56.154Z",
-      "lastSuccessAt": "2026-12-09T12:25:06.406Z",
+      "lastAttemptAt": "2026-12-09T17:34:15.168Z",
+      "lastSuccessAt": "2026-12-09T17:34:15.168Z",
       "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
+      "updatedPapers": 20,
+      "newNews": 3,
       "totalPapers": 522,
-      "totalNews": 58,
+      "totalNews": 59,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -12642,9 +12654,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
