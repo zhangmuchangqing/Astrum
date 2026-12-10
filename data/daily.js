@@ -10,10 +10,465 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-09",
-    "generatedAt": "2026-12-10T19:07:54.983Z",
+    "updated": "2026-12-10",
+    "generatedAt": "2026-12-10T19:08:13.953Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.14589",
+        "title": "Probing Planets Around Fast Radio Burst Sources through Diffraction",
+        "authors": [
+          "Yu-Chen Huang",
+          "Song-Bo Zhang",
+          "Zi-Gao Dai"
+        ],
+        "summary": "Fast radio bursts (FRBs) are extragalactic coherent radio transients with very small emission sizes, which make them excellent probes of wave-optics phenomena during propagation. In this work, we investigate the diffract…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T08:49:31Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T08:49:31Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.14589",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.14767",
+        "title": "Iceline Enrichment and Shadow-Induced Cold Traps in Jupiter's Circumplanetary Disk",
+        "authors": [
+          "Antoine Schneeberger",
+          "Yannis Bennacer",
+          "Olivier Mousis"
+        ],
+        "summary": "The Galilean satellites pronounced radial gradient in water content, from the nearly dry Io to the ice-rich Ganymede and Callisto, is widely thought to reflect primordial variations in the distribution of volatiles withi…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T10:55:57Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T10:55:57Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.14767",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.14858",
+        "title": "3D Model Spectra of White Dwarfs Accreting Planetary Debris",
+        "authors": [
+          "Wenjun Chen",
+          "Pier-Emmanuel Tremblay",
+          "Detlev Koester"
+        ],
+        "summary": "Metal-polluted white dwarf atmospheres enable the inference of the bulk chemical composition of rocky exoplanetary debris. However, current studies using one dimensional (1D) model atmospheres based on the mixing-length…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T12:06:39Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T12:06:39Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.14858",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15026",
+        "title": "Storms are Brewing in Orion: The First Near-Infrared Catalog of Flaring Substellar Objects in the Orion Nebula Cluster",
+        "authors": [
+          "Maggie Ju",
+          "Melinda Soares-Furtado",
+          "Mary Anne Limbach"
+        ],
+        "summary": "The JWST/NIRCam time-series program GO #8155 monitored over a hundred young substellar worlds in the Orion Nebula Cluster ($1-3$ Myr). In our subsequent analysis, we found many forms of variability expected at these youn…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T14:07:50Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T14:07:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15026",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15195",
+        "title": "Sub-Solar $^{12}$CO/$^{13}$CO ratio detected in the atmosphere of YSES 1 b with GRAVITY at VLTI",
+        "authors": [
+          "S. Spezzano",
+          "P. E. Cubillos",
+          "P. Caselli"
+        ],
+        "summary": "Chemistry has the potential to unravel the diversity of exoplanets by linking their observed compositions to the physical and chemical conditions under which they formed and evolved within protoplanetary disks. Recent de…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T15:53:58Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T15:53:58Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15195",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15198",
+        "title": "Large Language Models in Fast Radio Burst Cosmology: A Multi-Agent Search for Dispersion Measure Distributions",
+        "authors": [
+          "Tian-Yang Sun",
+          "Ji-Guo Zhang",
+          "Wan-Peng Sun"
+        ],
+        "summary": "Fast radio bursts probe cosmic baryons through their dispersion measures, but the inference depends on models of the free-electron columns in host galaxies and the intergalactic medium. Standard analyses prescribe the fu…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T15:54:32Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T15:54:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15198",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15243",
+        "title": "Mapping Compact Stars Through Dimensionality Reduction and Clustering",
+        "authors": [
+          "D. Neraki",
+          "Th. Diakonidis",
+          "Ch. C. Moustakidis"
+        ],
+        "summary": "In previous work, we demonstrated that supervised machine-learning methods can distinguish hadronic and quark-star configurations with high accuracy. Here, we investigate whether this distinction can also be recovered th…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T16:23:27Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T16:23:27Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15243",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15322",
+        "title": "Extracting Host Dark Matter Halos of Quasars at Intermediate Redshifts: A Combined Clustering and Luminosity Function Based Approach",
+        "authors": [
+          "Anirban Chowdhary",
+          "Suchetana Chatterjee",
+          "Dweepsa Das"
+        ],
+        "summary": "The halo occupation distribution (HOD) has been widely used as a framework for understanding the co-evolution of active galactic nuclei (AGN) and their host dark matter halos, but collapsing the accretion state of a halo…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T17:14:07Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T17:14:07Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15322",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15383",
+        "title": "A Latent Space for Amortised Bayesian Uncertainty Quantification and Evidence Evaluation in Interferometric Visibilities",
+        "authors": [
+          "Jacob L. Tutt",
+          "Peter H. Sims",
+          "Jacob Burba"
+        ],
+        "summary": "Recovering the 21-cm power spectrum from interferometric visibilities requires a faint cosmological signal to be distinguished from foreground emission many orders of magnitude brighter, after the chromatic instrumental…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T17:54:34Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T17:54:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15383",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15386",
+        "title": "Bulge assembly and central star formation in massive star-forming galaxies at $z\\sim1.5$ with JWST and ALMA",
+        "authors": [
+          "Daichi Kashino",
+          "Tomoko L. Suzuki",
+          "John D. Silverman"
+        ],
+        "summary": "We present a structural analysis of massive ($\\log(M_*/M_\\odot) > 10.6$) star-forming galaxies at $z_{\\rm spec}\\sim1.5$ in the rest-frame optical and near-infrared using JWST/NIRCam imaging from COSMOS-Web. We decompose…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T17:56:21Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T17:56:21Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15386",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15394",
+        "title": "Nearly coplanar orbits of giant planets with periods between one month and a century, from Gaia DR4 and Hipparcos",
+        "authors": [
+          "Kamil K. Kalinowski",
+          "Simon H. Albrecht"
+        ],
+        "summary": "Mutual inclination--the angle between the orbital planes of planets--is a key diagnostic of the architecture and dynamical history of multi-planet systems, but remained so far largely unknown for systems hosting multiple…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:05:07Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:05:07Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15394",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15398",
+        "title": "The Scalar Spectral Index of Standard Model Higgs Inflation",
+        "authors": [
+          "John McDonald"
+        ],
+        "summary": "We consider whether Higgs Inflation based on the unmodified Standard Model (SM) can be consistent with a significant increase of the observed value of scalar spectral index $n_{s}$. The Higgs scalar potential is known to…",
+        "cat": "hep-ph",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:08:45Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:08:45Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15398",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15432",
+        "title": "Constraining the two-loop EFTofLSS dark matter counterterms with weak lensing",
+        "authors": [
+          "Despoina Farakou",
+          "Rodrigo Calderon",
+          "David Alonso"
+        ],
+        "summary": "We present an analysis of weak lensing observables using the two-loop Effective Field Theory of Large Scale Structure (EFTofLSS), using previously created emulators for the individual integral loop contributions, evaluat…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:32:16Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:32:16Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15432",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15438",
+        "title": "On the Stability of Oscillons in the Presence of Direct Couplings",
+        "authors": [
+          "J'sun Gardner",
+          "John T Giblin",
+          "Islam Khan"
+        ],
+        "summary": "Oscillons are long-lived, localized, non-topological structures that can form in scalar fields with certain couplings. Oscillons can form copiously at the end of inflation in $α$-attractor models. Since they gravitate li…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:34:36Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:34:36Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15438",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15439",
+        "title": "Virgo IV: A Diffuse Dwarf Galaxy Hidden in the Sagittarius Stream",
+        "authors": [
+          "R. H. Wechsler",
+          "C. Aganze",
+          "A. Chiti"
+        ],
+        "summary": "Imaging searches for faint Milky Way satellites are complicated by the Sagittarius stream, whose old, metal-poor stars resemble satellite populations at similar distances. We report Virgo IV, a diffuse Milky Way satellit…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:34:41Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:34:41Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15439",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15442",
+        "title": "Intertwined Substructures and Hub-Filament Systems Associated with Star Formation in the Massive Filament G351.77$-$0.53",
+        "authors": [
+          "A. K. Maity",
+          "L. K. Dewangan",
+          "Ram K. Yadav"
+        ],
+        "summary": "We present a detailed observational study of the massive filament G351.77$-$0.53 (hereafter G351). The spatial distribution of young stellar objects (YSOs) indicates active star formation along the filament, with enhance…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:39:16Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:39:16Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15442",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15469",
+        "title": "Supernova emission of neutrinophilic dark fermions: self-consistent cooling bounds from free streaming to trapping",
+        "authors": [
+          "David Cerdeño",
+          "Marina Cermeño",
+          "Karen Macías Cárdenas"
+        ],
+        "summary": "We present a general method to compute supernova cooling bounds on particles pair-produced from a thermal background, by solving the stationary Boltzmann equation from free streaming to trapping. We apply it to neutrinop…",
+        "cat": "hep-ph",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:51:44Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:51:44Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15469",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15471",
+        "title": "Optical spectropolarimetry of two $γ$-ray-emitting narrow-line Seyfert 1 galaxies: A probe of broad-line region geometry",
+        "authors": [
+          "Bhoomika Rajput",
+          "Walter Max-Moerbeck",
+          "Roberto J. Assef"
+        ],
+        "summary": "The discovery of $γ$-ray-emitting narrow-line Seyfert 1 ($γ$-NLSy1) galaxies by Fermi challenged the conventional picture of relativistic jet formation in AGN. A key unresolved issue is whether their comparatively low vi…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:52:02Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:52:02Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15471",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15473",
+        "title": "Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin",
+        "authors": [
+          "Robert Reischke"
+        ],
+        "summary": "We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each integral becomes a fixed quadra…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:54:04Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:54:04Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15473",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "id": "2612.15481",
+        "title": "An Excess of Gaia Giant Planets in Systems of Small Inner Planets",
+        "authors": [
+          "Caleb Lammers",
+          "Juan I. Espinoza-Retamal",
+          "Joshua N. Winn"
+        ],
+        "summary": "Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant pl…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-09",
+        "publishedAt": "2026-12-09T18:57:01Z",
+        "updated": "2026-12-09",
+        "updatedAt": "2026-12-09T18:57:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.15481",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
       {
         "id": "2612.13420",
         "title": "Revisiting the inner disk of DI Cha A with VLTI/MATISSE: The inner gap and hot dust distribution",
@@ -11874,6 +12329,30 @@
     ],
     "news": [
       {
+        "title": "NASA’s Jupiter-bound Europa Clipper spacecraft reveals a hidden side of Earth",
+        "summary": "NASA’s Europa Clipper captured spectacular infrared and crescent views of Earth during a flyby that accelerated its journey to Jupiter. The encounter provided a…",
+        "source": "ScienceDaily",
+        "date": "2026-12-10",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261209235641.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
+        "title": "Astronomers discover the first known “disappearing planet”",
+        "summary": "Astronomers have discovered the first known “disappearing planet,” a giant, scorching world whose orbit is being dramatically tilted by the gravity of an unseen…",
+        "source": "ScienceDaily",
+        "date": "2026-12-10",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-10",
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
+      },
+      {
         "title": "Astronomers may have finally solved a 50-year-old mystery of the Sun",
         "summary": "Scientists have discovered that hidden sound waves may help explain why the Sun’s outer atmosphere becomes mysteriously hotter farther from its surface. These w…",
         "source": "ScienceDaily",
@@ -11883,7 +12362,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "James Webb reveals the surprisingly rocky past of giant gas planets",
@@ -11895,7 +12374,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "Saturn’s icy moon may be making alien life easier to find",
@@ -11907,7 +12386,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "MIT physicists push a surprisingly large object to the brink of the quantum world",
@@ -11919,7 +12398,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "Tiny grains of sand could reveal what Mars was like billions of years ago",
@@ -11931,7 +12410,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "The Sun contains 55% more silver than we thought, solving a cosmic mystery",
@@ -11943,7 +12422,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "Uranus and Neptune look like twins, but their origins may be worlds apart",
@@ -12315,7 +12794,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
@@ -12471,7 +12950,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-09T17:34:15.168Z"
+        "fetchedAt": "2026-12-10T19:08:13.953Z"
       },
       {
         "title": "NASA’s Perseverance confirms a key ingredient for life hidden in ancient Mars rocks",
@@ -12532,54 +13011,6 @@
         ],
         "firstSeen": "2026-11-12",
         "fetchedAt": "2026-11-12T12:05:03.972Z"
-      },
-      {
-        "title": "NASA’s CHAPEA Mars crew finally emerges after more than a year in isolation",
-        "summary": "After more than a year of simulated life on Mars, four NASA volunteers have finally emerged from isolation, bringing a remarkable space exploration experiment t…",
-        "source": "ScienceDaily",
-        "date": "2026-11-10",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261109205406.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-11",
-        "fetchedAt": "2026-11-14T11:08:47.705Z"
-      },
-      {
-        "title": "NASA offers $500,000 to develop next-generation electric rocket engines",
-        "summary": "NASA is putting $500,000 on the line in a new competition to accelerate the development of advanced electric rocket engines for satellites and future space expl…",
-        "source": "ScienceDaily",
-        "date": "2026-11-10",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261109205404.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-11",
-        "fetchedAt": "2026-11-14T11:08:47.705Z"
-      },
-      {
-        "title": "Astronomers discover hidden alien planet in James Webb images",
-        "summary": "A breakthrough in telescope imaging could reveal countless alien worlds that have been hiding in plain sight. Scientists developed a new technique that uses a d…",
-        "source": "ScienceDaily",
-        "date": "2026-11-10",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261108233028.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-11",
-        "fetchedAt": "2026-11-12T08:00:20.463Z"
-      },
-      {
-        "title": "A mysterious 93-billion-mile cosmic structure may be the wreckage of colliding worlds",
-        "summary": "NASA's Hubble Space Telescope has revealed surprising new details about a mysterious, 93-billion-mile-long cloud of dark, fluffy dust that may have formed when…",
-        "source": "ScienceDaily",
-        "date": "2026-11-10",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261105224555.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-11",
-        "fetchedAt": "2026-11-11T11:38:15.251Z"
       }
     ],
     "community": [
@@ -12633,13 +13064,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-10T19:07:54.983Z",
-      "lastSuccessAt": "2026-12-09T17:34:15.168Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-10T19:08:13.953Z",
+      "lastSuccessAt": "2026-12-10T19:08:13.953Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 522,
-      "totalNews": 59,
+      "newNews": 4,
+      "totalPapers": 542,
+      "totalNews": 57,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -12654,9 +13085,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
