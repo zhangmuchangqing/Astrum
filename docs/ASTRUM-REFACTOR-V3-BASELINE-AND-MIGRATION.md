@@ -468,3 +468,23 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
   `v1-14-stream-browser-test`、`v1-11-provider-browser-test`、`v3-answer-plan-test` 38/38、
   `selftest`（CSP 违规 0）、`settings-test`、`consistency-test` 全 PASS。
 - **未做**：未改 `data/*.js`；未推送远端、未 dispatch CI、未合并 main（等用户确认）。
+
+### 第七轮补充：复检发现的遗留问题（2026-12-11）
+
+- **提交**：`f19e19f`（同分支 `refactor/ui-audit-2026-12-11`）。
+- **复检口径**：CDP 设备模拟 320 / 390 / 768 / 1440（浅色）+ 1440（深色），
+  查文本裁切、触控目标尺寸、顶栏胶囊、`<small>` 与主卡描边。
+- **顶栏来源胶囊**：≤560px 隐藏品牌名、胶囊上限放宽到 150px；≤360px 再隐藏品牌图标与下箭头。
+  320 / 390 下来源名完整可读（此前 320 塌成一个圆点、390 被截断 28px）。
+- **观测台控件目标尺寸**：地点输入、定位按钮、器材下拉、日期输入、「＋」加入计划、
+  「坐标 / 配置密钥」文字按钮原先只有 18–22px，低于 24px 最小目标尺寸；
+  统一抬到 ≥24px，≤560px 抬到 32px。复检「小于 24px 的可交互元素」由 13 个降到 0。
+- **深色主卡描边**：新增 `--accent-line` 令牌（浅 `rgba(59, 59, 214, .32)` /
+  深 `rgba(139, 139, 255, .45)`），避免深底上写死靛蓝而看不见。
+- **保留**：320 下观测台列表长名（狮子座三重星系 M65 / M66）仍用省略号；
+  坐标元信息 `#ctxPlaceSub` 在 320 下有 5px 省略。
+- **回归**：`a11y-test` 13/13、`rail-test` 全 PASS、`csptest` 6/6、`docs-governance-test` PASS、
+  `i18n-scan --max=0` 通过（界面 0 条）、`v1-6-browser-test`（含 375px 无横向溢出）、
+  `v1-8-feedback-browser-test` 49/49、`v1-12-answer-ui-test`、`selftest`（CSP 违规 0）。
+- **对比图**：`ui-audit/compare-{1440,768,390,320}.png`
+  （左为基线 `3289ace` 工作树，右为当前分支）。
