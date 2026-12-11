@@ -11,19 +11,19 @@
   root.I18N_EN_SETTINGS = {
 
     /* ---------- 智能体（侧栏显示为「Name · 中文名」，英文下只留名字） ---------- */
-    'Muse · 缪斯': 'Muse',
-    'Vega · 织女': 'Vega',
-    'Cosmos · 宇宙': 'Cosmos',
-    'Kepler · 开普勒': 'Kepler',
-    'Horizon · 地平': 'Horizon',
-    'Orion · 猎户': 'Orion',
-    'Lyra · 天琴': 'Lyra',
-    'Nova · 新星': 'Nova',
-    'Helios · 赫利俄斯': 'Helios',
-    'Scholar · 研读': 'Scholar',
-    'Critic · 评议': 'Critic',
-    'Curator · 编目': 'Curator',
-    'Navigator · 领航': 'Navigator',
+    'Muse / 缪斯': 'Muse',
+    'Vega / 织女': 'Vega',
+    'Cosmos / 宇宙': 'Cosmos',
+    'Kepler / 开普勒': 'Kepler',
+    'Horizon / 地平': 'Horizon',
+    'Orion / 猎户': 'Orion',
+    'Lyra / 天琴': 'Lyra',
+    'Nova / 新星': 'Nova',
+    'Helios / 赫利俄斯': 'Helios',
+    'Scholar / 研读': 'Scholar',
+    'Critic / 评议': 'Critic',
+    'Curator / 编目': 'Curator',
+    'Navigator / 领航': 'Navigator',
 
     /* ---------- 设置 · 通用 ---------- */
     '界面文字会切换；答案与知识库内容仍为中文。':

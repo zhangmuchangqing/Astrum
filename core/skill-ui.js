@@ -172,7 +172,7 @@
       ]);
       renderProposals(res[0] || []);
       renderSkills(res[1] || []);
-      setStatus('技能 ' + (res[1] || []).length + ' 个 · 提议 ' + (res[0] || []).length + ' 条');
+      setStatus('技能 ' + (res[1] || []).length + ' 个，提议 ' + (res[0] || []).length + ' 条');
     } catch (e) {
       setStatus(e && e.code ? e.code : '读取失败');
     }

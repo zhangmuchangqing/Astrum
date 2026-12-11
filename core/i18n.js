@@ -307,14 +307,14 @@
       'Researcher blogs, institutional picks and amateur forums. These are not scraped: unfiltered forum content would only add noise.',
 
     /* 智能体角色 */
-    '总控 · 意图解析与协奏': 'Conductor · intent & orchestration',
-    '知识 · 事实与依据': 'Knowledge · facts & evidence',
-    '宇宙学 · 尺度、起源与演化': 'Cosmology · scale, origin, evolution',
-    '星历 · 位置与时间': 'Ephemeris · position & time',
-    '观测 · 条件与器材': 'Observing · conditions & gear',
-    '星图 · 空间定位': 'Sky map · spatial locating',
-    '表达 · 语体与叙事': 'Voice · register & narrative',
-    '爆发 · 变星、超新星与高能天体': 'Transients · variables, supernovae, high energy',
+    '总控，意图解析与协奏': 'Conductor · intent & orchestration',
+    '知识，事实与依据': 'Knowledge · facts & evidence',
+    '宇宙学，尺度、起源与演化': 'Cosmology · scale, origin, evolution',
+    '星历，位置与时间': 'Ephemeris · position & time',
+    '观测，条件与器材': 'Observing · conditions & gear',
+    '星图，空间定位': 'Sky map · spatial locating',
+    '表达，语体与叙事': 'Voice · register & narrative',
+    '爆发，变星、超新星与高能天体': 'Transients · variables, supernovae, high energy',
 
     /* 首屏 */
     '让每一次抬头，都有据可依。': 'Every glance upward, grounded in evidence.',

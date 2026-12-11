@@ -334,7 +334,7 @@
     ['Solar System Scope', '行星与月球等距贴图 · CC BY 4.0（solarsystemscope.com/textures）'],
     ['IMO / NASA Eclipse', '流星雨与日月食年度表']].forEach(function (x) {
       var row = el('div', 'row-item');
-      row.innerHTML = '<div class="top"><span class="n" style="font-size:11.5px">' + esc(x[0]) + '</span></div><div class="tx">' + esc(x[1]) + '</div>';
+      row.innerHTML = '<div class="top"><span class="n" style="font-size:12px">' + esc(x[0]) + '</span></div><div class="tx">' + esc(x[1]) + '</div>';
       dataGroup.appendChild(row);
     });
     dataGroup.appendChild(el('div', 'note-box',

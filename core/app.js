@@ -1068,7 +1068,7 @@
     b.dataset.id = a.id;
     b.innerHTML =
       '<span class="sg" style="color:' + esc(a.color) + '">' + esc(a.sigil) + '</span>' +
-      '<span class="meta"><span class="nm">' + esc(a.name) + (a.cn && (window.I18N ? window.I18N.current() === 'zh' : true) ? ' · ' + esc(a.cn) : '') + '</span>' +
+      '<span class="meta"><span class="nm">' + esc(a.name) + (a.cn && (window.I18N ? window.I18N.current() === 'zh' : true) ? ' / ' + esc(a.cn) : '') + '</span>' +
       '<span class="rl">' + esc(L(a.role || '')) + '</span></span>';
     b.addEventListener('click', function () { openAgent(a.id); });
     return b;
@@ -4905,7 +4905,7 @@
     rows.push(['视直径', d.appDiamArcsec >= 1 ? d.appDiamArcsec.toFixed(1) + '″' : (d.appDiamArcsec * 3600).toFixed(1) + ' 毫角秒']);
     rows.push(['相位角', d.phaseDeg.toFixed(0) + '° · 照亮 ' + (d.illum * 100).toFixed(0) + '%']);
 
-    var html = '<div class="oi-head"><b>' + esc(d.cn) + '</b><span style="font-size:10px;color:#7b869a">' + esc(d.en) + '</span>' +
+    var html = '<div class="oi-head"><b>' + esc(d.cn) + '</b><span style="font-size:12px;color:#7b869a">' + esc(d.en) + '</span>' +
       '<button class="mini-btn" id="siFold" aria-label="折叠信息面板" title="折叠/展开">▾</button>' +
       '<button class="mini-btn" id="siClose" aria-label="关闭">×</button></div>' +
       '<div class="oi-rows">' + rows.map(function (r) {
@@ -5102,7 +5102,7 @@
     }
     state.editing = id;
     state.draft = custom ? JSON.parse(JSON.stringify(custom)) : null;
-    setSheetHead(a.sigil, a.name + (a.cn ? ' · ' + a.cn : ''), a.role, a.color);
+    setSheetHead(a.sigil, a.name + (a.cn ? ' / ' + a.cn : ''), a.role, a.color);
     renderEditor(a);
     openSheet('drawer');
   }
@@ -5817,7 +5817,7 @@
         return d ? L(d.label) : k;
       }).join(' · ');
       row.innerHTML = '<span class="sg" style="color:' + esc(a.color) + '">' + esc(a.sigil) + '</span>' +
-        '<div class="mt"><b>' + esc(a.name) + ' · ' + esc(a.cn) + '</b><em>' + esc(a.role) + '</em>' +
+        '<div class="mt"><b>' + esc(a.name) + ' / ' + esc(a.cn) + '</b><em>' + esc(a.role) + '</em>' +
         '<p>' + esc(a.desc || '') + '</p>' +
         '<span class="at">' + esc(T('可调参数：{0}', attrs)) + '</span></div>';
       roster.appendChild(row);

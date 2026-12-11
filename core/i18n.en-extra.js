@@ -35,12 +35,12 @@
     '定义角色、参数与专家注记': 'Roles, parameters and expert notes',
 
     /* ---------- 智能体角色 ---------- */
-    '太阳 · 日面活动与空间天气': 'Sun · activity and space weather',
-    '文献 · 论文检索与证据评估': 'Literature · papers and evidence',
-    '评审 · 证据强度与时效核验': 'Review · strength and recency',
-    '编目 · 多来源去重与合并': 'Catalog · dedupe and merge',
-    '领航 · 太阳系视图与视角操作': 'Navigator · solar system view',
-    '星图 · 空间定位': 'Sky map · spatial locating',
+    '太阳，日面活动与空间天气': 'Sun · activity and space weather',
+    '文献，论文检索与证据评估': 'Literature · papers and evidence',
+    '评审，证据强度与时效核验': 'Review · strength and recency',
+    '编目，多来源去重与合并': 'Catalog · dedupe and merge',
+    '领航，太阳系视图与视角操作': 'Navigator · solar system view',
+    '星图，空间定位': 'Sky map · spatial locating',
 
     /* ---------- 答案骨架 ---------- */
     '依据': 'Evidence',
@@ -213,7 +213,7 @@
     '恒星': 'Stars',
     '行星': 'Planets',
     '星座': 'Constellations',
-    '地面视角 · 点击放大': 'Ground view · click to zoom',
+    '地面视角，点击放大': 'Ground view · click to zoom',
     '梅西耶': 'Messier',
     '深空': 'Deep sky',
     '导出计划单': 'Export plan',

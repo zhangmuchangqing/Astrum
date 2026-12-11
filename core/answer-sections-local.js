@@ -151,7 +151,7 @@
     var wrap = c.el('div', 'sec');
     var cn = c.el('div', 'custom-note');
     cn.innerHTML = '<div class="who"><span class="sg" style="color:' + c.esc(s.agent.color) + '">' + c.esc(s.agent.sigil) +
-      '</span><span class="nm2">' + c.esc(s.agent.name) + (s.agent.cn ? ' · ' + c.esc(s.agent.cn) : '') +
+      '</span><span class="nm2">' + c.esc(s.agent.name) + (s.agent.cn ? ' / ' + c.esc(s.agent.cn) : '') +
       '</span><span class="rl">' + c.esc(s.agent.role || '') + '</span></div><div class="bd">' + c.esc(s.text) + '</div>';
     wrap.appendChild(cn);
     return wrap;

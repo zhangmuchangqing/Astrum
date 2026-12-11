@@ -189,70 +189,70 @@
   var AGENTS = [
     {
       id: 'muse', name: 'Muse', cn: '缪斯', sigil: 'M',
-      role: '总控 · 意图解析与协奏', color: '#d8b47a',
+      role: '总控，意图解析与协奏', color: '#d8b47a',
       desc: '把一句话拆成可执行的天文任务，决定谁上场、谁闭嘴，并守住能力边界。',
       attrs: ['tone', 'depth', 'scope', 'creativity'],
       defaults: { tone: 'academic', depth: 'standard', scope: 'auto', creativity: 'balanced' }
     },
     {
       id: 'vega', name: 'Vega', cn: '织女', sigil: 'V',
-      role: '知识 · 事实与依据', color: '#9fb8ff',
+      role: '知识，事实与依据', color: '#9fb8ff',
       desc: '检索知识库与星表，只输出可追溯的事实；不确定时主动标注置信度。',
       attrs: ['scope', 'focus', 'depth'],
       defaults: { scope: 'auto', focus: 'balanced', depth: 'standard' }
     },
     {
       id: 'cosmos', name: 'Cosmos', cn: '宇宙', sigil: 'C',
-      role: '宇宙学 · 尺度、起源与演化', color: '#8ab4f8',
+      role: '宇宙学，尺度、起源与演化', color: '#8ab4f8',
       desc: '处理黑洞、大爆炸、暗物质、暗能量、引力波等大尺度问题；每个结论都标注共识等级与核验来源。',
       attrs: ['scope', 'focus', 'depth', 'creativity'],
       defaults: { scope: 'auto', focus: 'cosmology', depth: 'standard', creativity: 'conservative' }
     },
     {
       id: 'kepler', name: 'Kepler', cn: '开普勒', sigil: 'K',
-      role: '星历 · 位置与时间', color: '#7fd1c0',
+      role: '星历，位置与时间', color: '#7fd1c0',
       desc: '计算天体坐标、升落、中天与可见窗口。所有数字都由它签字。',
       attrs: ['precision', 'depth'],
       defaults: { precision: 'visual', depth: 'standard' }
     },
     {
       id: 'horizon', name: 'Horizon', cn: '地平', sigil: 'H',
-      role: '观测 · 条件与器材', color: '#f0a97c',
+      role: '观测，条件与器材', color: '#f0a97c',
       desc: '评估暗夜窗口、月光干扰、光污染与器材匹配，给出可执行建议。',
       attrs: ['gear', 'depth', 'scope'],
       defaults: { gear: 'naked', depth: 'standard', scope: 'auto' }
     },
     {
       id: 'orion', name: 'Orion', cn: '猎户', sigil: 'O',
-      role: '星图 · 空间定位', color: '#b39ddb',
+      role: '星图，空间定位', color: '#b39ddb',
       desc: '把坐标翻译成可看的星空：投影、连星、方位标注与定位路径。',
       attrs: ['style', 'depth'],
       defaults: { style: 'labeled', depth: 'standard' }
     },
     {
       id: 'lyra', name: 'Lyra', cn: '天琴', sigil: 'L',
-      role: '表达 · 语体与叙事', color: '#f2c1b6',
+      role: '表达，语体与叙事', color: '#f2c1b6',
       desc: '在专业表述与科普表述之间切换，让同一个事实找到合适的说法。',
       attrs: ['tone', 'scope', 'depth'],
       defaults: { tone: 'warm', scope: 'auto', depth: 'standard' }
     },
     {
       id: 'nova', name: 'Nova', cn: '新星', sigil: 'N',
-      role: '爆发 · 变星、超新星与高能天体', color: '#ff8f6b',
+      role: '爆发，变星、超新星与高能天体', color: '#ff8f6b',
       desc: '处理恒星爆发现象：变星、新星、超新星、伽马暴与中子星；区分「已观测到的」与「理论上应有的」。',
       attrs: ['domain', 'scope', 'depth'],
       defaults: { domain: 'compact', scope: 'auto', depth: 'standard' }
     },
     {
       id: 'helios', name: 'Helios', cn: '赫利俄斯', sigil: 'H',
-      role: '太阳 · 日面活动与空间天气', color: '#f5c451',
+      role: '太阳，日面活动与空间天气', color: '#f5c451',
       desc: '关注太阳活动、耀斑、日冕物质抛射与地球磁层效应，给出观测窗口与「能否看到极光」的判断链。',
       attrs: ['domain', 'gear', 'depth'],
       defaults: { domain: 'solar', gear: 'binocular', depth: 'standard' }
     },
     {
       id: 'scholar', name: 'Scholar', cn: '研读', sigil: 'S',
-      role: '文献 · 论文检索与证据评估', color: '#8ea8d8',
+      role: '文献，论文检索与证据评估', color: '#8ea8d8',
       desc: '专门负责学术文献这一层：把中文问题转成可检索的英文术语，去 OpenAlex 与 Semantic Scholar 找原始论文，保留 DOI、作者、发表时间与预印本状态，并把证据按「支持 / 待核验」分开。',
       /* 职责范围与使用场景显式写出来，避免变成一个只有名字的花瓶角色 */
       scope: '职责范围：① 检索词构造与术语归一化（中文 → 英文规范名）；② 原始论文检索与去重，保留 DOI/作者/发表时间；③ 区分预印本与正式发表；④ 标注证据强弱（可溯源 / 待核验）与研究分歧；⑤ 定位某结论出自哪篇文献。',
@@ -263,21 +263,21 @@
     },
     {
       id: 'critic', name: 'Critic', cn: '评议', sigil: 'X',
-      role: '评审 · 证据强度与时效核验', color: '#c0a6d6',
+      role: '评审，证据强度与时效核验', color: '#c0a6d6',
       desc: '在答案给出前做最后一道检查：证据条数是否支撑结论、数值是否来自星历、共识等级与核验日期是否标注、是否越界。',
       attrs: ['evidence', 'scope', 'depth'],
       defaults: { evidence: 'balanced', scope: 'auto', depth: 'standard' }
     },
     {
       id: 'curator', name: 'Curator', cn: '编目', sigil: 'P',
-      role: '编目 · 多来源去重与合并', color: '#8fc9b8',
+      role: '编目，多来源去重与合并', color: '#8fc9b8',
       desc: '在并行对比中合并不同来源的重复事实点，保留差异与冲突，按可信度排序，不做静默合并。',
       attrs: ['evidence', 'depth'],
       defaults: { evidence: 'balanced', depth: 'standard' }
     },
     {
       id: 'navigator', name: 'Navigator', cn: '领航', sigil: 'N',
-      role: '领航 · 太阳系视图与视角操作', color: '#7aa7ff',
+      role: '领航，太阳系视图与视角操作', color: '#7aa7ff',
       desc: '把「打开太阳系」「聚焦土星」「隐藏轨道」「放大天体」这类指令解析成结构化动作，交给视图层执行，并回报执行结果与当前状态。',
       attrs: ['scope', 'depth', 'evidence'],
       defaults: { scope: 'auto', depth: 'standard', evidence: 'balanced' }

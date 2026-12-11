@@ -127,7 +127,7 @@
       c.tn(g.label + ' · ' + g.count + ' 条' + (g.supported ? ' · ' + g.supported + ' 条可溯源' : ''))));
     if (g.strictEmpty) {
       box.appendChild(c.el('div', 'syn-strict-empty',
-        c.tn('严格证据门槛下，该方面只有待核验证据，未纳入关键摘录（可在「Scholar · 研读」中放宽门槛）。')));
+        c.tn('严格证据门槛下，该方面只有待核验证据，未纳入关键摘录（可在「Scholar / 研读」中放宽门槛）。')));
     }
     (g.points || []).forEach(function (p) { box.appendChild(synPointRow(p, c)); });
     return box;
