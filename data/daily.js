@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-11",
-    "generatedAt": "2026-12-11T20:22:27.953Z",
+    "generatedAt": "2026-12-11T20:22:45.733Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -81,7 +81,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17108",
@@ -103,7 +103,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17110",
@@ -147,7 +147,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17135",
@@ -193,7 +193,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17150",
@@ -216,7 +216,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17176",
@@ -242,6 +242,29 @@
         "fetchedAt": "2026-12-11T16:09:51.875Z"
       },
       {
+        "id": "2612.17193",
+        "title": "Enclosed Dark Matter Mass and the Stellar Mass-to-Size Ratio in Nearby Galaxies",
+        "authors": [
+          "Zhicheng He",
+          "Enci Wang",
+          "Yu Rong"
+        ],
+        "summary": "Stellar mass is commonly used to compare the dark matter content of galaxies, but how much does galaxy size tell us about the dark matter mass enclosed within a fixed physical radius? Using published dynamical mass estim…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-10",
+        "publishedAt": "2026-12-10T17:50:42Z",
+        "updated": "2026-12-10",
+        "updatedAt": "2026-12-10T17:50:42Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.17193",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-11",
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
+      },
+      {
         "id": "2612.17194",
         "title": "Phantom Dark Energy from Evolving Dark Matter Mass in light of Cosmological Data",
         "authors": [
@@ -262,7 +285,98 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
+      },
+      {
+        "id": "2612.17218",
+        "title": "A close look at a colliding starburst pair at cosmic noon with ALMA and JWST. I. Smooth and compact gaseous disks with signs of starburst-driven feedback",
+        "authors": [
+          "Zhaoxuan Liu",
+          "John D. Silverman",
+          "Emanuele Daddi"
+        ],
+        "summary": "Major mergers are expected to trigger starbursts and accelerate galaxy mass assembly, yet their spatially resolved effects and the mechanisms triggering starbursts at z>1 remain poorly understood. We investigate the gas…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-10",
+        "publishedAt": "2026-12-10T18:03:42Z",
+        "updated": "2026-12-10",
+        "updatedAt": "2026-12-10T18:03:42Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.17218",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-11",
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
+      },
+      {
+        "id": "2612.17222",
+        "title": "Stellar streams as a way to classify the tiniest satellites of the Milky Way",
+        "authors": [
+          "Ze'ev Vladimir",
+          "Andrey Kravtsov",
+          "Neal Dalal"
+        ],
+        "summary": "Compelling classification of the tiniest satellites of the Milky Way, such as the UNIONS1/Ursa Major III (U1/UMaIII) system, has proved to be elusive so far. We present $N$-body simulations of the U1/UMaIII as a star clu…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-10",
+        "publishedAt": "2026-12-10T18:05:48Z",
+        "updated": "2026-12-10",
+        "updatedAt": "2026-12-10T18:05:48Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.17222",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-11",
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
+      },
+      {
+        "id": "2612.17248",
+        "title": "A Global Census of the M81 Group Stellar Halo out to the Virial Radius with Euclid",
+        "authors": [
+          "Eric F. Bell",
+          "Adam Smercina",
+          "Benjamin N. Velguth"
+        ],
+        "summary": "We present the largest contiguous resolved-star map of the M81 group to date, using Euclid DR1-Foundation catalog photometry across $\\sim 90\\,\\mathrm{deg}^2$ to map its stellar halos and tidal debris to a projected dista…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-10",
+        "publishedAt": "2026-12-10T18:26:35Z",
+        "updated": "2026-12-10",
+        "updatedAt": "2026-12-10T18:26:35Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.17248",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-11",
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
+      },
+      {
+        "id": "2612.17249",
+        "title": "Phase-Space Shells from the Milky Way's Last Major Merger",
+        "authors": [
+          "Jacob Nibauer",
+          "Vedant Chandra"
+        ],
+        "summary": "The majority of the Milky Way's stellar halo is thought to have been accreted from a single major merger $\\approx 10$ Gyr ago, the `Gaia-Sausage-Enceladus' (GSE). Major radial mergers like GSE are expected to deposit kin…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-10",
+        "publishedAt": "2026-12-10T18:27:10Z",
+        "updated": "2026-12-10",
+        "updatedAt": "2026-12-10T18:27:10Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.17249",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-11",
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17280",
@@ -284,7 +398,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17281",
@@ -306,7 +420,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17295",
@@ -329,7 +443,28 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
+      },
+      {
+        "id": "2612.17300",
+        "title": "Testing Milky Way Satellite Candidates Identified in Legacy Surveys Imaging with Gaia DR4 Proper Motions",
+        "authors": [
+          "Risa H. Wechsler"
+        ],
+        "summary": "Faint concentrations of stars in imaging surveys can be Milky Way satellites, chance alignments, or unrelated stellar populations. We use Gaia DR4 astrometry to test 160 satellite candidates from a search of DESI Legacy…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-10",
+        "publishedAt": "2026-12-10T18:53:21Z",
+        "updated": "2026-12-10",
+        "updatedAt": "2026-12-10T18:53:21Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.17300",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-11",
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17301",
@@ -351,7 +486,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17302",
@@ -374,7 +509,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17311",
@@ -397,7 +532,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17318",
@@ -441,7 +576,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.17332",
@@ -464,7 +599,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "id": "2612.14589",
@@ -12790,7 +12925,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "The year’s strongest meteor shower peaks this weekend with up to 50 shooting stars an hour",
@@ -12802,7 +12937,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "After eight years in space, two spacecraft make history at Mercury",
@@ -12814,7 +12949,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "NASA’s Jupiter-bound Europa Clipper spacecraft reveals a hidden side of Earth",
@@ -12826,7 +12961,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-10",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "Astronomers discover the first known “disappearing planet”",
@@ -12838,7 +12973,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-10",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "Astronomers may have finally solved a 50-year-old mystery of the Sun",
@@ -12862,7 +12997,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "Saturn’s icy moon may be making alien life easier to find",
@@ -12874,7 +13009,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "MIT physicists push a surprisingly large object to the brink of the quantum world",
@@ -12886,7 +13021,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-09",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "Tiny grains of sand could reveal what Mars was like billions of years ago",
@@ -13282,7 +13417,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
@@ -13438,7 +13573,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-11T16:09:51.875Z"
+        "fetchedAt": "2026-12-11T20:22:45.733Z"
       },
       {
         "title": "NASA’s Perseverance confirms a key ingredient for life hidden in ancient Mars rocks",
@@ -13540,15 +13675,16 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-11T20:22:27.953Z",
-      "lastSuccessAt": "2026-12-11T16:09:51.875Z",
-      "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 562,
+      "lastAttemptAt": "2026-12-11T20:22:45.733Z",
+      "lastSuccessAt": "2026-12-11T20:22:45.733Z",
+      "newPapers": 6,
+      "updatedPapers": 14,
+      "newNews": 2,
+      "totalPapers": 568,
       "totalNews": 59,
       "sources": {
         "papers": [
+          "astro-ph.GA(8)",
           "astro-ph.CO(8)",
           "astro-ph.EP(8)",
           "astro-ph.HE(8)",
@@ -13559,16 +13695,10 @@
           "ScienceDaily(8)"
         ]
       },
-      "failures": [
-        {
-          "source": "arXiv",
-          "category": "astro-ph.GA",
-          "msg": "HTTP 429 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.GA&sortBy=submittedDate&sortOrder=descending&max"
-        }
-      ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "failures": [],
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
