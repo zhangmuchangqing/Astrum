@@ -434,7 +434,7 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
 
 ### 第七轮：UI 审计问题修复（2026-12-11）
 
-- **分支**：`refactor/ui-audit-2026-12-11`（`2c93e26`），未推送、未合并 main。
+- **分支**：`refactor/ui-audit-2026-12-11`（`2c93e26` 起 4 个提交），已合并 main，详见文末「第七轮收尾」。
 - **输入**：上一轮 UI 审计（1440 / 1024 / 768 / 390 / 320，浅色）列出的 7 条问题。
 - **复测口径更正**：审计当时的 390 / 320 截图是 512px 布局被裁切的结果
   （headless Chrome 的 `--window-size` 在 Windows 上有约 512px 的最小宽度）。
@@ -467,7 +467,7 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
   `v1-8-feedback-browser-test` 49/49、`v1-12-answer-ui-test`（390px 无溢出）、
   `v1-14-stream-browser-test`、`v1-11-provider-browser-test`、`v3-answer-plan-test` 38/38、
   `selftest`（CSP 违规 0）、`settings-test`、`consistency-test` 全 PASS。
-- **未做**：未改 `data/*.js`；未推送远端、未 dispatch CI、未合并 main（等用户确认）。
+- **未做**：未改 `data/*.js`；其余全部完成，见文末「第七轮收尾」。
 
 ### 第七轮补充：复检发现的遗留问题（2026-12-11）
 
@@ -488,3 +488,16 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
   `v1-8-feedback-browser-test` 49/49、`v1-12-answer-ui-test`、`selftest`（CSP 违规 0）。
 - **对比图**：`ui-audit/compare-{1440,768,390,320}.png`
   （左为基线 `3289ace` 工作树，右为当前分支）。
+
+### 第七轮收尾：合并 main 与线上验证（2026-12-11）
+
+- **整合**：工作期间远端 main 被每日机器人推进 10 个提交（`chore: 每日前沿同步`，只动 `data/daily.js`），
+  因此在特性分支上做了整合提交 `1af1ee4 chore: 合并 main 的每日前沿同步`
+  （无冲突，本轮改动未触及该文件），再快进合并 main 并推送：`efb37dc..1af1ee4`。
+- **分支 CI**：整合后重新 dispatch `test.yml` → run `48790284828`，三个 job 全 success。
+- **main CI**：push 触发 run `48791145377`，全 success（4m45s）。
+- **Pages**：run `48791926847` success。
+- **线上验证**：`version.json` 的 `commit` = `1af1ee4`、`branch` = `main`、`dirty` = `false`、
+  `runId` = `48791926847`；线上 `assets/app.css` 已含 `--accent-line` 与 ≤560px 隐藏品牌名规则。
+- **注解**：仅 Node.js 20 弃用提醒（`actions/checkout@v4`、`actions/setup-node@v4`、
+  `actions/deploy-pages@v4`），非本轮引入。
