@@ -21,6 +21,8 @@
   --accent: #3b3bd6;
   --accent-deep: #2a2aa8;
   --accent-soft: #eeeefc;
+  /* 强调色描边：深浅两套主题各给一档，避免深底上直接写死靛蓝而看不见 */
+  --accent-line: rgba(59, 59, 214, 0.32);
   /* 琥珀原来 4.0:1，用在 10px 徽标上不够；提深一档后 5.3:1，
    * 与红（4.9）明确区分，不会把"待核验"读成"出错" */
   --amber: #8f5a10;
@@ -84,6 +86,7 @@
   --accent: #8b8bff;    /*  6.5:1 */
   --accent-deep: #a5a5ff;
   --accent-soft: #1e2140;
+  --accent-line: rgba(139, 139, 255, 0.45);
 
   --amber: #e0a94f;     /*  9.0:1 */
   --amber-soft: #2a2114;
@@ -264,7 +267,7 @@ body.obs-collapsed .obspanel { flex-basis: 0px; }
 .side-hint { font-size: 12px; color: var(--muted-2); }
 .link-btn {
   border: 0; background: transparent; color: var(--accent); font-size: 12px;
-  cursor: pointer; padding: 2px 4px; border-radius: 5px;
+  cursor: pointer; padding: 4px 6px; border-radius: 5px;
 }
 .link-btn:hover { background: var(--accent-soft); }
 
@@ -779,7 +782,7 @@ body.chatting .scroll { padding-top: 18px; }
 .ctx-day { display: inline-flex; margin-left: auto; }
 .ctx-day input {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em;
-  color: var(--muted); background: none; border: 0; padding: 0;
+  color: var(--muted); background: none; border: 0; padding: 3px 0;
   width: 8.6em; outline: none; text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -800,7 +803,7 @@ body.chatting .scroll { padding-top: 18px; }
 }
 .ctx-place .place-row:focus-within { border-color: var(--accent); }
 .ctx-place #ctxPlace {
-  flex: 1; min-width: 0; background: none; border: 0; padding: 1px 0;
+  flex: 1; min-width: 0; background: none; border: 0; padding: 5px 0;
   font-size: 13px; color: var(--ink); outline: none;
 }
 .ctx-place #ctxPlace::placeholder { color: var(--muted-2); font-size: 12px; }
@@ -808,7 +811,7 @@ body.chatting .scroll { padding-top: 18px; }
 .ctx-place .place-sub #ctxPlaceSub { font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
 /* 定位按钮在这一行里是附属动作，不该和输入框抢一致的边框重量 */
 .ctx-place .mini-btn {
-  width: 22px; height: 22px; border: 0; border-radius: 6px;
+  width: 24px; height: 24px; border: 0; border-radius: 6px;
   background: none; color: var(--muted-2);
 }
 .ctx-place .mini-btn:hover { background: var(--surface-2); color: var(--accent); }
@@ -828,7 +831,7 @@ body.chatting .scroll { padding-top: 18px; }
 /* 左对齐 + 省略号：右对齐时长型号（如「150/750 牛顿 f/5」）会被裁掉前半截，
  * 而型号的区分度恰恰在开头。 */
 .ctx-line select {
-  width: 100%; min-width: 0; background: none; border: 0; padding: 2px 16px 2px 0;
+  width: 100%; min-width: 0; background: none; border: 0; padding: 5px 16px 5px 0;
   font-family: inherit; font-size: 13px; color: var(--ink-2);
   text-align: left; outline: none; cursor: pointer;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -1226,10 +1229,11 @@ body.chatting .scroll { padding-top: 18px; }
   .icon-btn.with-label span { display: none; }
 }
 @media (max-width: 560px) {
-  .brand-name { font-size: 12px; letter-spacing: 0.16em; }
+  /* 品牌名让位给来源胶囊：320 / 390 下胶囊原本被挤到只剩一个圆点，来源无从辨认 */
+  .brand-name { display: none; }
   .tb-right { gap: 2px; }
   .tb-left { gap: 6px; }
-  .source-chip { max-width: 132px; padding: 0 9px 0 8px; font-size: 12px; }
+  .source-chip { max-width: 150px; padding: 0 9px 0 8px; font-size: 12px; }
   .src-pill { max-width: 132px; }
   .hero { padding-left: 16px; padding-right: 16px; }
   .thread { padding-left: 14px; padding-right: 14px; }
@@ -1243,6 +1247,18 @@ body.chatting .scroll { padding-top: 18px; }
   .sheet.wide { width: 100%; }
   .popover { left: 8px !important; right: 8px; width: auto; }
   .viz canvas { max-height: 300px; }
+  /* 观测台在手机上占满屏，控件按触控档放大到 32px */
+  .ctx-place #ctxPlace { padding: 9px 0; }
+  .ctx-place .mini-btn { width: 32px; height: 32px; }
+  .ctx-line select { padding: 9px 16px 9px 0; }
+  .ctx-day input { padding: 8px 0; }
+  .mini-item .add-plan { width: 32px; height: 32px; }
+}
+/* 320 宽连品牌图标也让位，来源名才能完整 */
+@media (max-width: 360px) {
+  .source-chip .chev { display: none; }
+  .brand { display: none; }
+  .source-chip { padding: 0 7px 0 6px; }
 }
 
 /* 侧栏底部渐隐，避免内容硬切 */
@@ -1640,7 +1656,7 @@ details.tip .body b { color: var(--ink-2); }
 .mini-item { position: relative; }
 .mini-item .add-plan {
   position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-  opacity: 0.5; width: 20px; height: 20px; font-size: 12px;
+  opacity: 0.5; width: 24px; height: 24px; font-size: 12px;
 }
 .mini-item:hover .add-plan { opacity: 1; }
 
@@ -2855,7 +2871,7 @@ body.lang-en #settingsBody .set-tabs button { letter-spacing: .02em; }
 .hcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: #d9d4c8; }
 .hcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* 主次：四张卡不再等权，第一张（观测与星图）用强调色描边，其余保持中性 */
-.hero-cards .hcard:first-child { border-color: rgba(59, 59, 214, 0.32); }
+.hero-cards .hcard:first-child { border-color: var(--accent-line); }
 .hcard b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; }
 .hcard p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
 /* 箭头只作指示，不占位：hover / 聚焦时右移一点，给出"可进入"的暗示 */
