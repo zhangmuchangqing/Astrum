@@ -431,3 +431,40 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
   dispatch CI `47830947734` 三 job 全 success；main `1457cb1..4cdda46` fast-forward；
   main CI `47831998885` success；Pages `47832891124` success；
   线上 `version.json` 的 `commit` 为 `4cdda46`。
+
+### 第七轮：UI 审计问题修复（2026-12-11）
+
+- **分支**：`refactor/ui-audit-2026-12-11`（`2c93e26`），未推送、未合并 main。
+- **输入**：上一轮 UI 审计（1440 / 1024 / 768 / 390 / 320，浅色）列出的 7 条问题。
+- **复测口径更正**：审计当时的 390 / 320 截图是 512px 布局被裁切的结果
+  （headless Chrome 的 `--window-size` 在 Windows 上有约 512px 的最小宽度）。
+  改用 CDP `Emulation.setDeviceMetricsOverride` 重新实测：真实 390 / 320 下
+  `scrollWidth == clientWidth`，输入区并未横向溢出。本轮仍按审计要求补上收缩兜底，
+  让来源名很长时发送按钮也不会被挤出这一行。
+- **输入区（问题 1）**：`.comp-bar` / `.src-pill` / `#pillName` 加 `min-width: 0`，
+  来源胶囊可收缩到只剩圆点与箭头；≤560px 把 `.src-pill` 收到 132px。
+- **观测台按钮（问题 2）**：`.mini-btn` 加 `white-space: nowrap; flex: 0 0 auto`，
+  `#wsSave` / `#wsDel` 改为按内容定宽（实测 48×32、单行）；`.place-sub span` 允许省略号收缩。
+  根因是 flex 行把固定 24px 宽的按钮挤到 13px，两个汉字被压成竖排。
+- **字号体系（问题 3）**：`assets/app.css` 544 处 `font-size` 收敛到 11 / 12 / 13 / 14 / 16 字阶
+  （8 / 8.5 / 9 / 9.5 / 10 → 11，10.5 / 11 / 11.5 → 12，12.5 → 13，15 → 16），
+  另改 `core/app.js`、`core/settings-renderers.js` 两处内联字号。
+  首页运行时可见字号由 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15 / 30
+  收敛为 12 / 13 / 14 / 16（外加标题 18 / 22px 与 7 处 `<small>` 的 13.33px）。
+- **移动端入口卡（问题 4）**：`body.viewport-compact` 不再整块 `display: none`，
+  改为只留标题的紧凑卡；≤560px 由「单列两张」改为 2×2 四张。
+  极矮容器（`max-height: 460px`）仍隐藏。
+- **首屏层级（问题 5）**：标题封顶 22px（手机 18px），去掉 01–04 假编号，
+  第一张卡用强调色描边做主次。
+- **顶栏短标签（问题 7）**：隐藏阈值由 ≤860px 改为 ≤640px，768 平板恢复「前沿 / 观测台 / 设置」。
+- **分隔符（问题 6）**：首页可见「·」由 77 处降到 49 处——智能体中英文名改 `/`、
+  职责说明改逗号、技能状态行与星图图例改逗号；坐标时区与密集数据行（星等 · 高度、
+  时刻 · 城市）按审计豁免保留。`core/i18n*.js` 的键同步更新，
+  `i18n-scan --quiet --max=0` 仍为界面 0 条。
+- **本地回归**：`a11y-test` 13/13、`rail-test` 全 PASS、`i18n-scan --max=0` 通过、
+  `csptest` 6/6、`docs-governance-test` PASS、`v1-2-deploy-test` 21/21、
+  `v1-4-pages-test` 32/32、`v1-6-browser-test`（含 375px 无横向溢出）、
+  `v1-8-feedback-browser-test` 49/49、`v1-12-answer-ui-test`（390px 无溢出）、
+  `v1-14-stream-browser-test`、`v1-11-provider-browser-test`、`v3-answer-plan-test` 38/38、
+  `selftest`（CSP 违规 0）、`settings-test`、`consistency-test` 全 PASS。
+- **未做**：未改 `data/*.js`；未推送远端、未 dispatch CI、未合并 main（等用户确认）。
