@@ -10,8 +10,8 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-11",
-    "generatedAt": "2026-12-12T19:10:55.804Z",
+    "updated": "2026-12-12",
+    "generatedAt": "2026-12-12T19:11:15.837Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -81,7 +81,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17108",
@@ -103,7 +103,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17110",
@@ -147,7 +147,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17135",
@@ -193,7 +193,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17150",
@@ -216,7 +216,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17176",
@@ -262,7 +262,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17194",
@@ -285,7 +285,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17218",
@@ -308,7 +308,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17222",
@@ -331,7 +331,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17248",
@@ -354,7 +354,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17249",
@@ -376,7 +376,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17280",
@@ -398,7 +398,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17281",
@@ -420,7 +420,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17295",
@@ -443,7 +443,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17300",
@@ -464,7 +464,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17301",
@@ -486,7 +486,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17302",
@@ -509,7 +509,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17311",
@@ -532,7 +532,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17318",
@@ -576,7 +576,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.17332",
@@ -599,7 +599,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "id": "2612.14589",
@@ -12916,6 +12916,42 @@
     ],
     "news": [
       {
+        "title": "NASA’s Roman Space Telescope reveals the stunning aftermath of a galactic collision",
+        "summary": "NASA’s Roman Space Telescope has unveiled the spectacular wreckage of an ongoing galactic merger, revealing streams of displaced stars, a torn-apart dwarf galax…",
+        "source": "ScienceDaily",
+        "date": "2026-12-12",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261212012815.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-12",
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
+      },
+      {
+        "title": "NASA’s Roman Telescope captures 2 million stars in a breathtaking billion-pixel image",
+        "summary": "NASA’s Roman Space Telescope has captured an extraordinary billion-pixel panorama of the Carina Nebula Complex, revealing more than 2 million stars in unprecede…",
+        "source": "ScienceDaily",
+        "date": "2026-12-12",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261212012807.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-12",
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
+      },
+      {
+        "title": "Venus’ scorching surface may be hiding evidence of a lost watery world",
+        "summary": "Venus may be a scorching, inhospitable world today, but its rocks could hold hidden clues to a much wetter past. Using a sophisticated NASA simulation chamber…",
+        "source": "ScienceDaily",
+        "date": "2026-12-12",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261209060238.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-12",
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
+      },
+      {
         "title": "Earth may owe its existence to giant magnetic storms on dying stars",
         "summary": "Powerful magnetic storms and a gigantic eruption on the red giant Mira have revealed a previously overlooked mechanism for spreading the building blocks of star…",
         "source": "ScienceDaily",
@@ -12925,7 +12961,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "title": "The year’s strongest meteor shower peaks this weekend with up to 50 shooting stars an hour",
@@ -12937,7 +12973,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "title": "After eight years in space, two spacecraft make history at Mercury",
@@ -12949,7 +12985,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "title": "NASA’s Jupiter-bound Europa Clipper spacecraft reveals a hidden side of Earth",
@@ -12961,7 +12997,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-10",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "title": "Astronomers discover the first known “disappearing planet”",
@@ -12973,7 +13009,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-10",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "title": "Astronomers may have finally solved a 50-year-old mystery of the Sun",
@@ -13417,7 +13453,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
+        "fetchedAt": "2026-12-12T19:11:15.837Z"
       },
       {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
@@ -13562,66 +13598,6 @@
         ],
         "firstSeen": "2026-11-14",
         "fetchedAt": "2026-11-16T12:21:10.754Z"
-      },
-      {
-        "title": "ESA astronaut reserve celebrates completion of training",
-        "summary": "Several Members of ESA’s astronaut reserve have returned to the European Astronaut Centre (EAC) in Cologne, Germany, for a special ceremony celebrating the comp…",
-        "source": "ESA",
-        "date": "2026-11-12",
-        "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/esa-astronaut-reserve-celebrates-completion-of-training",
-        "sources": [
-          "ESA"
-        ],
-        "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-11T20:22:45.733Z"
-      },
-      {
-        "title": "NASA’s Perseverance confirms a key ingredient for life hidden in ancient Mars rocks",
-        "summary": "NASA's Perseverance rover has confirmed complex organic carbon just beneath the surface of ancient Martian rocks, raising intriguing questions about the Red Pla…",
-        "source": "ScienceDaily",
-        "date": "2026-11-12",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261111005908.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-13",
-        "fetchedAt": "2026-11-17T08:52:38.816Z"
-      },
-      {
-        "title": "A massive new simulation reveals how the universe emerged from darkness",
-        "summary": "A groundbreaking new supercomputer simulation is revealing how the universe escaped its cosmic dark age and transformed into a cosmos filled with stars and gala…",
-        "source": "ScienceDaily",
-        "date": "2026-11-12",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261110042534.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-12",
-        "fetchedAt": "2026-11-15T11:42:12.353Z"
-      },
-      {
-        "title": "NASA’s Parker Solar Probe discovers a hidden pattern in the Sun’s chaotic magnetic fields",
-        "summary": "NASA’s Parker Solar Probe has revealed a surprising secret hidden within the chaos of space: turbulent magnetic fields reverse their direction of rotation when…",
-        "source": "ScienceDaily",
-        "date": "2026-11-12",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261109205411.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-12",
-        "fetchedAt": "2026-11-15T11:42:12.353Z"
-      },
-      {
-        "title": "Earth's fiery birth may have created hundreds of oceans' worth of water",
-        "summary": "Earth's water may have been born in the planet's fiery atmosphere rather than delivered by icy comets or asteroids. Scientists discovered that rocky pebbles rea…",
-        "source": "ScienceDaily",
-        "date": "2026-11-12",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261110042549.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-12",
-        "fetchedAt": "2026-11-16T07:43:14.404Z"
       }
     ],
     "community": [
@@ -13675,13 +13651,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-12T19:10:55.804Z",
-      "lastSuccessAt": "2026-12-11T20:22:45.733Z",
+      "lastAttemptAt": "2026-12-12T19:11:15.837Z",
+      "lastSuccessAt": "2026-12-12T19:11:15.837Z",
       "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
+      "updatedPapers": 20,
+      "newNews": 5,
       "totalPapers": 568,
-      "totalNews": 59,
+      "totalNews": 57,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -13696,9 +13672,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
