@@ -10,8 +10,8 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-12",
-    "generatedAt": "2026-12-13T18:43:57.047Z",
+    "updated": "2026-12-13",
+    "generatedAt": "2026-12-13T18:44:16.511Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -81,7 +81,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17108",
@@ -103,7 +103,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17110",
@@ -147,7 +147,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17135",
@@ -193,7 +193,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17150",
@@ -216,7 +216,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17176",
@@ -262,7 +262,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17194",
@@ -285,7 +285,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17218",
@@ -308,7 +308,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17222",
@@ -331,7 +331,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17248",
@@ -354,7 +354,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17249",
@@ -376,7 +376,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17280",
@@ -398,7 +398,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17281",
@@ -420,7 +420,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17295",
@@ -443,7 +443,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17300",
@@ -464,7 +464,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17301",
@@ -486,7 +486,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17302",
@@ -509,7 +509,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17311",
@@ -532,7 +532,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17318",
@@ -576,7 +576,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.17332",
@@ -599,7 +599,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "id": "2612.14589",
@@ -12916,6 +12916,42 @@
     ],
     "news": [
       {
+        "title": "Time itself may have a tiny flaw that no clock can escape",
+        "summary": "Physicists have uncovered a surprising possibility: time itself may be inherently uncertain. Two unconventional quantum theories suggest that tiny fluctuations…",
+        "source": "ScienceDaily",
+        "date": "2026-12-13",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261212222916.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-13",
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
+      },
+      {
+        "title": "NASA’s Roman Space Telescope captures a dazzling sea of 10 million stars",
+        "summary": "NASA’s Roman Space Telescope has captured an unprecedented view of more than 10 million stars in a neighboring galaxy, revealing a dynamic landscape of stellar…",
+        "source": "ScienceDaily",
+        "date": "2026-12-13",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261212012810.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-13",
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
+      },
+      {
+        "title": "Astronomers discover a record-breaking pair of supermassive black holes",
+        "summary": "NASA’s Chandra X-ray Observatory has helped uncover the closest confirmed pair of supermassive black holes from the first two billion years of cosmic history. S…",
+        "source": "ScienceDaily",
+        "date": "2026-12-13",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261209235644.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-13",
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
+      },
+      {
         "title": "NASA’s Roman Space Telescope reveals the stunning aftermath of a galactic collision",
         "summary": "NASA’s Roman Space Telescope has unveiled the spectacular wreckage of an ongoing galactic merger, revealing streams of displaced stars, a torn-apart dwarf galax…",
         "source": "ScienceDaily",
@@ -12925,7 +12961,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-12",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "title": "NASA’s Roman Telescope captures 2 million stars in a breathtaking billion-pixel image",
@@ -12937,7 +12973,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-12",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "title": "Venus’ scorching surface may be hiding evidence of a lost watery world",
@@ -12961,7 +12997,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "title": "The year’s strongest meteor shower peaks this weekend with up to 50 shooting stars an hour",
@@ -12973,7 +13009,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "title": "After eight years in space, two spacecraft make history at Mercury",
@@ -12985,7 +13021,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-11",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "title": "NASA’s Jupiter-bound Europa Clipper spacecraft reveals a hidden side of Earth",
@@ -13453,7 +13489,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-12T19:11:15.837Z"
+        "fetchedAt": "2026-12-13T18:44:16.511Z"
       },
       {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
@@ -13574,30 +13610,6 @@
         ],
         "firstSeen": "2026-11-15",
         "fetchedAt": "2026-11-17T08:52:38.816Z"
-      },
-      {
-        "title": "The Sun unleashed a monster storm. Earth may have made it worse",
-        "summary": "The massive solar storm that illuminated skies worldwide in May 2024 has uncovered an unexpected twist: Earth's own atmosphere may have helped make the storm so…",
-        "source": "ScienceDaily",
-        "date": "2026-11-13",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261111005905.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-14",
-        "fetchedAt": "2026-11-16T12:21:10.754Z"
-      },
-      {
-        "title": "Dark energy may have flipped from negative to positive 9.5 billion years ago",
-        "summary": "A mysterious force driving the expansion of the Universe may have undergone a dramatic reversal billions of years ago. Scientists exploring an overlooked branch…",
-        "source": "ScienceDaily",
-        "date": "2026-11-13",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261111005901.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-14",
-        "fetchedAt": "2026-11-16T12:21:10.754Z"
       }
     ],
     "community": [
@@ -13651,13 +13663,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-13T18:43:57.047Z",
-      "lastSuccessAt": "2026-12-12T19:11:15.837Z",
+      "lastAttemptAt": "2026-12-13T18:44:16.511Z",
+      "lastSuccessAt": "2026-12-13T18:44:16.511Z",
       "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
+      "updatedPapers": 20,
+      "newNews": 6,
       "totalPapers": 568,
-      "totalNews": 57,
+      "totalNews": 58,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -13672,9 +13684,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
