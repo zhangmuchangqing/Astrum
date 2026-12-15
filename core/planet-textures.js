@@ -12,8 +12,8 @@
   var SIZE_SMALL = 96;
   var SIZE_LARGE = 160;
   /* 精灵档位：按显示像素挑最小够用的一档。小行星走 64 档省算力，
-   * 太阳系视图里的大球体走 256/384，避免把 160px 精灵放大成糊块。 */
-  var TIERS = [64, 128, 192, 256, 384];
+   * 太阳系视图里的大球体走 256/384/512/768，避免把 384px 精灵放大成糊块。 */
+  var TIERS = [64, 128, 192, 256, 384, 512, 768];
   var CACHE = {};
   var CACHE_MAX = 64;
   var DEG = Math.PI / 180;
@@ -208,11 +208,12 @@
         /* 气态行星临边昏暗更弱，边缘有一圈薄雾；岩石行星压得更实 */
         var limb = isGas ? (1 - 0.18 * s2) : (1 - 0.34 * s2);
         var sh = amb + soft * limb;
-        /* 地球海面镜面：只在偏蓝的像素上加，高光窄而白 */
+        /* 地球海面镜面：只在偏蓝的像素上加，高光窄而白。
+         * 指数 60 的瓣很窄，ndh < 0.7 的贡献不到 1/255，先挡掉再调 pow。 */
         var spec = 0;
         if (isEarth && soft > 0.02 && c[2] > c[0] + 8) {
           var ndh = dx * hx + dy * hy + nz * hz;
-          if (ndh > 0) spec = Math.pow(ndh, 60) * 0.55;
+          if (ndh > 0.7) spec = Math.pow(ndh, 60) * 0.55;
         }
         /* 大气临边：按 1-nz 的高次项收紧到边缘一圈 */
         var glow = 0;
@@ -270,12 +271,18 @@
   function decodeOne(key, url, meta) {
     if (typeof Image === 'undefined' || typeof document === 'undefined') return;
     pending++;
-    /* 低内存设备与手机把大贴图降到一半再读：2048x1024 的 ImageData 是 8.4MB，
+    /* 低内存设备与手机把工作副本减半：2048x1024 的 ImageData 是 8.4MB，
      * 十张全留会顶到 80MB，小屏上根本看不出差别。 */
     var w = meta.w, h = meta.h;
     var lowMem = (root.navigator && root.navigator.deviceMemory && root.navigator.deviceMemory <= 4)
       || (root.innerWidth && root.innerWidth < 700);
-    if (lowMem && w > 1024) { w = w / 2; h = h / 2; }
+    /* 8K 源整张读成 ImageData 是 134MB（8192x4096x4），四张就顶到 500MB，
+     * 浏览器会直接掉帧甚至被回收。工作副本按实际用到的精灵上限来定：
+     * 768 档精灵只需要约 2048 宽（等距图上 2048/π ≈ 650 纹素覆盖整个可见半球），
+     * 更宽的副本不会更清晰，只会让逐像素采样多踩 4 倍缓存未命中。
+     * 只有 2K 以上的大屏才保留 4096。 */
+    var capW = lowMem ? 1024 : ((root.innerWidth || 0) >= 2000 ? 4096 : 2048);
+    if (w > capW) { h = Math.round(h * capW / w); w = capW; }
     var img = new Image();
     img.onload = function () {
       var cv, g;
@@ -311,12 +318,25 @@
   }
 
   /* 启动解码；可重复调用，只会注册一次 */
+  var prefetchAt = 0;
   function init() {
     MAP = realMap();
     if (!MAP) return 0;
     META = (root.PLANET_TEX && root.PLANET_TEX.meta) || {};
-    /* 首屏最常看的三张先解，其余等真正要画到时再 request */
-    ['earth', 'jupiter', 'saturn'].forEach(request);
+    /* 首屏最常看的三张先解，其余等真正要画到时再 request。
+     * 8K 源解一张要 100~300ms（浏览器先解 WebP 再缩到工作副本），
+     * 三张同时开工要占住主线程大半秒，所以等 load 之后再进空闲队列；
+     * 没解码完的球体继续走程序化底图。 */
+    if (!prefetchAt) {
+      prefetchAt = 1;
+      var go = function () { ['earth', 'jupiter', 'saturn'].forEach(request); };
+      var idle = function () {
+        if (root.requestIdleCallback) root.requestIdleCallback(go, { timeout: 2500 });
+        else setTimeout(go, 600);
+      };
+      if (root.document && root.document.readyState === 'complete') idle();
+      else root.addEventListener('load', function () { setTimeout(idle, 120); }, { once: true });
+    }
     return Object.keys(MAP).length;
   }
 
@@ -360,7 +380,7 @@
   function realTexture(key) { return REAL[key] || null; }
 
   root.PlanetTextures = {
-    version: '1.2.0',
+    version: '1.3.0',
     sphereSprite: sphereSprite,
     surface: surface,
     init: init,

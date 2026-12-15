@@ -68,3 +68,6 @@ __storetest_*.html
 # 本地诊断输出
 /local-diagnostics/
 /local-test-results/
+
+# 8K 行星原图（单张 4-8MB，仅本地重建贴图时用；缺失时构建脚本自动退回 2K 图）
+tools/fixtures/planet-raw/8k_*.jpg

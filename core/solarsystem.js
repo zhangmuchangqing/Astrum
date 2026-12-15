@@ -457,42 +457,67 @@
    * 代价较高（半径 200px 约 4 万像素），因此做精灵缓存：
    * 键 = 天体 + 半径档 + 自转相位桶 + 相机方向桶；命中即复用。 */
   var SPRITE_CACHE = {};
+  /* 精灵档位：按需要像素取最小够用的一档。连续 4px 一档在放大时每 4px
+   * 就新建一张精灵，512/768 档下会把缓存彻底冲干净，改成固定档位。 */
+  var SPRITE_STEPS = [32, 48, 64, 96, 128, 192, 256, 384, 512, 768];
+  function spriteSizeFor(px) {
+    for (var i = 0; i < SPRITE_STEPS.length; i++) if (px <= SPRITE_STEPS[i]) return SPRITE_STEPS[i];
+    return SPRITE_STEPS[SPRITE_STEPS.length - 1];
+  }
   function drawSphereDetail(g, b, bpos, cx, cy, R, basis, lightDir, phase) {
-    var size = Math.min(Math.ceil(R * 2), 384);
-    /* 精灵分辨率档位：4px 一档（原来 8px），小行星在「全系」视图也能多出细节 */
-    var sizeKey = Math.max(32, Math.round(size / 4) * 4);
+    var size = Math.min(Math.ceil(R * 2), 768);
+    var sizeKey = spriteSizeFor(Math.max(32, size));
     /* 自转相位只在球够大时才值得细分：小球的贴图转过 15° 肉眼看不出来，
      * 却会让缓存每帧失效、把双线性采样重算一遍。 */
     var phBucket = R > 42 ? 96 : 24;
     var phKey = Math.round(phase / (2 * Math.PI) * phBucket);
-    var smooth = sizeKey >= 96;
     var camDir = vnorm(vsub(basis.pos, bpos));
     var cKey = Math.round(camDir.x * 12) + '_' + Math.round(camDir.y * 12) + '_' + Math.round(camDir.z * 12);
-    var key = b.key + '|' + sizeKey + '|' + phKey + '|' + cKey;
+    /* 光源方向也进几何键：行星绕日时晨昏线会缓慢转，1 天/秒下约 1°/秒 */
+    var lKey = Math.round(lightDir.x * 24) + '_' + Math.round(lightDir.y * 24) + '_' + Math.round(lightDir.z * 24);
+    var geoKey = cKey + '|' + lKey;
+    var key = b.key + '|' + sizeKey + '|' + phKey + '|' + cKey + '|' + lKey;
     var hit = SPRITE_CACHE[key];
     if (!hit) {
-      hit = renderSphereSprite(b, bpos, sizeKey, basis, lightDir, phase);
-      /* 缓存上限：保留最近 24 张，减少自转/换视角时的重复重绘 */
-      var keys = Object.keys(SPRITE_CACHE);
-      if (keys.length > 24) delete SPRITE_CACHE[keys[0]];
+      hit = renderSphereSprite(b, bpos, sizeKey, basis, lightDir, phase, geoKey);
+      /* 缓存上限：24 张且总像素不超过 16M（768 档单张 0.6M 像素），
+       * 免得大屏特写下几张精灵就把内存吃满 */
+      var keys = Object.keys(SPRITE_CACHE), px = 0;
+      for (var ki = 0; ki < keys.length; ki++) {
+        var kc = SPRITE_CACHE[keys[ki]].cv;
+        px += kc.width * kc.height;
+      }
+      while (keys.length && (keys.length >= 24 || px > 16000000)) {
+        var ko = keys.shift(), cc = SPRITE_CACHE[ko].cv;
+        px -= cc.width * cc.height;
+        delete SPRITE_CACHE[ko];
+      }
       SPRITE_CACHE[key] = hit;
     }
     g.drawImage(hit.cv, cx - R, cy - R, R * 2, R * 2);
   }
 
-  function renderSphereSprite(b, bpos, size, basis, lightDir, phase) {
-    var tex = getTexture(b);
-    var sc = document.createElement('canvas');   /* 每次新建，避免覆盖已缓存的精灵 */
-    sc.width = size; sc.height = size;
-    var sg = sc.getContext('2d');
-    var img = sg.createImageData(size, size);
-    var d = img.data;
-    var fr = bodyFrame(b, phase);
-    var C = vmul(vsub(basis.pos, bpos), 1 / (vlen(vsub(basis.pos, bpos)) || 1));
-    var R1 = basis.right, R2 = basis.up;
-    var L = lightDir;
+  /* 球面几何预计算：像素法线、本地经纬、光照、临边与镜面系数只跟
+   * （天体、尺寸档、相机方向档、光源方向档）有关，自转相位只改经度偏移。
+   * 拆开之后，自转引起的精灵刷新只剩双线性采样与几次乘加；512 档下
+   * 每帧全量重算三角函数是造成特写掉帧的主因。 */
+  var GEO_CACHE = {};
+  function spriteGeom(b, bpos, size, basis, lightDir, geoKey) {
+    var key = b.key + '|' + size + '|' + geoKey;
+    var hit = GEO_CACHE[key];
+    if (hit) return hit;
+    var half = size / 2, N = size * size;
+    var u0 = new Float32Array(N), vv = new Float32Array(N);
+    var sha = new Uint8Array(N), rmv = new Uint8Array(N), spv = new Uint8Array(N), al = new Uint8Array(N);
+    var fr = bodyFrame(b, 0);
+    var cvec = vsub(basis.pos, bpos);
+    var C = vmul(cvec, 1 / (vlen(cvec) || 1));
+    var R1 = basis.right, R2 = basis.up, L = lightDir;
     var amb = 0.085;
-    var half = size / 2;
+    var isEarth = b.key === 'earth';
+    var isGas = !!b.bands;
+    var rimRGB = b.atmosphere ? hex2rgb(b.atmosphere.color) : null;
+    var rimK = b.atmosphere ? clamp(b.atmosphere.strength * 0.5, 0.1, 0.5) : 0;
     /* 光照转到视空间，用于海面镜面高光 */
     var Lvx = L.x * R1.x + L.y * R1.y + L.z * R1.z;
     var Lvy = L.x * R2.x + L.y * R2.y + L.z * R2.z;
@@ -500,57 +525,28 @@
     var hx2 = Lvx, hy2 = Lvy, hz2 = Lvz + 1;
     var hl2 = Math.sqrt(hx2 * hx2 + hy2 * hy2 + hz2 * hz2) || 1;
     hx2 /= hl2; hy2 /= hl2; hz2 /= hl2;
-    var isEarth = b.key === 'earth';
-    var isGas = !!b.bands;
-    var rimRGB = b.atmosphere ? hex2rgb(b.atmosphere.color) : null;
-    var rimK = b.atmosphere ? clamp(b.atmosphere.strength * 0.5, 0.1, 0.5) : 0;
+    var TAU = Math.PI * 2;
     for (var py = 0; py < size; py++) {
-      var dy = (half - (py + 0.5)) / (size / 2);
+      var dy = (half - (py + 0.5)) / half;
       for (var px = 0; px < size; px++) {
-        var dx = (px + 0.5 - half) / (size / 2);
+        var i = py * size + px;
+        var dx = (px + 0.5 - half) / half;
         var s2 = dx * dx + dy * dy;
-        var o = (py * size + px) * 4;
-        if (s2 > 1) { d[o + 3] = 0; continue; }
+        if (s2 > 1) { al[i] = 0; continue; }
         var nz = Math.sqrt(1 - s2);
         var nx = R1.x * dx + R2.x * dy + C.x * nz;
         var ny = R1.y * dx + R2.y * dy + C.y * nz;
         var nz2 = R1.z * dx + R2.z * dy + C.z * nz;
-        /* 转到天体本地坐标 → 经纬度 */
+        /* 转到天体本地坐标 → 经纬度（相位 0 的基准，渲染时再平移经度） */
         var lx = nx * fr.u.x + ny * fr.u.y + nz2 * fr.u.z;
         var ly = nx * fr.v.x + ny * fr.v.y + nz2 * fr.v.z;
         var lz = nx * fr.A.x + ny * fr.A.y + nz2 * fr.A.z;
-        var lat = Math.asin(clamp(lz, -1, 1));
-        var lon = Math.atan2(ly, lx);
-        var uu = ((lon / (2 * Math.PI) - phase / (2 * Math.PI)) % 1 + 1) % 1;
-        var vv = 0.5 - lat / Math.PI;
-        /* 双线性：最近邻在球面边缘会出锯齿块，拖动时还会闪 */
-        var fxv = uu * tex.w - 0.5, fyv = vv * tex.h - 0.5;
-        var td = tex.data;
-        var tr, tg, tb;
-        if (smooth) {
-          var x0 = Math.floor(fxv), y0 = Math.floor(fyv);
-          var tx0 = fxv - x0, ty0 = fyv - y0;
-          var xa = ((x0 % tex.w) + tex.w) % tex.w, xb = ((x0 + 1) % tex.w + tex.w) % tex.w;
-          var ya = y0 < 0 ? 0 : (y0 >= tex.h ? tex.h - 1 : y0);
-          var yb = (y0 + 1) < 0 ? 0 : ((y0 + 1) >= tex.h ? tex.h - 1 : (y0 + 1));
-          var o00 = (ya * tex.w + xa) * 4, o10 = (ya * tex.w + xb) * 4;
-          var o01 = (yb * tex.w + xa) * 4, o11 = (yb * tex.w + xb) * 4;
-          var w00 = (1 - tx0) * (1 - ty0), w10 = tx0 * (1 - ty0), w01 = (1 - tx0) * ty0, w11 = tx0 * ty0;
-          tr = td[o00] * w00 + td[o10] * w10 + td[o01] * w01 + td[o11] * w11;
-          tg = td[o00 + 1] * w00 + td[o10 + 1] * w10 + td[o01 + 1] * w01 + td[o11 + 1] * w11;
-          tb = td[o00 + 2] * w00 + td[o10 + 2] * w10 + td[o01 + 2] * w01 + td[o11 + 2] * w11;
-        } else {
-          /* 小球用最近邻：看不出差别，但每帧重建时省一半采样开销 */
-          var xi = Math.min(tex.w - 1, Math.max(0, Math.floor(uu * tex.w)));
-          var yi = Math.min(tex.h - 1, Math.max(0, Math.floor(vv * tex.h)));
-          var oi = (yi * tex.w + xi) * 4;
-          tr = td[oi]; tg = td[oi + 1]; tb = td[oi + 2];
-        }
+        u0[i] = Math.atan2(ly, lx) / TAU;
+        vv[i] = 0.5 - Math.asin(clamp(lz, -1, 1)) / Math.PI;
         /* 光照 */
         var diff = nx * L.x + ny * L.y + nz2 * L.z;
         var sh;
         if (b.kind === 'star') {
-          /* 恒星自发光，不做外部光照；只保留轻微临边昏暗 */
           sh = 1 - 0.22 * s2;
         } else {
           sh = amb;
@@ -560,28 +556,82 @@
             sh = amb + k * k * (3 - 2 * k) * limb;
           }
         }
-        var sr = tr * sh, sg2 = tg * sh, sb = tb * sh;
-        /* 海面/冰面镜面：只在高光角度、偏蓝像素上加一点白 */
+        sha[i] = Math.round(clamp(sh, 0, 1) * 255);
+        /* 海面/冰面镜面：指数 140 的瓣很窄，ndh < 0.9 的贡献不到 1/255 */
         if (isEarth) {
           var ndh = dx * hx2 + dy * hy2 + nz * hz2;
-          if (ndh > 0 && tb > tr + 6 && sh > 0.2) {
-            /* 指数收紧、峰值压低：2K 贴图下原来的宽高光会糊成一团白斑 */
-            var spec = Math.pow(ndh, 140) * 0.22 * 255;
-            sr += spec; sg2 += spec; sb += spec;
-          }
+          if (ndh > 0.9 && sh > 0.2) spv[i] = Math.round(Math.pow(ndh, 140) * 0.22 * 255);
         }
-        /* 大气临边：贴边一圈淡色，让球体不至于像贴纸 */
-        if (rimRGB && rimK > 0) {
-          var rim = Math.pow(1 - nz, 3) * rimK;
-          sr = sr * (1 - rim) + rimRGB[0] * rim;
-          sg2 = sg2 * (1 - rim) + rimRGB[1] * rim;
-          sb = sb * (1 - rim) + rimRGB[2] * rim;
+        /* 大气临边：贴边一圈淡色 */
+        if (rimRGB) {
+          var t1 = 1 - nz;
+          rmv[i] = Math.round(clamp(t1 * t1 * t1 * rimK, 0, 1) * 255);
         }
-        d[o] = sr > 255 ? 255 : sr;
-        d[o + 1] = sg2 > 255 ? 255 : sg2;
-        d[o + 2] = sb > 255 ? 255 : sb;
-        d[o + 3] = 255;
+        al[i] = 1;
       }
+    }
+    hit = { n: size, u: u0, v: vv, sh: sha, rim: rmv, spec: spv, a: al, rimRGB: rimRGB };
+    /* 缓存上限：4 张且总像素不超过 3M（768 档单张 0.6M） */
+    var keys = Object.keys(GEO_CACHE), px0 = 0;
+    for (var gi = 0; gi < keys.length; gi++) px0 += GEO_CACHE[keys[gi]].n * GEO_CACHE[keys[gi]].n;
+    while (keys.length && (keys.length >= 4 || px0 > 3000000)) {
+      var ko = keys.shift();
+      px0 -= GEO_CACHE[ko].n * GEO_CACHE[ko].n;
+      delete GEO_CACHE[ko];
+    }
+    GEO_CACHE[key] = hit;
+    return hit;
+  }
+
+  function renderSphereSprite(b, bpos, size, basis, lightDir, phase, geoKey) {
+    var tex = getTexture(b);
+    var gm = spriteGeom(b, bpos, size, basis, lightDir, geoKey);
+    var sc = document.createElement('canvas');   /* 每次新建，避免覆盖已缓存的精灵 */
+    sc.width = size; sc.height = size;
+    var sg = sc.getContext('2d');
+    var img = sg.createImageData(size, size);
+    var d = img.data;
+    var tw = tex.w, th = tex.h, td = tex.data;
+    var uv0 = gm.u, vv = gm.v, sha = gm.sh, rmv = gm.rim, spv = gm.spec, al = gm.a;
+    var rimRGB = gm.rimRGB;
+    var inv = 1 / 255;
+    /* bodyFrame 已经把自转算进本地基，这里只再平移一次经度 */
+    var shift = -phase / (Math.PI * 2);
+    var N = size * size;
+    for (var i = 0; i < N; i++) {
+      var o = i * 4;
+      if (!al[i]) { d[o + 3] = 0; continue; }
+      var u = uv0[i] + shift;
+      u -= Math.floor(u);
+      var fxv = u * tw - 0.5, fyv = vv[i] * th - 0.5;
+      var x0 = Math.floor(fxv), y0 = Math.floor(fyv);
+      var tx0 = fxv - x0, ty0 = fyv - y0;
+      /* u 方向环绕、v 方向夹紧；用比较代替两次浮点取模 */
+      var xa = x0 < 0 ? x0 + tw : (x0 >= tw ? x0 - tw : x0);
+      var xb = xa + 1 === tw ? 0 : xa + 1;
+      var ya = y0 < 0 ? 0 : (y0 >= th ? th - 1 : y0);
+      var yb = y0 + 1 >= th ? th - 1 : (y0 + 1 < 0 ? 0 : y0 + 1);
+      var o00 = (ya * tw + xa) * 4, o10 = (ya * tw + xb) * 4;
+      var o01 = (yb * tw + xa) * 4, o11 = (yb * tw + xb) * 4;
+      var w00 = (1 - tx0) * (1 - ty0), w10 = tx0 * (1 - ty0), w01 = (1 - tx0) * ty0, w11 = tx0 * ty0;
+      var tr = td[o00] * w00 + td[o10] * w10 + td[o01] * w01 + td[o11] * w11;
+      var tg = td[o00 + 1] * w00 + td[o10 + 1] * w10 + td[o01 + 1] * w01 + td[o11 + 1] * w11;
+      var tb = td[o00 + 2] * w00 + td[o10 + 2] * w10 + td[o01 + 2] * w01 + td[o11 + 2] * w11;
+      var shf = sha[i] * inv;
+      var sr = tr * shf, sgc = tg * shf, sb = tb * shf;
+      var sv = spv[i];
+      if (sv && tb > tr + 6) { sr += sv; sgc += sv; sb += sv; }
+      var rv = rmv[i];
+      if (rv) {
+        var wf = rv * inv;
+        sr = sr * (1 - wf) + rimRGB[0] * wf;
+        sgc = sgc * (1 - wf) + rimRGB[1] * wf;
+        sb = sb * (1 - wf) + rimRGB[2] * wf;
+      }
+      d[o] = sr > 255 ? 255 : sr;
+      d[o + 1] = sgc > 255 ? 255 : sgc;
+      d[o + 2] = sb > 255 ? 255 : sb;
+      d[o + 3] = 255;
     }
     sg.putImageData(img, 0, 0);
     return { cv: sc, at: Date.now() };

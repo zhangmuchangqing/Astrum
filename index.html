@@ -576,7 +576,8 @@
 <script src="core/sky-layers.js"></script>
 <script src="core/sky-viewmodel.js"></script>
 <script src="core/planet-visuals.js"></script>
-<script src="data/planet-textures.js"></script>
+<!-- 贴图数据 7MB（8K 主行星）：defer，别让解析阻塞首屏 -->
+<script defer src="data/planet-textures.js"></script>
 <script src="core/planet-textures.js"></script>
 <script src="data/milkyway-bg.js"></script>
 <script src="core/sky-background.js"></script>
