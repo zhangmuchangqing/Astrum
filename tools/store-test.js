@@ -99,9 +99,10 @@ var SCRIPT = `
   });
 
   /* 等启动恢复彻底结束再开始：restoreHistory 的骨架消失 = 它已完成。
-   * 否则会与 boot 的恢复并发，出现「测试刚清空、恢复又把数据读回来」的竞争。 */
+   * 否则会与 boot 的恢复并发，出现「测试刚清空、恢复又把数据读回来」的竞争。
+   * 同时必须等 __astrum 就位——它和 boot() 一起挂载，早于它调用 ask 会拿到 undefined。 */
   function waitReady(n, cb) {
-    if ((window.Store && window.Thread && !document.getElementById('restoreSkel') && !document.querySelector('.thinking')) || n <= 0) { cb(); return; }
+    if ((window.__astrum && window.Store && window.Thread && !document.getElementById('restoreSkel') && !document.querySelector('.thinking')) || n <= 0) { cb(); return; }
     setTimeout(function () { waitReady(n - 1, cb); }, 200);
   }
   waitReady(100, function () {
