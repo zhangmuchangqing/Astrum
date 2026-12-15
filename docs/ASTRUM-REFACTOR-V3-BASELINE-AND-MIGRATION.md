@@ -528,3 +528,26 @@ file:// / CSP）在本轮合并前再次执行：`v1-14-stream-browser-test` 21/
 - **帧率**：太阳系视图 3 秒窗口多次采样，基线 47–58、改动后 49–58，区间重合，
   判定为无回归（headless 下噪声 ±6）。
 - **未做**：`data/planet-textures.js`（1024×512 CC BY 4.0 贴图）与 `data/*.js` 未改动。
+
+### 第九轮：换用 2K 贴图源（2026-12-15，接上文）
+
+- **数据源**：仍为 Solar System Scope（CC BY 4.0），本地 2K 原图
+  `tools/fixtures/planet-raw/2k_*.jpg`（2048×1024）。未新增外部依赖。
+- **格式**：改用 WebP（q84）。地球/木星/土星/火星保留 2048×1024，
+  其余 1024×512。数据文件 875KB 原始、内联后 1.17MB，
+  比原来 847KB/1024×512 只增 0.3MB，却把四个主行星的线性分辨率翻倍。
+- **太阳系视图此前根本没用真实贴图**：`core/solarsystem.js` 的 `getTexture`
+  一直走 `buildTexture`，生成 512×256 程序化底图。现改为优先取
+  `PlanetTextures.realTexture()`，程序化仅作解码完成前的兜底。
+- **按需解码**：一次性把十张 2K 图读成 ImageData 要占约 46MB，并长时间占住主线程，
+  实测会让 `v2-sky-01-browser` 的拖动用例失败（yaw 180→180）。
+  改为「首屏先解地球/木星/土星，其余在真正绘制时 `request()`」。
+  低内存设备与 ≤700px 视口把大图降到一半再读。
+- **重绘合并**：每解完一张都会派发 `planet-textures-ready`，
+  `core/app.js` 里用 180ms 定时器合并成一次重绘，避免十几次全量重绘。
+- **回归**：`v2-sky-01/04/05/06/2b/2c/p0-p1` 单元测试全通过；
+  `v2-sky-01-browser` 21/21、`v2-sky-p0-p1-browser` 15/15、
+  `v2-sky-2c-browser` 19/20（B4.2 为基线既有失败）；`a11y` 13/13、
+  `csptest` 6/6、`v1-2-deploy-test` 21/21。
+- **实测**：太阳系视图运行 3.5s 后已解码 `earth/jupiter/saturn`，
+  JS 堆 69MB；木星在 7× 放大下可见真实条带与涡旋。
