@@ -331,7 +331,7 @@
       prefetchAt = 1;
       var go = function () { ['earth', 'jupiter', 'saturn'].forEach(request); };
       var idle = function () {
-        if (root.requestIdleCallback) root.requestIdleCallback(go, { timeout: 2500 });
+        if (root.requestIdleCallback) root.requestIdleCallback(go, { timeout: 1000 });
         else setTimeout(go, 600);
       };
       if (root.document && root.document.readyState === 'complete') idle();
@@ -394,4 +394,22 @@
     realTexture: realTexture,
     __cacheSize: function () { return Object.keys(CACHE).length; }
   };
+
+  /* 贴图数据 7MB：页面里用 type="text/plain" 占位（浏览器不取不执行），
+   * 等 load 之后再由这里注入。放成普通脚本会把 boot 推迟几百毫秒，
+   * 依赖启动时序的功能测试因此变红。单文件版会把它内联成普通脚本，
+   * 那时 PLANET_TEX 已存在，这里直接跳过。 */
+  (function () {
+    if (root.PLANET_TEX || typeof document === 'undefined') return;
+    var inject = function () {
+      if (root.PLANET_TEX) return;
+      var s = document.createElement('script');
+      s.src = 'data/planet-textures.js';
+      s.async = true;
+      s.onload = function () { init(); };
+      document.head.appendChild(s);
+    };
+    if (document.readyState === 'complete') setTimeout(inject, 60);
+    else root.addEventListener('load', function () { setTimeout(inject, 60); }, { once: true });
+  })();
 })(typeof window !== 'undefined' ? window : globalThis);

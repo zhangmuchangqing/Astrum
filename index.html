@@ -576,8 +576,10 @@
 <script src="core/sky-layers.js"></script>
 <script src="core/sky-viewmodel.js"></script>
 <script src="core/planet-visuals.js"></script>
-<!-- 贴图数据 7MB（8K 主行星）：defer，别让解析阻塞首屏 -->
-<script defer src="data/planet-textures.js"></script>
+<!-- 贴图数据 7MB（8K 主行星）：type 不是 JS 时浏览器既不取也不执行，
+     由 core/planet-textures.js 在 load 之后注入，避免拖慢启动；
+     单文件版构建会把它内联成普通脚本，因此这里必须保留 src 供打包器识别 -->
+<script type="text/plain" src="data/planet-textures.js"></script>
 <script src="core/planet-textures.js"></script>
 <script src="data/milkyway-bg.js"></script>
 <script src="core/sky-background.js"></script>
