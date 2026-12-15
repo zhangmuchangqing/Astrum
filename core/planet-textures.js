@@ -11,9 +11,22 @@
 
   var SIZE_SMALL = 96;
   var SIZE_LARGE = 160;
+  /* 精灵档位：按显示像素挑最小够用的一档。小行星走 64 档省算力，
+   * 太阳系视图里的大球体走 256/384，避免把 160px 精灵放大成糊块。 */
+  var TIERS = [64, 128, 192, 256, 384];
   var CACHE = {};
-  var CACHE_MAX = 48;
+  var CACHE_MAX = 64;
   var DEG = Math.PI / 180;
+  /* 单帧生成预算：拖动时每帧只允许一次贴图投影，超了先用小档顶上 */
+  var FRAME_BUDGET_MS = 7;
+  var frameUsed = 0;
+
+  function beginFrame() { frameUsed = 0; }
+  function nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
+  function tierFor(px) {
+    for (var i = 0; i < TIERS.length; i++) if (px <= TIERS[i]) return TIERS[i];
+    return TIERS[TIERS.length - 1];
+  }
 
   /* ---------- 噪声 ---------- */
   function hash2(x, y, seed) {
@@ -120,13 +133,34 @@
   }
 
   /* ---------- 球面精灵 ---------- */
+  /* 各天体的大气临边颜色与强度：地球是蓝边，金星偏奶油，气态行星是淡雾 */
+  var RIM = {
+    earth: [110, 168, 255, 0.55],
+    venus: [255, 240, 200, 0.34],
+    mars: [230, 170, 140, 0.16],
+    jupiter: [250, 232, 200, 0.26],
+    saturn: [248, 232, 190, 0.24],
+    uranus: [180, 240, 250, 0.30],
+    neptune: [150, 190, 255, 0.34],
+    titan: [235, 190, 120, 0.26]
+  };
+
   function sphereSprite(key, size, lightAngle, opts) {
     if (typeof document === 'undefined') return null;
     opts = opts || {};
-    size = size <= 110 ? SIZE_SMALL : SIZE_LARGE;
+    var want = tierFor(size);
     var angB = Math.round(((lightAngle || 0) * 180 / Math.PI) / 15) * 15;
-    var ck = key + '|' + size + '|' + angB;
+    var ck = key + '|' + want + '|' + angB;
     if (CACHE[ck]) return CACHE[ck];
+    /* 预算用完时先退回同角度的小档，下一帧再补大档，避免拖动掉帧 */
+    if (frameUsed > FRAME_BUDGET_MS) {
+      for (var i = 0; i < TIERS.length; i++) {
+        var alt = CACHE[key + '|' + TIERS[i] + '|' + angB];
+        if (alt) return alt;
+      }
+    }
+    var t0 = nowMs();
+    size = want;
 
     var seed = seedOf(key);
     var cv = document.createElement('canvas');
@@ -142,8 +176,15 @@
     var Lz = 0.42;
     var ll = Math.sqrt(Lx * Lx + Ly * Ly + Lz * Lz);
     Lx /= ll; Ly /= ll; Lz /= ll;
+    /* 半程向量（视线 +z）：用来算海面镜面高光 */
+    var hx = Lx, hy = Ly, hz = Lz + 1;
+    var hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1;
+    hx /= hl; hy /= hl; hz /= hl;
     var amb = opts.ambient == null ? 0.055 : opts.ambient;
     var rot = (seed % 360) * DEG;
+    var rimDef = RIM[key] || null;
+    var isEarth = key === 'earth';
+    var isGas = key === 'jupiter' || key === 'saturn' || key === 'uranus' || key === 'neptune';
 
     for (var py = 0; py < size; py++) {
       var dy = (half - (py + 0.5)) / half;
@@ -158,25 +199,35 @@
         var lon = Math.atan2(dx, nz) / DEG + rot / DEG;
         var u = ((lon / 360) % 1 + 1) % 1;
         var v = 0.5 - lat / 180;
-        var c = sampleReal(key, u, v) || surface(key, u, v, lat, lon, seed);
-        /* Lambert + 临边昏暗 */
+        var c = sampleRealSmooth(key, u, v) || surface(key, u, v, lat, lon, seed);
+        /* Lambert + 终结线柔化 + 临边昏暗 */
         var diff = dx * Lx + dy * Ly + nz * Lz;
-        var k = clamp((diff + 0.12) / 1.12, 0, 1);
-        var sh = amb + (k * k * (3 - 2 * k)) * (1 - 0.3 * s2);
-        /* 边缘一圈大气辉光（气态行星更明显） */
-        var rim = (1 - nz) * (1 - nz);
-        var glow = 0;
-        if (key === 'jupiter' || key === 'saturn' || key === 'venus' || key === 'uranus' || key === 'neptune') {
-          glow = rim * 0.28;
+        var k = clamp((diff + 0.16) / 1.16, 0, 1);
+        var soft = k * k * (3 - 2 * k);
+        /* 气态行星临边昏暗更弱，边缘有一圈薄雾；岩石行星压得更实 */
+        var limb = isGas ? (1 - 0.18 * s2) : (1 - 0.34 * s2);
+        var sh = amb + soft * limb;
+        /* 地球海面镜面：只在偏蓝的像素上加，高光窄而白 */
+        var spec = 0;
+        if (isEarth && soft > 0.02 && c[2] > c[0] + 8) {
+          var ndh = dx * hx + dy * hy + nz * hz;
+          if (ndh > 0) spec = Math.pow(ndh, 60) * 0.55;
         }
-        d[o] = clamp(c[0] * sh + 255 * glow, 0, 255);
-        d[o + 1] = clamp(c[1] * sh + 245 * glow, 0, 255);
-        d[o + 2] = clamp(c[2] * sh + 255 * glow, 0, 255);
+        /* 大气临边：按 1-nz 的高次项收紧到边缘一圈 */
+        var glow = 0;
+        if (rimDef) {
+          var rim = (1 - nz) * (1 - nz);
+          glow = rim * rimDef[3];
+        }
+        d[o] = clamp(c[0] * sh + 255 * spec + (rimDef ? rimDef[0] * glow : 0), 0, 255);
+        d[o + 1] = clamp(c[1] * sh + 255 * spec + (rimDef ? rimDef[1] * glow : 0), 0, 255);
+        d[o + 2] = clamp(c[2] * sh + 255 * spec + (rimDef ? rimDef[2] * glow : 0), 0, 255);
         d[o + 3] = 255;
       }
     }
     g.putImageData(img, 0, 0);
 
+    frameUsed += (size * size) / 36000;
     var keys = Object.keys(CACHE);
     if (keys.length >= CACHE_MAX) delete CACHE[keys[0]];
     CACHE[ck] = cv;
@@ -263,15 +314,41 @@
     return [t.data[o], t.data[o + 1], t.data[o + 2]];
   }
 
+  /* 双线性采样：最近邻在球面压缩处会闪、会出锯齿块，尤其拖动时更明显。
+   * u 方向环绕、v 方向夹紧。 */
+  function sampleRealSmooth(key, u, v) {
+    var t = REAL[key];
+    if (!t) return null;
+    var fx = u * t.w - 0.5, fy = v * t.h - 0.5;
+    var x0 = Math.floor(fx), y0 = Math.floor(fy);
+    var tx = fx - x0, ty = fy - y0;
+    var xa = ((x0 % t.w) + t.w) % t.w;
+    var xb = ((x0 + 1) % t.w + t.w) % t.w;
+    var ya = y0 < 0 ? 0 : (y0 >= t.h ? t.h - 1 : y0);
+    var yb = (y0 + 1) < 0 ? 0 : ((y0 + 1) >= t.h ? t.h - 1 : (y0 + 1));
+    var o00 = (ya * t.w + xa) * 4, o10 = (ya * t.w + xb) * 4;
+    var o01 = (yb * t.w + xa) * 4, o11 = (yb * t.w + xb) * 4;
+    var d = t.data;
+    var w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty;
+    return [
+      d[o00] * w00 + d[o10] * w10 + d[o01] * w01 + d[o11] * w11,
+      d[o00 + 1] * w00 + d[o10 + 1] * w10 + d[o01 + 1] * w01 + d[o11 + 1] * w11,
+      d[o00 + 2] * w00 + d[o10 + 2] * w10 + d[o01 + 2] * w01 + d[o11 + 2] * w11
+    ];
+  }
+
   function hasReal(key) { return !!REAL[key]; }
   function realKeys() { return Object.keys(REAL); }
 
   root.PlanetTextures = {
-    version: '1.1.0',
+    version: '1.2.0',
     sphereSprite: sphereSprite,
     surface: surface,
     init: init,
+    beginFrame: beginFrame,
     sampleReal: sampleReal,
+    sampleRealSmooth: sampleRealSmooth,
+    tierFor: tierFor,
     hasReal: hasReal,
     realKeys: realKeys,
     __cacheSize: function () { return Object.keys(CACHE).length; }

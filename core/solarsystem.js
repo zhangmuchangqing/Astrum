@@ -453,19 +453,23 @@
    * 键 = 天体 + 半径档 + 自转相位桶 + 相机方向桶；命中即复用。 */
   var SPRITE_CACHE = {};
   function drawSphereDetail(g, b, bpos, cx, cy, R, basis, lightDir, phase) {
-    var size = Math.min(Math.ceil(R * 2), 460);
+    var size = Math.min(Math.ceil(R * 2), 384);
     /* 精灵分辨率档位：4px 一档（原来 8px），小行星在「全系」视图也能多出细节 */
     var sizeKey = Math.max(32, Math.round(size / 4) * 4);
-    var phKey = Math.round(phase / (2 * Math.PI) * 96);
+    /* 自转相位只在球够大时才值得细分：小球的贴图转过 15° 肉眼看不出来，
+     * 却会让缓存每帧失效、把双线性采样重算一遍。 */
+    var phBucket = R > 42 ? 96 : 24;
+    var phKey = Math.round(phase / (2 * Math.PI) * phBucket);
+    var smooth = sizeKey >= 96;
     var camDir = vnorm(vsub(basis.pos, bpos));
     var cKey = Math.round(camDir.x * 12) + '_' + Math.round(camDir.y * 12) + '_' + Math.round(camDir.z * 12);
     var key = b.key + '|' + sizeKey + '|' + phKey + '|' + cKey;
     var hit = SPRITE_CACHE[key];
     if (!hit) {
       hit = renderSphereSprite(b, bpos, sizeKey, basis, lightDir, phase);
-      /* 缓存上限：保留最近 12 张，避免长期运行内存增长 */
+      /* 缓存上限：保留最近 24 张，减少自转/换视角时的重复重绘 */
       var keys = Object.keys(SPRITE_CACHE);
-      if (keys.length > 12) delete SPRITE_CACHE[keys[0]];
+      if (keys.length > 24) delete SPRITE_CACHE[keys[0]];
       SPRITE_CACHE[key] = hit;
     }
     g.drawImage(hit.cv, cx - R, cy - R, R * 2, R * 2);
@@ -484,6 +488,17 @@
     var L = lightDir;
     var amb = 0.085;
     var half = size / 2;
+    /* 光照转到视空间，用于海面镜面高光 */
+    var Lvx = L.x * R1.x + L.y * R1.y + L.z * R1.z;
+    var Lvy = L.x * R2.x + L.y * R2.y + L.z * R2.z;
+    var Lvz = L.x * C.x + L.y * C.y + L.z * C.z;
+    var hx2 = Lvx, hy2 = Lvy, hz2 = Lvz + 1;
+    var hl2 = Math.sqrt(hx2 * hx2 + hy2 * hy2 + hz2 * hz2) || 1;
+    hx2 /= hl2; hy2 /= hl2; hz2 /= hl2;
+    var isEarth = b.key === 'earth';
+    var isGas = !!b.bands;
+    var rimRGB = b.atmosphere ? hex2rgb(b.atmosphere.color) : null;
+    var rimK = b.atmosphere ? clamp(b.atmosphere.strength * 0.5, 0.1, 0.5) : 0;
     for (var py = 0; py < size; py++) {
       var dy = (half - (py + 0.5)) / (size / 2);
       for (var px = 0; px < size; px++) {
@@ -503,10 +518,29 @@
         var lon = Math.atan2(ly, lx);
         var uu = ((lon / (2 * Math.PI) - phase / (2 * Math.PI)) % 1 + 1) % 1;
         var vv = 0.5 - lat / Math.PI;
-        var tx = Math.min(tex.w - 1, Math.max(0, Math.floor(uu * tex.w)));
-        var ty = Math.min(tex.h - 1, Math.max(0, Math.floor(vv * tex.h)));
-        var to = (ty * tex.w + tx) * 4;
-        var tr = tex.data[to], tg = tex.data[to + 1], tb = tex.data[to + 2];
+        /* 双线性：最近邻在球面边缘会出锯齿块，拖动时还会闪 */
+        var fxv = uu * tex.w - 0.5, fyv = vv * tex.h - 0.5;
+        var td = tex.data;
+        var tr, tg, tb;
+        if (smooth) {
+          var x0 = Math.floor(fxv), y0 = Math.floor(fyv);
+          var tx0 = fxv - x0, ty0 = fyv - y0;
+          var xa = ((x0 % tex.w) + tex.w) % tex.w, xb = ((x0 + 1) % tex.w + tex.w) % tex.w;
+          var ya = y0 < 0 ? 0 : (y0 >= tex.h ? tex.h - 1 : y0);
+          var yb = (y0 + 1) < 0 ? 0 : ((y0 + 1) >= tex.h ? tex.h - 1 : (y0 + 1));
+          var o00 = (ya * tex.w + xa) * 4, o10 = (ya * tex.w + xb) * 4;
+          var o01 = (yb * tex.w + xa) * 4, o11 = (yb * tex.w + xb) * 4;
+          var w00 = (1 - tx0) * (1 - ty0), w10 = tx0 * (1 - ty0), w01 = (1 - tx0) * ty0, w11 = tx0 * ty0;
+          tr = td[o00] * w00 + td[o10] * w10 + td[o01] * w01 + td[o11] * w11;
+          tg = td[o00 + 1] * w00 + td[o10 + 1] * w10 + td[o01 + 1] * w01 + td[o11 + 1] * w11;
+          tb = td[o00 + 2] * w00 + td[o10 + 2] * w10 + td[o01 + 2] * w01 + td[o11 + 2] * w11;
+        } else {
+          /* 小球用最近邻：看不出差别，但每帧重建时省一半采样开销 */
+          var xi = Math.min(tex.w - 1, Math.max(0, Math.floor(uu * tex.w)));
+          var yi = Math.min(tex.h - 1, Math.max(0, Math.floor(vv * tex.h)));
+          var oi = (yi * tex.w + xi) * 4;
+          tr = td[oi]; tg = td[oi + 1]; tb = td[oi + 2];
+        }
         /* 光照 */
         var diff = nx * L.x + ny * L.y + nz2 * L.z;
         var sh;
@@ -517,10 +551,30 @@
           sh = amb;
           if (diff > -0.3) {
             var k = clamp((diff + 0.3) / 1.3, 0, 1);
-            sh = amb + k * k * (3 - 2 * k) * (1 - 0.28 * s2);
+            var limb = isGas ? (1 - 0.18 * s2) : (1 - 0.3 * s2);
+            sh = amb + k * k * (3 - 2 * k) * limb;
           }
         }
-        d[o] = tr * sh; d[o + 1] = tg * sh; d[o + 2] = tb * sh; d[o + 3] = 255;
+        var sr = tr * sh, sg2 = tg * sh, sb = tb * sh;
+        /* 海面/冰面镜面：只在高光角度、偏蓝像素上加一点白 */
+        if (isEarth) {
+          var ndh = dx * hx2 + dy * hy2 + nz * hz2;
+          if (ndh > 0 && tb > tr + 6 && sh > 0.2) {
+            var spec = Math.pow(ndh, 48) * 0.5 * 255;
+            sr += spec; sg2 += spec; sb += spec;
+          }
+        }
+        /* 大气临边：贴边一圈淡色，让球体不至于像贴纸 */
+        if (rimRGB && rimK > 0) {
+          var rim = Math.pow(1 - nz, 3) * rimK;
+          sr = sr * (1 - rim) + rimRGB[0] * rim;
+          sg2 = sg2 * (1 - rim) + rimRGB[1] * rim;
+          sb = sb * (1 - rim) + rimRGB[2] * rim;
+        }
+        d[o] = sr > 255 ? 255 : sr;
+        d[o + 1] = sg2 > 255 ? 255 : sg2;
+        d[o + 2] = sb > 255 ? 255 : sb;
+        d[o + 3] = 255;
       }
     }
     sg.putImageData(img, 0, 0);
@@ -605,48 +659,74 @@
     g.restore();
   }
 
-  /* 环系：按 3D 圆采样投影成真实锥线（避免被拉成正圆），
-   * front=true 只画靠近相机的一半——这部分应当盖在行星前面。 */
+  /* 环系：把环面当仿射椭圆画。
+   * 环面由赤道基 (u,v) 张成，投影后是 c + A·cos t + B·sin t 的仿射圆，
+   * 用 setTransform 铺到屏幕，再画同心圆环——不做多边形自交，也就没有接缝。
+   * 前后遮挡：先画整环（被行星挡住远侧），行星之后再用行星圆盘做裁剪重画一遍，
+   * 近侧环就压在行星前面。比按角度切半圆稳，切分处不会漏出黑缝。 */
   function drawRings(g, b, bpos, cx, cy, R, basis, front) {
     var rings = b.rings;
     if (!rings) return;
     var fr = bodyFrame(b, st.phase[b.key] || 0);
-    var e1 = fr.v, e2 = fr.A;                 /* 环平面内的两个正交方向 */
+    /* 环面是赤道面，由 u、v 张成；A 是自转轴，只能当法线用。
+     * 旧代码拿 v、A 当两个面内方向，环面被立成了穿过极轴的竖直面。 */
+    var e1 = fr.u, e2 = fr.v;
+    var axis = fr.A;
     var sunDir = vnorm(vmul(bpos, -1));       /* 指向太阳 */
     var toCam = vnorm(vsub(basis.pos, bpos));
     /* 相位：环面与视线夹角决定亮度（接近侧视时环变细变暗） */
-    var face = Math.abs(vdot(e2, toCam));
+    var face = Math.abs(vdot(axis, toCam));
     var lightPhase = 0.35 + 0.65 * Math.abs(vdot(sunDir, toCam));
-    var alpha = clamp(0.55 * lightPhase, 0.08, 0.72);
-    var N = 72;
-    function ringPath(rIn, rOut) {
-      var pts = [];
-      for (var i = 0; i <= N; i++) {
-        var t = 2 * Math.PI * i / N;
-        var p = vadd(bpos, vadd(vmul(e1, rIn * Math.cos(t)), vmul(e2, rIn * Math.sin(t))));
-        var pr = project(p, basis, canvas.width, canvas.height);
-        if (!pr) continue;
-        var near = vdot(vsub(p, bpos), toCam) > 0;
-        if (near !== front) continue;
-        pts.push(pr);
-      }
-      if (pts.length < 3) return;
-      g.beginPath();
-      g.moveTo(pts[0].x, pts[0].y);
-      for (var j = 1; j < pts.length; j++) g.lineTo(pts[j].x, pts[j].y);
+    var alpha = clamp(0.58 * lightPhase, 0.08, 0.78) * (0.45 + 0.55 * face);
+
+    var divs = rings.divisions || [];
+    var maxOut = 0;
+    for (var i0 = 0; i0 < divs.length; i0++) {
+      var rr = (divs[i0].outerKm / AU) * st.boost;
+      if (rr > maxOut) maxOut = rr;
     }
-    /* 环带：从内到外逐段填充，段间留出卡西尼缝等空隙 */
-    var divs = rings.divisions;
+    if (maxOut <= 0) return;
+    var q1 = project(vadd(bpos, vmul(e1, maxOut)), basis, canvas.width, canvas.height);
+    var q2 = project(vadd(bpos, vmul(e2, maxOut)), basis, canvas.width, canvas.height);
+    if (!q1 || !q2) return;
+    var ax = q1.x - cx, ay = q1.y - cy, bx = q2.x - cx, by = q2.y - cy;
+    if (Math.abs(ax * by - ay * bx) < 0.01) return;
+
+    var ringRnd = rng(7717);
+    g.save();
+    if (front) {
+      /* 只画到行星圆盘范围内：近侧环覆盖行星的那一段 */
+      g.beginPath();
+      g.arc(cx, cy, R * 1.03, 0, Math.PI * 2);
+      g.clip();
+    }
+    g.transform(ax, ay, bx, by, cx, cy);
+    /* 逐环细分填充：每条带只覆盖自己的半径区间，不做重叠，光学厚度直接当 alpha。
+     * 试过用一条径向渐变一次铺完，低透明度下会出条带与斑块，视觉上更差，故保留细分。 */
     for (var d = 0; d < divs.length; d++) {
       var dv = divs[d];
       var rIn = (dv.innerKm / AU) * st.boost;
       var rOut = (dv.outerKm / AU) * st.boost;
       if (rOut <= rIn) continue;
-      ringPath(rIn, rOut);
-      g.closePath();
-      g.fillStyle = 'rgba(228, 210, 170,' + (alpha * dv.shade).toFixed(3) + ')';
-      g.fill();
+      var strips = Math.max(3, Math.min(8, Math.round(4 + 8 * (dv.shade || 0.3))));
+      for (var s = 0; s < strips; s++) {
+        var t0 = s / strips, t1 = (s + 1) / strips;
+        var tc = (t0 + t1) / 2;
+        var edge = Math.min(1, Math.sin(Math.PI * tc) * 1.8);
+        var grain = 0.88 + ringRnd() * 0.24;
+        var a = alpha * (dv.shade || 0.3) * edge * grain;
+        if (a < 0.012) continue;
+        var kIn = (rIn + (rOut - rIn) * t0) / maxOut;
+        var kOut = (rIn + (rOut - rIn) * t1) / maxOut;
+        if (kOut <= kIn) continue;
+        g.beginPath();
+        g.arc(0, 0, kOut, 0, Math.PI * 2);
+        g.arc(0, 0, kIn, 0, Math.PI * 2, true);
+        g.fillStyle = 'rgba(232, 216, 182,' + a.toFixed(3) + ')';
+        g.fill();
+      }
     }
+    g.restore();
   }
 
   /* ================= 场景渲染 ================= */

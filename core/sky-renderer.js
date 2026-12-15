@@ -308,6 +308,10 @@
     var W = vm.view.w;
     var k = vm.view.k;
     var PV = root.PlanetVisuals;
+    var PTref = root.PlanetTextures;
+    if (PTref && PTref.beginFrame) PTref.beginFrame();
+    /* 精灵按设备像素请求：高分屏上按 CSS 像素给尺寸会被放大成糊块 */
+    var dpr = Math.min(2, root.devicePixelRatio || 1);
     var jd = vm.meta ? vm.meta.jd : NaN;
     var sunQ = vm.sun.visible ? { x: vm.sun.x, y: vm.sun.y } : null;
 
@@ -319,10 +323,10 @@
       ringRyFactor = Math.abs(Math.sin(satTilt * Math.PI / 180));
     }
     var RING_BANDS = [
-      [1.30, 1.42, 0.26],   /* C 环：暗、窄 */
-      [1.44, 1.72, 0.62],   /* B 环：最亮最宽 */
-      [1.74, 1.80, 0.10],   /* 卡西尼缝 */
-      [1.82, 1.99, 0.44]    /* A 环 */
+      [1.24, 1.42, 0.14],   /* C 环：τ≈0.1，暗而窄 */
+      [1.44, 1.72, 0.74],   /* B 环：τ≈1.5，最亮最宽 */
+      [1.74, 1.80, 0.07],   /* 卡西尼缝：τ≈0.1 */
+      [1.82, 1.99, 0.40]    /* A 环：τ≈0.5 */
     ];
     function drawRingBands(g, q, r, front) {
       g.save();
@@ -382,7 +386,7 @@
         var PT = root.PlanetTextures;
         var drewSprite = false;
         if (src.kind === 'planet' && PT && PT.sphereSprite && r >= 5) {
-          var spr = PT.sphereSprite(src.key, r > 34 ? 160 : 96, Math.atan2(ly, lx));
+          var spr = PT.sphereSprite(src.key, Math.ceil(r * 2 * dpr), Math.atan2(ly, lx));
           if (spr) {
             g.drawImage(spr, q.x - r, q.y - r, r * 2, r * 2);
             drewSprite = true;
