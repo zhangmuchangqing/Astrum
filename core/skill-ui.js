@@ -172,6 +172,14 @@
       ]);
       renderProposals(res[0] || []);
       renderSkills(res[1] || []);
+      var emptyAll = !(res[0] || []).length && !(res[1] || []).length;
+      if (refs.emptyAll) {
+        refs.emptyAll.style.display = emptyAll ? '' : 'none';
+        refs.propLabel.style.display = emptyAll ? 'none' : '';
+        refs.skillLabel.style.display = emptyAll ? 'none' : '';
+        refs.proposals.style.display = emptyAll ? 'none' : '';
+        refs.skills.style.display = emptyAll ? 'none' : '';
+      }
       setStatus('技能 ' + (res[1] || []).length + ' 个，提议 ' + (res[0] || []).length + ' 条');
     } catch (e) {
       setStatus(e && e.code ? e.code : '读取失败');
@@ -225,10 +233,16 @@
 
     refs.proposals = el('div', 'skill-list');
     refs.skills = el('div', 'skill-list');
-    section.appendChild(el('div', 'side-hint', '待处理提议'));
+    // 三个空态各自成行时，左栏会出现「待处理提议 / 暂无技能提议 / 技能库 / 暂无科研技能」
+    // 四行等宽灰字，读起来像调试输出。合并成一行，只在真有空态时出现。
+    refs.propLabel = el('div', 'side-hint', '待处理提议');
+    refs.skillLabel = el('div', 'side-hint', '技能库');
+    refs.emptyAll = el('div', 'side-hint', '暂无技能与提议');
+    section.appendChild(refs.propLabel);
     section.appendChild(refs.proposals);
-    section.appendChild(el('div', 'side-hint', '技能库'));
+    section.appendChild(refs.skillLabel);
     section.appendChild(refs.skills);
+    section.appendChild(refs.emptyAll);
 
     host.insertBefore(section, host.firstChild);
     mounted = true;

@@ -2535,6 +2535,9 @@
     if (cur && workspaces.some(function (w) { return w.id === cur; })) sel.value = cur;
     var hint = $('#wsHint');
     if (hint) hint.textContent = T('已存 {0} 套', workspaces.length);
+    // 没有已存配置时「删除」无从下手，禁用比点了弹错更诚实
+    var del = $('#wsDel');
+    if (del) del.disabled = workspaces.length === 0;
   }
   function applyWorkspace(id) {
     var w = workspaces.filter(function (x) { return x.id === id; })[0];
@@ -7737,8 +7740,14 @@
     }
     var srcs = [];
     if (s.sources) srcs = (s.sources.papers || []).concat(s.sources.news || []);
-    if (srcs.length) bits.push(L('抓取来源（响应条数）：') + srcs.join(' '));
     return bits.join(' · ');
+  }
+  /* 抓取来源与响应条数属于溯源细节：留在界面上，但不该挤进首屏那句同步摘要 */
+  function frSourcesText(d) {
+    var s = d.sync || null;
+    if (!s || !s.sources) return '';
+    var srcs = (s.sources.papers || []).concat(s.sources.news || []);
+    return srcs.length ? L('抓取来源（响应条数）：') + srcs.join(' ') : '';
   }
   function frTabs() {
     var box = el('div', 'fr-tabs');
@@ -7846,7 +7855,10 @@
     if (metaEl) metaEl.textContent = (d.updated || '') + ' · ' + L('最新论文与机构报道');
 
     /* 状态来自真实更新记录（sync），不按当前时间伪造“今日已更新”。 */
-    body.appendChild(el('div', 'fr-note', frSyncText(d)));
+    var frNote = el('div', 'fr-note', frSyncText(d));
+    var frSrc = frSourcesText(d);
+    if (frSrc) frNote.appendChild(el('div', 'fr-src', frSrc));
+    body.appendChild(frNote);
     body.appendChild(el('div', 'fr-note',
       L('数据日期 ') + (d.updated || '—') +
       L('；今日/近 7 天/近 30 天按论文发表日（北京时间）筛选。内容来自公开接口，未经本项目核验，因此不参与答案推理；引用前请打开原文核对。')));

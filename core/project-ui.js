@@ -9,6 +9,7 @@
   var LS_KEY = 'astrum.project.current';
   var mounted = false;
   var currentId = null;
+  var projectCount = 0;
   var refs = {};
 
   function hasDom() { return typeof root.document !== 'undefined' && !!root.document.createElement; }
@@ -82,9 +83,12 @@
     try { list = await s.listProjects(principal, { includeDeleted: false, limit: 50 }); }
     catch (e) { refs.list.appendChild(el('div', 'hint', '加载失败')); return; }
     if (!list.length) {
+      projectCount = 0;
       refs.list.appendChild(el('div', 'hint', L('还没有研究课题')));
+      renderMemories();
       return;
     }
+    projectCount = list.length;
     list.forEach(function (p) {
       var row = el('div', 'proj-row');
       row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:4px 0;';
@@ -106,6 +110,9 @@
       row.appendChild(more);
       refs.list.appendChild(row);
     });
+    // 记忆区的提示依赖「有没有课题」这个结论，而 renderProjects 是异步的；
+    // 渲染完成后补一次，避免首屏按 0 个课题处理。
+    renderMemories();
   }
 
   async function projectMenu(p) {
@@ -152,7 +159,11 @@
     if (!hasDom() || !refs.mem) return;
     refs.mem.textContent = '';
     var pid = current();
-    if (!pid) { refs.mem.appendChild(el('div', 'hint', L('先选择一个课题'))); return; }
+    if (!pid) {
+      // 一个课题都还没有时，「先选择一个课题」没有可选项，只会多一行噪音
+      if (projectCount > 0) refs.mem.appendChild(el('div', 'hint', L('先选择一个课题')));
+      return;
+    }
     var s = store();
     var principal = userPrincipal(pid);
     if (!s || !principal) return;

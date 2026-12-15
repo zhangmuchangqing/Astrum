@@ -1330,6 +1330,8 @@ body.viewport-compact .obs-head { padding: 8px 12px; }
   transition: all 0.16s ease;
 }
 .mini-btn:hover { border-color: #d6d1c5; color: var(--ink); background: var(--surface-2); }
+.mini-btn:disabled { opacity: 0.4; cursor: default; }
+.mini-btn:disabled:hover { border-color: var(--line); color: var(--ink-2); background: var(--surface); }
 /* 带文字的小按钮（观测配置「保存 / 删除」）：按内容定宽，高度对齐顶栏按钮的 32px */
 #wsSave, #wsDel {
   width: auto; min-width: 36px; height: 32px; padding: 0 10px;
@@ -2748,6 +2750,8 @@ body.lang-en #settingsBody .set-tabs button { letter-spacing: .02em; }
   background: var(--surface-2); color: var(--muted);
   font-size: 12px; line-height: 1.75;
 }
+/* 溯源细节：留在同一块提示里，但压成更轻的第二行，不抢主句 */
+.fr-src { margin-top: 5px; color: var(--muted-2); }
 .fr-tabs { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
 .fr-tab {
   border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);

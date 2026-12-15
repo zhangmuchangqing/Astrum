@@ -421,6 +421,7 @@
     '刷新': 'Refresh',
     '待处理提议': 'Pending proposals',
     '技能库': 'Skill library',
+    '暂无技能与提议': 'No skills or proposals yet',
     '隔离记忆': 'Isolated memory',
     '导出': 'Export',
     '导入': 'Import',
