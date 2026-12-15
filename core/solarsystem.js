@@ -428,6 +428,11 @@
   }
 
   function getTexture(b) {
+    /* 真实贴图优先：core/planet-textures.js 解码完 data/planet-textures.js 的内联图后，
+     * 太阳系视图直接用同一份像素，不再自造 512x256 的程序化底图。 */
+    var PT = root.PlanetTextures;
+    if (PT && PT.hasReal && PT.hasReal(b.key)) return PT.realTexture(b.key);
+    if (PT && PT.request) PT.request(b.key);
     if (!st.textures[b.key]) st.textures[b.key] = buildTexture(b);
     return st.textures[b.key];
   }

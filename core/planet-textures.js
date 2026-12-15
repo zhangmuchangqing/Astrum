@@ -148,6 +148,7 @@
   function sphereSprite(key, size, lightAngle, opts) {
     if (typeof document === 'undefined') return null;
     opts = opts || {};
+    request(key);
     var want = tierFor(size);
     var angB = Math.round(((lightAngle || 0) * 180 / Math.PI) / 15) * 15;
     var ck = key + '|' + want + '|' + angB;
@@ -237,8 +238,9 @@
   /* ---------- 真实贴图（data/planet-textures.js 内联 Base64） ---------- */
   var REAL = {};
   var decoding = {};
+  var MAP = null;
+  var META = {};
   var pending = 0;
-  var fired = false;
 
   function realMap() {
     return (root.PLANET_TEX && root.PLANET_TEX.map) ? root.PLANET_TEX.map : null;
@@ -246,39 +248,58 @@
 
   function markDone() {
     pending--;
-    if (pending <= 0 && !fired) {
-      fired = true;
-      try { root.dispatchEvent(new CustomEvent('planet-textures-ready', { detail: { count: Object.keys(REAL).length } })); } catch (e) { }
+    if (pending <= 0) {
+      try {
+        root.dispatchEvent(new CustomEvent('planet-textures-ready', {
+          detail: { count: Object.keys(REAL).length, keys: Object.keys(REAL) }
+        }));
+      } catch (e) { }
     }
+  }
+
+  /* 按需解码：一次性把十张 2K 贴图读成 ImageData 会占 46MB 并长时间占住主线程，
+   * 拖动时直接掉帧。屏幕上出现谁才解谁，解码完成再通知重绘。 */
+  function request(key) {
+    if (!MAP || !MAP[key] || REAL[key] || decoding[key]) return false;
+    decoding[key] = true;
+    var m = META[key] || { w: (root.PLANET_TEX && root.PLANET_TEX.w) || 1024, h: (root.PLANET_TEX && root.PLANET_TEX.h) || 512 };
+    decodeOne(key, MAP[key], m);
+    return true;
   }
 
   function decodeOne(key, url, meta) {
     if (typeof Image === 'undefined' || typeof document === 'undefined') return;
     pending++;
+    /* 低内存设备与手机把大贴图降到一半再读：2048x1024 的 ImageData 是 8.4MB，
+     * 十张全留会顶到 80MB，小屏上根本看不出差别。 */
+    var w = meta.w, h = meta.h;
+    var lowMem = (root.navigator && root.navigator.deviceMemory && root.navigator.deviceMemory <= 4)
+      || (root.innerWidth && root.innerWidth < 700);
+    if (lowMem && w > 1024) { w = w / 2; h = h / 2; }
     var img = new Image();
     img.onload = function () {
       var cv, g;
       try {
         cv = document.createElement('canvas');
-        cv.width = meta.w; cv.height = meta.h;
+        cv.width = w; cv.height = h;
         g = cv.getContext('2d');
-        g.drawImage(img, 0, 0);
+        g.drawImage(img, 0, 0, w, h);
       } catch (e) { markDone(); return; }
-      /* 分片读取像素：单次 getImageData 2MB 会阻塞主线程，拖动时会掉帧。
-       * 每片 128 行（约 256KB），片间让出时间片。 */
-      var data = new Uint8ClampedArray(meta.w * meta.h * 4);
+      /* 分片读取像素：单次 getImageData 数 MB 会阻塞主线程，拖动时会掉帧。
+       * 每片 128 行，片间让出时间片。 */
+      var data = new Uint8ClampedArray(w * h * 4);
       var rows = 128, y = 0;
       function slice() {
-        var h = Math.min(rows, meta.h - y);
+        var sh = Math.min(rows, h - y);
         try {
-          var part = g.getImageData(0, y, meta.w, h).data;
-          data.set(part, y * meta.w * 4);
+          var part = g.getImageData(0, y, w, sh).data;
+          data.set(part, y * w * 4);
         } catch (e) { markDone(); return; }
-        y += h;
-        if (y < meta.h) {
+        y += sh;
+        if (y < h) {
           setTimeout(slice, 0);
         } else {
-          REAL[key] = { w: meta.w, h: meta.h, data: data };
+          REAL[key] = { w: w, h: h, data: data };
           CACHE = {}; /* 已缓存的程序化精灵作废 */
           markDone();
         }
@@ -289,17 +310,14 @@
     img.src = url;
   }
 
-  /* 启动解码；可重复调用，只会解一次 */
+  /* 启动解码；可重复调用，只会注册一次 */
   function init() {
-    var map = realMap();
-    if (!map) return 0;
-    var meta = { w: (root.PLANET_TEX && root.PLANET_TEX.w) || 1024, h: (root.PLANET_TEX && root.PLANET_TEX.h) || 512 };
-    Object.keys(map).forEach(function (k, i) {
-      if (decoding[k]) return;
-      decoding[k] = 1;
-      setTimeout(function () { decodeOne(k, map[k], meta); }, i * 30);
-    });
-    return Object.keys(map).length;
+    MAP = realMap();
+    if (!MAP) return 0;
+    META = (root.PLANET_TEX && root.PLANET_TEX.meta) || {};
+    /* 首屏最常看的三张先解，其余等真正要画到时再 request */
+    ['earth', 'jupiter', 'saturn'].forEach(request);
+    return Object.keys(MAP).length;
   }
 
   /* 最近邻采样（u 环绕、v 夹紧）；未就绪返回 null */
@@ -339,18 +357,21 @@
 
   function hasReal(key) { return !!REAL[key]; }
   function realKeys() { return Object.keys(REAL); }
+  function realTexture(key) { return REAL[key] || null; }
 
   root.PlanetTextures = {
     version: '1.2.0',
     sphereSprite: sphereSprite,
     surface: surface,
     init: init,
+    request: request,
     beginFrame: beginFrame,
     sampleReal: sampleReal,
     sampleRealSmooth: sampleRealSmooth,
     tierFor: tierFor,
     hasReal: hasReal,
     realKeys: realKeys,
+    realTexture: realTexture,
     __cacheSize: function () { return Object.keys(CACHE).length; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

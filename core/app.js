@@ -8268,10 +8268,16 @@
         } finally { repainting = false; }
       });
     }
+    /* 贴图按需解码，每解完一张都会触发；合并成一次重绘，别让十几张各刷一遍 */
+    var texTimer = 0;
     window.addEventListener('planet-textures-ready', function (e) {
-      if (SV && SV.refreshTextures) SV.refreshTextures();
-      if ($('#viewer') && $('#viewer').classList.contains('on')) drawViewer();
-      if (state.settings && state.settings.viewMode === 'solar' && SV) SV.render && SV.render();
+      if (texTimer) return;
+      texTimer = setTimeout(function () {
+        texTimer = 0;
+        if (SV && SV.refreshTextures) SV.refreshTextures();
+        if ($('#viewer') && $('#viewer').classList.contains('on')) drawViewer();
+        if (state.settings && state.settings.viewMode === 'solar' && SV) SV.render && SV.render();
+      }, 180);
     });
     renderCatalog();
     warmupSkyModel();
