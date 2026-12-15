@@ -10,10 +10,457 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-14",
-    "generatedAt": "2026-12-15T20:03:30.861Z",
+    "updated": "2026-12-15",
+    "generatedAt": "2026-12-15T20:03:49.947Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.21264",
+        "title": "The massive scalar triangle in de Sitter",
+        "authors": [
+          "Qi Chen",
+          "Zhehan Qin",
+          "Yuan Yin"
+        ],
+        "summary": "Loop corrections to cosmological correlators probe the quantum dynamics of interacting fields in de Sitter space and play an important role in cosmological collider physics. However, the analytic structure of loop diagra…",
+        "cat": "hep-th",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T00:19:29Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T00:19:29Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.21264",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.21844",
+        "title": "Viscous Dissipation of Gravitational Waves from Cosmic Strings",
+        "authors": [
+          "Kazuto Nakamura"
+        ],
+        "summary": "When gravitational waves (GWs) continuously propagate through a viscous fluid, viscous dissipation heats the fluid, while the GWs lose a corresponding amount of energy. In this study, we develop a method for incorporatin…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T09:41:48Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T09:41:48Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.21844",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22027",
+        "title": "The classical limit of the Schrödinger--Poisson system and N-body simulations",
+        "authors": [
+          "Daniel Frolovsky",
+          "Tomislav Prokopec"
+        ],
+        "summary": "In the non-relativistic limit a scalar field coupled to gravity obeys the Schrödinger--Poisson (SP) equations, which for $\\hbar\\to0$ reduce to the Vlasov--Poisson equations solved by N-body simulations. We test this nume…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T11:31:14Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T11:31:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22027",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22183",
+        "title": "Constraining the radio spectral energy distribution of active and star-forming galaxies in the COSMOS field",
+        "authors": [
+          "Loukas Doukas",
+          "Eleni Vardoulaki",
+          "Timothy Shimwell"
+        ],
+        "summary": "We construct the average radio spectral energy distribution (RSED) for active galactic nuclei (AGN) and star-forming galaxies (SFGs) in the COSMOS field, using new LOFAR observations at 144 MHz (rms ~100 uJy/beam, resolu…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T13:03:22Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T13:03:22Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22183",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22228",
+        "title": "Neutrino decay in cosmology: full solution and constraints",
+        "authors": [
+          "Steen Hannestad",
+          "Thomas Tram"
+        ],
+        "summary": "We study the decay of a massive active neutrino into a massless active neutrino and a massless scalar, $ν_H \\leftrightarrow ν_\\ell + \\varphi$, including the inverse decay and the full quantum statistics of all three part…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T13:20:58Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T13:20:58Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22228",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22269",
+        "title": "Inferring Halo Mass from Member Galaxies Using Conditional Luminosity Functions and Application to the Milky Way",
+        "authors": [
+          "Yanrui Zhou",
+          "Jiaxin Han",
+          "Wenting Wang"
+        ],
+        "summary": "We present a hierarchical Bayesian framework for inferring the mass of individual dark matter halos directly from the luminosity distribution of their member galaxies. The approach relies on the conditional luminosity fu…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T13:43:30Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T13:43:30Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22269",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22524",
+        "title": "A hot-dust clock reveals host-galaxy evolution driven by quasar feedback",
+        "authors": [
+          "Liang Wu",
+          "Jun-Xian Wang",
+          "Jia-Lai Kang"
+        ],
+        "summary": "Quasar feedback is widely invoked to regulate galaxy evolution, yet its causal role in driving quasar-host evolution has remained difficult to establish observationally. Here we introduce a hot-dust clock that orders uno…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T15:40:47Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T15:40:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22524",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22560",
+        "title": "Optical IFU spectroscopy of the galaxy NGC 5408: Another case study for the nebular He\\,{\\sc ii}$λ$4686 problem",
+        "authors": [
+          "Andrés Gúrpide",
+          "Roberto Soria",
+          "Daniel Schaerer"
+        ],
+        "summary": "(Abridged) The presence of high-excitation nebular lines such as He {\\sc ii}$λ$4686 or [Ne\\,{\\sc v}] $λ$3426 in the spectra of metal-poor, star-forming galaxies (SFGs) indicates high-energy sources still play an importan…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T15:54:20Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T15:54:20Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22560",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22639",
+        "title": "From protoplanetary disks to the elemental diversity of planets I. The imprint of amorphous carbon release on disk compositional evolution",
+        "authors": [
+          "Remo Burn",
+          "Thomas Henning",
+          "Hubert Klahr"
+        ],
+        "summary": "About half of the ISM carbon budget is locked in a refractory phase that is not readily released from solids and may even leave refractory residue upon thermal processing, implying solid carbon at high temperatures in di…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T16:35:50Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T16:35:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22639",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22647",
+        "title": "Barred galaxies in cluster environments: Cluster-centric trends in TNG50 and nearby galaxy clusters",
+        "authors": [
+          "Chandan Watts",
+          "Ewa L. Lokas",
+          "Sudhanshu Barway"
+        ],
+        "summary": "This study investigates the influence of cluster environments on bar evolution using the most massive cluster from the IllustrisTNG TNG50 simulation, together with observations of the nearby galaxy clusters: Coma, Virgo…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T16:38:53Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T16:38:53Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22647",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22684",
+        "title": "Tertiary stars of dormant black hole binaries discovered by Gaia",
+        "authors": [
+          "Ataru Tanikawa",
+          "Takato Tokuno"
+        ],
+        "summary": "The Gaia mission and its follow-up observations have discovered $26$ dormant black holes (BHs) in binary systems, also known as ``Gaia BHs''. Gaia BHs may form via dynamical capture in star clusters and host bound tertia…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T16:56:32Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T16:56:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22684",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22703",
+        "title": "Illuminating the origin of UV-dust spatial offsets in high-redshift galaxies with FIRE",
+        "authors": [
+          "R. Fisher",
+          "R. K. Cochrane",
+          "R. A. A. Bowler"
+        ],
+        "summary": "Spatial offsets between rest-frame UV and dust continuum emission in high-redshift ($z\\gtrsim5$) galaxies are one of the most intriguing results to emerge from high-spatial-resolution, multiwavelength observations. In th…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T17:07:44Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T17:07:44Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22703",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22729",
+        "title": "A Unified Thermodynamic Criterion for Super-Earth and Mini-Neptune Atmospheric Retention",
+        "authors": [
+          "Niraj K. Inamdar"
+        ],
+        "summary": "When a protoplanetary disk disperses, a planet's H/He envelope loses its confining pressure. Whether the envelope is then lost depends on whether the gas is bound, whether enough energy is available to unbind it, and whe…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T17:20:52Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T17:20:52Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22729",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22823",
+        "title": "Starspots reveal spin-orbit alignment in binaries",
+        "authors": [
+          "Sabina Sagynbayeva",
+          "Andrew R. Casey"
+        ],
+        "summary": "The formation and subsequent evolution of a binary system is encoded in part by stellar obliquity: the angle between a star's spin and its companion's orbit. Tides can only realign the closest pairs, which suggests that…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:06:37Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:06:37Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22823",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22829",
+        "title": "Redshift dependence of baryonic feedback from kinematic Sunyaev-Zel'dovich profiles and X-ray gas fractions",
+        "authors": [
+          "Aurel Schneider",
+          "Andrina Nicola",
+          "Jozef Bucko"
+        ],
+        "summary": "Baryonic feedback caused by energy injection from active galactic nuclei is a leading systematic for modern cosmological surveys. While the scale dependence of this effect has been investigated in numerous studies over t…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:09:38Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:09:38Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22829",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22846",
+        "title": "Can we see the end-of-the-world?",
+        "authors": [
+          "Vivian Ford",
+          "Michael Cogliano",
+          "Seth Gratz"
+        ],
+        "summary": "Space may have an end. Boundaries on which space terminates, known as end-of-the-world branes, appear across fundamental physics, from bubbles of nothing to the Cobordism Conjecture. We ask how close such a boundary must…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:22:46Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:22:46Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22846",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22850",
+        "title": "Quiescent Maximus: A first look at the most massive quiescent galaxies with Roman",
+        "authors": [
+          "William M. Baker",
+          "Francesco Valentino",
+          "Claudia del P. Lagos"
+        ],
+        "summary": "Recent JWST observations have revealed an unexpectedly large population of high-redshift massive quiescent galaxies (MQGs), which appear to challenge our best galaxy formation and evolutionary models. We utilise the extr…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:24:48Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:24:48Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22850",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22868",
+        "title": "Massive Spectator Loops in the Primordial Tensor Spectrum",
+        "authors": [
+          "Hassan Firouzjahi",
+          "Haidar Sheikhahmadi"
+        ],
+        "summary": "We study the one-loop corrections to the primordial gravitational-wave power spectrum induced by a massive spectator field during inflation. Approximating the inflationary background by an exact de Sitter spacetime, we e…",
+        "cat": "hep-th",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:33:40Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:33:40Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22868",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22888",
+        "title": "Breaking Nuisance Degeneracies in the High-Redshift Growth Rate with Three-Tracer Power Spectra",
+        "authors": [
+          "Simthembile Dlamini"
+        ],
+        "summary": "The growth rate of cosmic structure tests gravity on the largest scales, and at $z>2$ more of these scales are still linear. Three very different surveys will map this epoch: MegaMapper with spectroscopic Lyman-break gal…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:44:08Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:44:08Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22888",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "id": "2612.22891",
+        "title": "Stellar Obliquities from Giant Planets to Stellar Companions in the Gaia DR4 Gold Sample",
+        "authors": [
+          "Xian-Yu Wang"
+        ],
+        "summary": "Stellar obliquity encodes information about companion formation and dynamical evolution, but measurements remain scarce at orbital separations of 1-3 au. We address this gap statistically by combining ${\\it Gaia}$ DR4 as…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-14",
+        "publishedAt": "2026-12-14T18:44:39Z",
+        "updated": "2026-12-14",
+        "updatedAt": "2026-12-14T18:44:39Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.22891",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
       {
         "id": "2612.18427",
         "title": "The Spitzer Hot Jupiter Phase Curve Population in the Context of a Large GCM Grid",
@@ -13366,6 +13813,30 @@
     ],
     "news": [
       {
+        "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
+        "summary": "NASA’s Roman Space Telescope has pierced the dusty veil of the Orion Nebula, revealing newborn stars, planet-forming disks, and spectacular stellar jets across…",
+        "source": "ScienceDaily",
+        "date": "2026-12-15",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261212012822.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
+        "title": "One of the biggest assumptions about dark matter may be wrong",
+        "summary": "A physicist has challenged a decades-old assumption about dark matter, revealing that some primordial black hole models are more natural than widely favored par…",
+        "source": "ScienceDaily",
+        "date": "2026-12-15",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261211205701.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-15",
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
+      },
+      {
         "title": "A planet up to twice Earth’s mass may be hiding beyond Neptune",
         "summary": "A hidden planet up to twice Earth’s mass could be lurking in the distant outskirts of our Solar System. Computer simulations suggest that this hypothetical worl…",
         "source": "ScienceDaily",
@@ -13375,7 +13846,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-14",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "NASA’s Roman Telescope captures billions of years of cosmic history in a single snapshot",
@@ -13387,7 +13858,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-14",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "Time itself may have a tiny flaw that no clock can escape",
@@ -13399,7 +13870,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-13",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "NASA’s Roman Space Telescope captures a dazzling sea of 10 million stars",
@@ -13411,7 +13882,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-13",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "Astronomers discover a record-breaking pair of supermassive black holes",
@@ -13435,7 +13906,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-12",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "NASA’s Roman Telescope captures 2 million stars in a breathtaking billion-pixel image",
@@ -13447,7 +13918,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-12",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "Venus’ scorching surface may be hiding evidence of a lost watery world",
@@ -13963,7 +14434,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-07",
-        "fetchedAt": "2026-12-14T20:18:18.815Z"
+        "fetchedAt": "2026-12-15T20:03:49.947Z"
       },
       {
         "title": "NASA pushes Mars helicopter blades beyond the speed of sound",
@@ -14036,42 +14507,6 @@
         ],
         "firstSeen": "2026-11-16",
         "fetchedAt": "2026-11-21T11:58:15.110Z"
-      },
-      {
-        "title": "Uranus and Neptune’s bizarre magnetic fields may finally be explained",
-        "summary": "The strange, wildly tilted magnetic fields of Uranus and Neptune have puzzled scientists since NASA's Voyager 2 spacecraft explored the planets in the 1980s. Ne…",
-        "source": "ScienceDaily",
-        "date": "2026-11-15",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261114202204.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-16",
-        "fetchedAt": "2026-11-20T12:24:40.089Z"
-      },
-      {
-        "title": "Astronomers discover a dead star spinning every 8 minutes and sending mysterious radio pulses",
-        "summary": "Scientists have discovered a strange stellar pair more than 5,000 light-years away, where a dead star spinning every eight minutes produces mysterious radio pul…",
-        "source": "ScienceDaily",
-        "date": "2026-11-15",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261114202136.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-16",
-        "fetchedAt": "2026-11-20T12:24:40.089Z"
-      },
-      {
-        "title": "Euclid discovers ancient cosmic beacons from the dawn of time, shining like a trillion suns",
-        "summary": "ESA’s Euclid space telescope has discovered 31 ancient quasars, including two record-breaking objects that shone with the brightness of a trillion Suns when the…",
-        "source": "ScienceDaily",
-        "date": "2026-11-15",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261112230504.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-15",
-        "fetchedAt": "2026-11-18T12:32:58.960Z"
       }
     ],
     "community": [
@@ -14125,13 +14560,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-15T20:03:30.861Z",
-      "lastSuccessAt": "2026-12-14T20:18:18.815Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-15T20:03:49.947Z",
+      "lastSuccessAt": "2026-12-15T20:03:49.947Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 588,
-      "totalNews": 59,
+      "newNews": 5,
+      "totalPapers": 608,
+      "totalNews": 58,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -14146,9 +14581,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
