@@ -565,7 +565,8 @@
         if (isEarth) {
           var ndh = dx * hx2 + dy * hy2 + nz * hz2;
           if (ndh > 0 && tb > tr + 6 && sh > 0.2) {
-            var spec = Math.pow(ndh, 48) * 0.5 * 255;
+            /* 指数收紧、峰值压低：2K 贴图下原来的宽高光会糊成一团白斑 */
+            var spec = Math.pow(ndh, 140) * 0.22 * 255;
             sr += spec; sg2 += spec; sb += spec;
           }
         }
@@ -621,16 +622,22 @@
     }
   }
 
-  /* 大气辉光 */
+  /* 大气辉光：只画球盘外的一圈
+   * 径向渐变在起始半径以内会被夹成首档颜色，整盘填充等于给海洋与大陆
+   * 统一加了一层灰蓝（地球特写时尤其明显，真实贴图会被洗白）。 */
   function drawAtmosphere(g, b, cx, cy, R) {
     if (!b.atmosphere) return;
-    var grd = g.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.28);
+    var inner = clamp(b.atmosphere.inner || 0.96, 0.86, 1.02);
+    var grd = g.createRadialGradient(cx, cy, R * inner, cx, cy, R * 1.26);
     grd.addColorStop(0, b.atmosphere.color);
     grd.addColorStop(0.35, b.atmosphere.color.replace(/[\d.]+\)$/, (0.18 * b.atmosphere.strength).toFixed(3) + ')'));
     grd.addColorStop(1, 'rgba(0,0,0,0)');
     g.save();
     g.globalCompositeOperation = 'lighter';
-    g.beginPath(); g.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
+    /* 反向内圈挖空球盘：非零环绕规则下双弧合成一个环带 */
+    g.beginPath();
+    g.arc(cx, cy, R * 1.26, 0, Math.PI * 2);
+    g.arc(cx, cy, R * inner, 0, Math.PI * 2, true);
     g.fillStyle = grd; g.fill();
     g.restore();
   }
@@ -775,12 +782,32 @@
     lastT = t;
     var jd = st.simJD;
 
+    /* 近景与特写必须跟着被选天体走：注视点是切换那一刻的快照，
+     * 时间一推进天体就飘出画面（特写里几百毫秒后只剩空天区）。 */
+    if (st.level !== 'system' && st.selected) {
+      var followed = S.byKey[st.selected];
+      if (followed && followed.kind !== 'star') {
+        var fp = currentPos(followed);
+        cam.gx = fp.x; cam.gy = fp.y; cam.gz = fp.z;
+        /* 注视点和相机一起贴住：只改目标、让相机缓动追，跟随时会永远差一截，
+         * 特写下这点差距就是几十个视野宽度。 */
+        cam.x = fp.x; cam.y = fp.y; cam.z = fp.z;
+      }
+    }
+
     /* 相机平滑：目标点与距离都做插值，避免层级切换时跳变 */
     var ease = st.dragging ? 0.5 : 0.16;
     cam.x += (cam.gx - cam.x) * ease;
     cam.y += (cam.gy - cam.y) * ease;
     cam.z += (cam.gz - cam.z) * ease;
-    cam.dist += (cam.gdist - cam.dist) * (st.dragging ? 0.5 : 0.16);
+    /* 跨量级时直接切到位：从全系（62 AU）按帧插值到特写（1e-4 AU）要 4 秒，
+     * 这段路上画面里只有空天区，看起来就像「特写对错了地方」。 */
+    if (cam.gdist > 0 && cam.dist > 0 && Math.abs(Math.log(cam.gdist / cam.dist)) > Math.log(3.5)) {
+      cam.dist = cam.gdist;
+      cam.x = cam.gx; cam.y = cam.gy; cam.z = cam.gz;
+    } else {
+      cam.dist += (cam.gdist - cam.dist) * (st.dragging ? 0.5 : 0.16);
+    }
     var basis = camBasis();
 
     /* 收集可见天体 */
@@ -964,7 +991,10 @@
         grd.addColorStop(0, 'rgba(232,200,148,0.22)');
         grd.addColorStop(1, 'rgba(232,200,148,0)');
         g.save(); g.globalCompositeOperation = 'lighter';
-        g.beginPath(); g.arc(cx, cy, R * 2.6, 0, Math.PI * 2);
+        /* 只画球盘外：整盘填充会把选中天体的贴图再洗上一层暖色 */
+        g.beginPath();
+        g.arc(cx, cy, R * 2.6, 0, Math.PI * 2);
+        g.arc(cx, cy, R * 0.96, 0, Math.PI * 2, true);
         g.fillStyle = grd; g.fill();
         g.restore();
         g.beginPath(); g.arc(cx, cy, R + 3.2, 0, Math.PI * 2);
@@ -1147,6 +1177,12 @@
       cam.gdist = dispRadius(b) * 5;
       cam.pitch = 0.16;
     }
+    /* 近景与特写把相机摆到向阳侧：原来沿用全系视图的方位角，
+     * 常常正对天体的夜半球，特写下就是一片近黑的球。
+     * 偏开 0.5 rad，留一条终结线在临边，不至于拍成没有立体感的正面平光。 */
+    if (level !== 'system' && b.kind !== 'star') {
+      cam.yaw = Math.atan2(-p.y, -p.x) + 0.5;
+    }
     st.dirty = true;
     emit('change');
   }
@@ -1323,8 +1359,14 @@
     setLayout: setLayout, zoom: zoom, sizeCanvas: sizeCanvas, info: info,
     levelBoost: LEVEL_BOOST,
     state: st,
-    /* 只读诊断：相机距离与目标距离，供测试确认缩放是否生效 */
-    camera: function () { return { dist: cam.dist, target: cam.gdist, fov: cam.fov }; },
+    /* 只读诊断：相机距离、目标与当前注视点，供测试确认缩放是否生效 */
+    camera: function () {
+      return {
+        dist: cam.dist, target: cam.gdist, fov: cam.fov,
+        x: cam.x, y: cam.y, z: cam.z,
+        gx: cam.gx, gy: cam.gy, gz: cam.gz
+      };
+    },
     /* 真实行星贴图解码完成后调用：作废已烘焙的纹理与精灵缓存 */
     refreshTextures: function () {
       st.textures = {};
