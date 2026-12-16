@@ -1,0 +1,8 @@
+{
+  "name": "astrum",
+  "private": true,
+  "description": "ASTRUM · 天文多智能体工作台（零运行时依赖静态站点）",
+  "scripts": {
+    "check:types": "node tools/check-types.js"
+  }
+}

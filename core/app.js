@@ -44,6 +44,9 @@
   var KEY = window.Profile ? Profile.ns(SM.KEYS.settingsBase) : SM.KEYS.settingsBase;
   /* 诊断信息只在 ?debug=1 时出现：普通用户不该看到错误栈与耗时 */
   var DEBUG = /[?&]debug=1\b/.test(location.search);
+  /* 简明模式：只展示 verdict + analysis 两个章节（?simple=1 开启） */
+  var SIMPLE = /[?&]simple=1\b/.test(location.search);
+  if (DEBUG && window.AstroPerfLogger && window.AstroPerfLogger.enable) window.AstroPerfLogger.enable();
   /* 运行时自检的最近一次证据源体检结果（仅内存，不持久化） */
   var LAST_DIAG = null;
 
@@ -1444,24 +1447,30 @@
    * 本函数只把 app.js 的界面能力显式注入为 ctx，不再承载各章节的 DOM 细节；
    * 新增章节通过 AstroAnswerSections.register(kind, fn) 接入，无需扩展这里。 */
   function sectionNode(s) {
-    var ctx = {
-      el: el, esc: esc, tn: tn, L: L, T: T, pad: pad,
-      statusLabel: statusLabel, quoteBlock: quoteBlock, stopReasonLabel: stopReasonLabel,
-      sourceTypeLabel: SOURCE_TYPE_LABEL,
-      mode: CURRENT_MODE, tier: CURRENT_TIER,
-      copyText: copyText, ask: ask, openViewerAt: openViewerAt, $: $,
-      openUrl: function (u) { window.open(u, '_blank', 'noopener'); },
-      contentI18n: window.AstroContentI18n,
-      knowledgeSources: window.AstroKnowledgeSources,
-      doc: document
-    };
-    if (window.AstroAnswerSections && typeof window.AstroAnswerSections.render === 'function') {
-      return window.AstroAnswerSections.render(s, ctx);
+    var pl = (window.AstroPerfLogger && window.AstroPerfLogger.isEnabled) ? window.AstroPerfLogger : null;
+    var perfHandle = pl && pl.isEnabled() ? pl.startSection(s && s.kind) : null;
+    try {
+      var ctx = {
+        el: el, esc: esc, tn: tn, L: L, T: T, pad: pad,
+        statusLabel: statusLabel, quoteBlock: quoteBlock, stopReasonLabel: stopReasonLabel,
+        sourceTypeLabel: SOURCE_TYPE_LABEL,
+        mode: CURRENT_MODE, tier: CURRENT_TIER,
+        copyText: copyText, ask: ask, openViewerAt: openViewerAt, $: $,
+        openUrl: function (u) { window.open(u, '_blank', 'noopener'); },
+        contentI18n: window.AstroContentI18n,
+        knowledgeSources: window.AstroKnowledgeSources,
+        doc: document
+      };
+      if (window.AstroAnswerSections && typeof window.AstroAnswerSections.render === 'function') {
+        return window.AstroAnswerSections.render(s, ctx);
+      }
+      /* 模块缺失时保持旧兜底：空容器，不让整条答案崩溃，同时标记可定位。 */
+      var fallback = el('div', 'sec');
+      fallback.setAttribute('data-section-error', 'sections-module-missing');
+      return fallback;
+    } finally {
+      if (perfHandle && pl) pl.endSection(perfHandle);
     }
-    /* 模块缺失时保持旧兜底：空容器，不让整条答案崩溃，同时标记可定位。 */
-    var fallback = el('div', 'sec');
-    fallback.setAttribute('data-section-error', 'sections-module-missing');
-    return fallback;
   }
 
   /* ============================================================
@@ -1469,7 +1478,8 @@
      只处理以事实为主的本地答案；含结构化章节（rank/observe/visual…）
      或走检索的答案仍交给原渲染，避免把列表硬编成散文。
      ============================================================ */
-  function renderNarrative(ans) {
+  function renderNarrative(ans, opts) {
+    if (opts && opts.simple) return null;
     if (!ans.meta || ans.meta.tier === 'unknown' || ans.meta.tier === 'chat') return null;
     if (ans.intent === 'smalltalk') return null;
 
@@ -1968,6 +1978,10 @@
 
   function renderAnswer(ans, extra) {
     extra = extra || {};
+    var originalAns = ans;
+    var perfOn = !!(DEBUG && window.AstroPerfLogger && window.AstroPerfLogger.isEnabled &&
+      window.AstroPerfLogger.isEnabled());
+    if (perfOn) window.AstroPerfLogger.startRender();
     /* 反馈关联用的稳定标识：首渲染生成，随 ans 持久化；恢复历史时复用。
      * Task ID 也写进 meta，刷新后仍能把「回答」对应回原任务。 */
     ans.meta = ans.meta || {};
@@ -2002,12 +2016,19 @@
         } catch (e) { /* 非关键展示信息 */ }
       }
     });
+    if (SIMPLE) {
+      var simpleKinds = { verdict: 1, analysis: 1 };
+      ans = Object.assign({}, ans, {
+        sections: (ans.sections || []).filter(function (s) { return s && simpleKinds[s.kind]; })
+      });
+    }
     var msg = el('div', 'msg bot');
     var card = el('div', 'answer answer-doc');
-    rememberTurn(ans);
+    rememberTurn(originalAns);
     CURRENT_MODE = (ans.meta.quality && ans.meta.quality.mode) ||
       (window.AstroAnswerComposer ? window.AstroAnswerComposer.modeFor(ans, { question: ans.query }) : 'A');
     if (ans.query) card.appendChild(el('h2', 'answer-question', ans.query));
+    if (SIMPLE) card.appendChild(el('div', 'simple-flag', esc(L('简明模式'))));
     var hiddenHead = answerHead(ans, extra);
     hiddenHead.classList.add('ans-sr-head');
     card.appendChild(hiddenHead);
@@ -2017,7 +2038,7 @@
     var pending = [];
     var consumed = {};
     /* 叙述层：能合成一段话的就合成，读者看到的是「一个回答」而不是一叠卡片 */
-    var narr = renderNarrative(ans);
+    var narr = renderNarrative(ans, { simple: SIMPLE });
     if (narr) {
       main.appendChild(narr.el);
       narr.consumed.forEach(function (i) { consumed[i] = 1; });
@@ -2059,7 +2080,7 @@
       var vstrip = renderVerifyStrip(verifyList);
       if (vstrip) card.appendChild(vstrip);
     }
-    if (ans.research && window.AstroResearchUI) {
+    if (!SIMPLE && ans.research && window.AstroResearchUI) {
       try {
         var rp = window.AstroResearchUI.render(ans.research);
         if (rp) card.appendChild(rp);
@@ -2200,28 +2221,38 @@
         }
       } catch (e) { console.warn('viz failed', e); }
     });
-    try { recordSkill(ans); } catch (e) { console.warn('skill record failed', e); }
+    try { recordSkill(originalAns); } catch (e) { console.warn('skill record failed', e); }
     /* 持久化：恢复历史时不重复落库、不自动滚动、不播动画 */
     var isRestore = !!(extra && extra.restore);
     if (isRestore) {
       msg.classList.add('restored');
     } else if (window.Thread) {
       try {
-        var pB = window.Thread.appendBot(ans);
+        var pB = window.Thread.appendBot(originalAns);
         if (pB && pB.catch) pB.catch(onSaveFail);
       } catch (e) { onSaveFail(e); }
     }
     if (!isRestore) {
-      LAST_ANSWER = ans;
+      LAST_ANSWER = originalAns;
       LAST_STATE = extra.state || null;
       LAST_CARD = card;
       /* 主动反馈：只对当前这一轮、当前这个 Task ID 生效；去重与忽略在 feedback.js。 */
-      maybeOfferFeedback(ans, extra, card, msg);
+      maybeOfferFeedback(originalAns, extra, card, msg);
     }
     if (!isRestore) renderThreadList();
     if (!isRestore && state.settings.autoScroll) {
       var sc = $('#scroll');
       sc.scrollTo({ top: Math.max(0, msg.offsetTop - 12), behavior: 'smooth' });
+    }
+    if (perfOn && window.AstroPerfLogger) {
+      window.AstroPerfLogger.endRender();
+      try {
+        var perfBar = el('div', 'perf-bar');
+        perfBar.innerHTML = window.AstroPerfLogger.getMetricsHTML() + window.AstroPerfLogger.getFlameChartHTML();
+        card.appendChild(perfBar);
+        var perfCv = perfBar.querySelector('.perf-chart canvas');
+        if (perfCv && window.AstroPerfLogger.paintFlameChart) window.AstroPerfLogger.paintFlameChart(perfCv);
+      } catch (e) { /* 调试面板失败不影响答案 */ }
     }
   }
 
@@ -7838,9 +7869,72 @@
     }).catch(function () { /* 网络/限流：保留本地 sync 状态 */ });
   }
 
+  /* 长列表渐进渲染：首屏只插入前 pageSize 条，剩余由滚动哨兵或按钮按批追加。
+   * 老浏览器没有 IntersectionObserver 时退化为一次性渲染全部条目。 */
+  var FR_OBSERVERS = [];
+  function renderLazyList(container, items, makeNode, opts) {
+    opts = opts || {};
+    var pageSize = opts.pageSize || 20;
+    var all = items || [];
+    var hasIO = typeof window.IntersectionObserver === 'function';
+    if (!hasIO || all.length <= pageSize) {
+      all.forEach(function (it, i) { container.appendChild(makeNode(it, i)); });
+      return container;
+    }
+    var shown = 0, more = null, sentinel = null, observer = null;
+    function appendChunk() {
+      var end = Math.min(all.length, shown + pageSize);
+      var frag = document.createDocumentFragment();
+      for (; shown < end; shown++) frag.appendChild(makeNode(all[shown], shown));
+      container.appendChild(frag);
+    }
+    function updateButton() {
+      if (more) more.textContent = T('显示更多（剩余 {0} 条）', all.length - shown);
+    }
+    function cleanup() {
+      if (observer) {
+        try { observer.disconnect(); } catch (e) { /* ignore */ }
+        var idx = FR_OBSERVERS.indexOf(observer);
+        if (idx >= 0) FR_OBSERVERS.splice(idx, 1);
+        observer = null;
+      }
+      if (more && more.parentNode) more.parentNode.removeChild(more);
+      if (sentinel && sentinel.parentNode) sentinel.parentNode.removeChild(sentinel);
+      more = null;
+      sentinel = null;
+    }
+    function loadMore() {
+      appendChunk();
+      if (shown >= all.length) { cleanup(); return; }
+      updateButton();
+      if (observer && sentinel) {
+        try { observer.unobserve(sentinel); observer.observe(sentinel); } catch (e) { /* ignore */ }
+      }
+    }
+    appendChunk();
+    if (shown >= all.length) return container;
+    more = el('button', 'fr-tab fr-more-list', T('显示更多（剩余 {0} 条）', all.length - shown));
+    more.type = 'button';
+    more.addEventListener('click', loadMore);
+    container.appendChild(more);
+    sentinel = el('div', 'fr-sentinel');
+    sentinel.style.height = '1px';
+    container.appendChild(sentinel);
+    try {
+      observer = new window.IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en && en.isIntersecting) loadMore(); });
+      }, { root: null, rootMargin: '200px' });
+      FR_OBSERVERS.push(observer);
+      observer.observe(sentinel);
+    } catch (e) { observer = null; }
+    return container;
+  }
+
   function renderFrontier() {
     var body = $('#frontierBody');
     if (!body) return;
+    FR_OBSERVERS.forEach(function (o) { try { o.disconnect(); } catch (e) { /* ignore */ } });
+    FR_OBSERVERS = [];
     body.innerHTML = '';
 
     var d = frontierData();
@@ -7871,7 +7965,7 @@
       body.appendChild(el('div', 'fr-h', L('预印本') + ' · arXiv（' + papers.length +
         (papers.length !== papersAll.length ? ' / ' + papersAll.length : '') + '）'));
       var pl = el('div', 'fr-list');
-      papers.forEach(function (p) { pl.appendChild(frPaper(p)); });
+      renderLazyList(pl, papers, frPaper, { pageSize: 20 });
       body.appendChild(pl);
     } else if (papersAll.length) {
       var last = d.sync && d.sync.lastSuccessAt ? String(d.sync.lastSuccessAt).slice(0, 10) : (d.updated || '—');
@@ -7940,15 +8034,21 @@
   (function bindThreadFilter() {
     var inp = document.getElementById('thFilter');
     if (!inp) return;
-    inp.addEventListener('input', function () {
+    function runFilter() {
       threadQuery = inp.value;
       renderThreadList();
-    });
+    }
+    /* 输入防抖：连续键入只在停顿 300ms 后触发一次列表过滤 */
+    var debouncedFilter = (window.AstroSourceSearch && typeof window.AstroSourceSearch.debounce === 'function')
+      ? window.AstroSourceSearch.debounce(runFilter, 300)
+      : runFilter;
+    inp.addEventListener('input', function () { debouncedFilter(); });
     /* Esc 清空而不是冒泡到「关闭所有浮层」：用户在输入框里按 Esc，期望是清空 */
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && inp.value) {
         e.stopPropagation();
         inp.value = '';
+        if (debouncedFilter.cancel) debouncedFilter.cancel();
         threadQuery = '';
         renderThreadList();
       }
@@ -8372,6 +8472,12 @@
       if (i > 0) params[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
       else params[kv] = true;
     });
+    /* 也支持 ?question=... / ?q=...（便于 ?simple=1&question=... 直达） */
+    try {
+      var sp = new URLSearchParams(location.search);
+      var sq = sp.get('question') || sp.get('q');
+      if (sq && !params.q) params.q = sq;
+    } catch (e) { /* 旧浏览器忽略 */ }
     if (params.q) setTimeout(function () { ask(params.q); }, 240);
     if (params.settings) setTimeout(function () {
       if (params.provider) modelProvider = params.provider;

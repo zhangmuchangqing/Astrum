@@ -213,19 +213,36 @@
     return gwrap;
   }
 
+  /* 置信度徽章：模块缺失时显示 "?" 占位。 */
+  function confidenceBadgeNode(s, c) {
+    var B = root.AstroConfidenceBadge;
+    if (B && typeof B.render === 'function') {
+      try { var b = B.render(s, c); if (b) return b; } catch (e) { /* 回退占位 */ }
+    }
+    var fb = c.el('span', 'ev-badge ev-status ev-unknown', '?');
+    fb.title = '置信度未知';
+    if (typeof fb.setAttribute === 'function') fb.setAttribute('aria-label', '置信度未知');
+    return fb;
+  }
+
   function renderReview(s, c) {
     var wrap = c.el('div', 'sec');
     var st = reviewStatus(s);
-    wrap.innerHTML = '<details class="review-fold"><summary>' +
-      c.esc(c.tn(s.title || '评审结论')) +
-      '<span class="st ' + st.cls + '">' + st.text + '</span></summary></details>';
-    var rvd = wrap.querySelector('.review-fold');
+    var fold = c.el('details', 'review-fold');
+    var sum = c.el('summary', '');
+    sum.appendChild(c.el('span', 'review-title', c.esc(c.tn(s.title || '评审结论'))));
+    sum.appendChild(c.el('span', 'st ' + st.cls, c.esc(st.text)));
+    /* verdict / review 结论旁显示可信度徽章（证据状态来自 evidenceStatus 或 evidenceGate） */
+    var badge = confidenceBadgeNode(s, c);
+    if (badge) sum.appendChild(badge);
+    fold.appendChild(sum);
     var rv = c.el('div', 'review');
     (s.checks || []).forEach(function (ck) { rv.appendChild(reviewCheckRow(ck, c)); });
-    rvd.appendChild(rv);
+    fold.appendChild(rv);
     var eg = s.evidenceGate || null;
-    if (eg) rvd.appendChild(reviewGateBlock(s, eg, c));
-    if (s.note) rvd.appendChild(c.el('div', 'sec-note', c.esc(c.tn(s.note))));
+    if (eg) fold.appendChild(reviewGateBlock(s, eg, c));
+    if (s.note) fold.appendChild(c.el('div', 'sec-note', c.esc(c.tn(s.note))));
+    wrap.appendChild(fold);
     return wrap;
   }
 
