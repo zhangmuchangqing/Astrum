@@ -306,9 +306,14 @@ async function realCalls(local) {
       ' usage=' + JSON.stringify(report.real.usage));
     process.exitCode = failed.length ? 1 : 0;
   }
-  var out = path.join(ROOT, 'tools', 'fixtures', 'v1-9-provider-results.json');
-  fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n', 'utf8');
-  console.log('JSON ' + out);
+  if (KEY) {
+    var out = path.join(ROOT, 'tools', 'fixtures', 'v1-9-provider-results.json');
+    fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n', 'utf8');
+    console.log('JSON ' + out);
+  } else {
+    /* 未配置 Key 时不覆盖已入库的真实 Provider 记录，避免每次运行都脏化工作区 */
+    console.log('JSON skipped (BLOCKED_API_KEY)：保留已入库的 Provider 记录');
+  }
 })().catch(function (e) {
   console.error('FATAL', e && e.stack || e);
   process.exit(1);
