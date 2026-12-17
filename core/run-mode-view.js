@@ -35,7 +35,9 @@
       knowledge: true,
       online: {
         configured: type === 'web',
-        available: type === 'web' && !offline
+        /* navigator.onLine 只表达浏览器上报的在线/离线；不代表 Provider 可访问 */
+        browserOnline: !offline,
+        providerVerified: false
       },
       model: {
         configured: modelConfigured,
@@ -76,8 +78,12 @@
       knowledge: true,
       online: {
         planned: online,
-        available: !c.offline,
-        reason: online ? (c.offline ? '网络离线，联网检索可能失败' : '') : '本次问题不需要外部检索'
+        browserOnline: !c.offline,
+        providerVerified: false,
+        reason: online
+          ? (c.offline ? '浏览器报告离线；联网检索将尝试，但可能失败'
+            : '浏览器报告在线；Provider 可访问性与检索结果以实际请求为准')
+          : '本次问题不需要外部检索'
       },
       model: {
         planned: model,
@@ -193,13 +199,37 @@
           : le.responseStatus === 'aborted' ? 'cancelled' : 'failed';
     }
     var executedAgents = (exec && Array.isArray(exec.executedAgents)) ? exec.executedAgents : [];
-    var planner = { recorded: false, source: null };
+    var planner = {
+      listed: false, recorded: false, source: null,
+      configured: null, attempted: null, fallback: false,
+      replannedTemplate: false, reason: null
+    };
     if (exec && exec.planner) {
-      planner.recorded = true;
-      planner.source = exec.planner.source === 'llm' ? 'llm' : 'template';
+      planner.listed = true;
+      var p = exec.planner;
+      /* 只有明确记录来源的答案才可断言；旧答案缺少 source 时保持“未记录” */
+      if (p.source === 'llm' || p.source === 'template') {
+        planner.recorded = true;
+        planner.source = p.source;
+      }
+      if (typeof p.llmConfigured === 'boolean') planner.configured = p.llmConfigured;
+      if (typeof p.llmAttempted === 'boolean') planner.attempted = p.llmAttempted;
+      planner.fallback = p.llmFallback === true;
+      planner.replannedTemplate = p.replannedTemplate === true;
+      planner.reason = p.llmReason || null;
     }
     var req = meta.attachmentsRequest || null;
-    var attSent = { recorded: !!req, status: req && req.status ? req.status : 'not-recorded', names: [] };
+    var rawAttStatus = req && req.status ? req.status : 'not-recorded';
+    var attStatus = rawAttStatus === 'sent' ? 'returned' : rawAttStatus;
+    var attSent = {
+      recorded: !!req, status: attStatus, rawStatus: rawAttStatus, names: [],
+      payloadIncluded: !!(req && (req.payloadIncluded === true ||
+        (rawAttStatus && rawAttStatus !== 'not-recorded'))),
+      requestAttempted: !!(req && (req.requestAttempted === true ||
+        ['attempted', 'returned', 'failed', 'aborted', 'sent'].indexOf(rawAttStatus) >= 0)),
+      responseReceived: !!(req && (req.responseReceived === true ||
+        rawAttStatus === 'returned' || rawAttStatus === 'sent'))
+    };
     if (req) {
       attSent.names = (req.texts || []).concat(req.images || []);
     }
@@ -223,11 +253,46 @@
     };
   }
 
+  /* T2：附件请求生命周期只记录证据到达的阶段，不推断模型已采用内容 */
+  function attachmentRequestRecord(payload) {
+    payload = payload || {};
+    var texts = (payload.attachments || []).map(function (x) { return x && x.name ? x.name : ''; }).filter(Boolean);
+    var images = (payload.images || []).map(function (x) { return x && x.name ? x.name : ''; }).filter(Boolean);
+    if (!texts.length && !images.length) return null;
+    return {
+      texts: texts, images: images, status: 'included',
+      payloadIncluded: true, requestAttempted: false, responseReceived: false,
+      at: new Date().toISOString()
+    };
+  }
+  function markAttachmentAttempted(rec) {
+    if (!rec) return rec;
+    rec.status = 'attempted';
+    rec.payloadIncluded = true;
+    rec.requestAttempted = true;
+    rec.responseReceived = false;
+    rec.attemptedAt = new Date().toISOString();
+    return rec;
+  }
+  function markAttachmentOutcome(rec, m) {
+    if (!rec) return rec;
+    var aborted = !!(m && (m.aborted || m.code === 'cancelled'));
+    var ok = !!(m && m.ok === true);
+    if (aborted) rec.status = 'aborted';
+    else if (ok) { rec.status = 'returned'; rec.responseReceived = true; }
+    else rec.status = 'failed';
+    rec.completedAt = new Date().toISOString();
+    return rec;
+  }
+
   root.AstroRunModeView = {
     configured: configured,
     planned: planned,
     attachmentView: attachmentView,
     actual: actual,
+    attachmentRequestRecord: attachmentRequestRecord,
+    markAttachmentAttempted: markAttachmentAttempted,
+    markAttachmentOutcome: markAttachmentOutcome,
     ATT_STATUS_LABEL: ATT_STATUS_LABEL
   };
 })(typeof window !== 'undefined' ? window : globalThis);

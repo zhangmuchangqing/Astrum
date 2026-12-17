@@ -145,11 +145,15 @@
     return window.ASTRUM_AGENT_RUNTIME;
   }
   applyRuntime();
-  /* 仅 UI 层的请求代次防护：新提问/旧响应/跨 Profile 隔离，不替代 TaskState。 */
+  /* 仅 UI 层的请求代次防护：新提问/旧响应/跨 Profile/跨 Project 隔离，不替代 TaskState。 */
+  function runScopeKey() {
+    var pid = (window.Profile && typeof window.Profile.currentId === 'function') ? window.Profile.currentId() : '';
+    var prj = (window.AstroProjectUI && typeof window.AstroProjectUI.current === 'function')
+      ? window.AstroProjectUI.current() : '';
+    return String(pid || '') + '\u0001' + String(prj || '');
+  }
   var RUN_GUARD = window.AstroRunGuard
-    ? window.AstroRunGuard.create(function () {
-      return (window.Profile && typeof window.Profile.currentId === 'function') ? window.Profile.currentId() : '';
-    })
+    ? window.AstroRunGuard.create(runScopeKey)
     : null;
 
   function mergeCfg(saved) {
@@ -1046,7 +1050,8 @@
         var p = window.AstroRunModeView.planned(Object.assign({}, base, planInfo));
         var parts = [L('本地计算'), L('知识库')];
         parts.push(L('外部检索') + '：' + (p.online.planned
-          ? (p.online.available ? L('将尝试') : L('将尝试（当前离线）')) : L('不调用')));
+          ? L('将尝试') + '（' + (p.online.browserOnline ? L('浏览器报告在线') : L('浏览器报告离线')) + '）'
+          : L('不调用')));
         parts.push(L('模型表述') + '：' + (p.model.planned ? L('将调用') : L('不调用')));
         parts.push(L('Agent') + '：' + (p.agent.planned ? L('将尝试')
           : (p.agent.configured ? L('已开启，本次不使用') : L('未开启'))));
@@ -1055,12 +1060,13 @@
         parts.push(p.cancelable ? L('可取消') : L('不可中途取消'));
         line.textContent = L('本次计划') + '：' + parts.join(' · ');
         line.setAttribute('data-mode-state', 'planned');
-        line.title = p.fallbackNote || '';
+        line.title = (p.fallbackNote || '') + ' ' +
+          L('浏览器在线状态不代表 Provider 可访问或检索成功；规划、请求与来源结果分别记录');
       } else {
         var c = window.AstroRunModeView.configured(base);
         var cp = [L('本地计算') + L('可用'), L('知识库') + L('可用')];
         cp.push(L('联网检索') + '：' + (!c.online.configured ? L('未选择')
-          : c.online.available ? L('已选择') : L('已选择，当前离线')));
+          : L('已选择') + '（' + (c.online.browserOnline ? L('浏览器报告在线') : L('浏览器报告离线')) + '）'));
         cp.push(L('模型表述') + '：' + (!c.model.configured ? L('未选择')
           : c.model.available ? c.model.name : c.model.name + '（' + L('缺密钥或未就绪') + '）'));
         cp.push(L('Agent') + '：' + (!c.agent.configured ? L('未开启')
@@ -2054,14 +2060,37 @@
     if (a.agent.used) bits.push(T('Agent 实际执行 {0} 个', a.agent.agents.length));
     else if (a.agent.runtimeEnabled) bits.push(L('Agent 已开启但本次未实际执行'));
     else bits.push(L('Agent 未使用'));
-    if (a.planner.recorded) bits.push(a.planner.source === 'llm' ? L('规划：LLM 生成') : L('规划：模板'));
+    if (a.planner.listed) {
+      if (a.planner.recorded) {
+        if (a.planner.source === 'llm') {
+          bits.push(L('规划：LLM 生成') + (a.planner.replannedTemplate ? '（' + L('后续模板重规划') + '）' : ''));
+        } else {
+          var suffix = a.planner.fallback ? L('（LLM 失败/非法后回退）')
+            : (a.planner.configured === true && a.planner.attempted === false ? L('（LLM 已开启但未执行）') : '');
+          bits.push(L('规划：模板') + suffix);
+        }
+      } else {
+        bits.push(L('规划：来源未记录'));
+      }
+    }
     if (a.fallback) bits.push(L('失败后保留本地结果/证据链结论'));
     if (a.attachments.recorded) {
       var n = a.attachments.names.length;
-      if (a.attachments.status === 'sent') bits.push(T('模型请求已提交附件 {0} 个', n));
-      else if (a.attachments.status === 'aborted') bits.push(T('模型请求已取消，附件曾随请求提交 {0} 个', n));
-      else if (a.attachments.status === 'failed') bits.push(T('模型请求失败，附件曾随请求提交 {0} 个', n));
-      else bits.push(T('模型请求进行中，附件 {0} 个', n));
+      if (a.attachments.status === 'returned') {
+        bits.push(T('模型请求成功返回，附件 {0} 个随请求提交（未单独验证模型是否采用）', n));
+      } else if (a.attachments.status === 'attempted') {
+        bits.push(T('已发起模型请求，附件 {0} 个随请求提交（等待响应）', n));
+      } else if (a.attachments.status === 'included') {
+        bits.push(T('附件已加入模型请求内容 {0} 个（尚未发出）', n));
+      } else if (a.attachments.status === 'aborted') {
+        bits.push(T('模型请求已取消，附件 {0} 个曾随请求提交', n));
+      } else if (a.attachments.status === 'failed') {
+        bits.push(T('模型请求失败，附件 {0} 个曾随请求提交（未成功返回）', n));
+      } else {
+        bits.push(T('附件请求状态：{0}', a.attachments.status));
+      }
+    } else {
+      bits.push(L('附件请求：未记录（不能推断未发送）'));
     }
     var node = el('div', 'run-actual');
     node.setAttribute('data-state', a.fallback ? 'fallback' : 'ok');
@@ -2917,6 +2946,7 @@
     var firstAt = null;
     var usage = null;
     var settled = false;
+    var stopRequested = false;
     var removedThink = false;
     var ext = opts.signal || null;
     var myRun = RUN_GUARD ? RUN_GUARD.current() : null;
@@ -2942,6 +2972,7 @@
     }
     card.stop.addEventListener('click', function () {
       if (settled) return;
+      stopRequested = true;
       card.stop.disabled = true;
       card.setStatus(L('正在停止…'), 'stopping');
       try { ac.abort(); } catch (e) { /* 忽略 */ }
@@ -2954,11 +2985,13 @@
       dropThink();
       card.flush();
       card.remove();
-      if (stale()) return Promise.resolve(m);
-      if (ans && ans.meta && ans.meta.attachmentsRequest) {
-        ans.meta.attachmentsRequest.status = (m && m.aborted) ? 'aborted'
-          : (m && m.ok) ? 'sent' : 'failed';
+      /* 请求结果记录属于数据事实：即使代次已旧也更新旧答案自己的记录，
+       * 但只有当前代次才继续更新 DOM / busy / onFinish。 */
+      if (ans && ans.meta && ans.meta.attachmentsRequest && window.AstroRunModeView &&
+        typeof window.AstroRunModeView.markAttachmentOutcome === 'function') {
+        window.AstroRunModeView.markAttachmentOutcome(ans.meta.attachmentsRequest, m);
       }
+      if (stale()) return Promise.resolve(m);
       busy(false);
       var p = Promise.resolve();
       if (opts.onFinish) {
@@ -3015,16 +3048,18 @@
       return msg;
     }
 
-    if (ans && ans.meta && ((payload.attachments && payload.attachments.length) || (payload.images && payload.images.length))) {
-      ans.meta.attachmentsRequest = {
-        texts: (payload.attachments || []).map(function (x) { return x.name; }),
-        images: (payload.images || []).map(function (x) { return x.name; }),
-        status: 'sending', at: new Date().toISOString()
-      };
+    if (ans && ans.meta && window.AstroRunModeView &&
+      typeof window.AstroRunModeView.attachmentRequestRecord === 'function') {
+      var attRec = window.AstroRunModeView.attachmentRequestRecord(payload);
+      if (attRec) {
+        ans.meta.attachmentsRequest = attRec;
+        /* 请求真正发起前只证明 payload 包含附件；发起后再记录 attempted。 */
+        window.AstroRunModeView.markAttachmentAttempted(attRec);
+      }
     }
     return window.AstroControlBridge.modelStream(src.id, payload, {
       onToken: function (d) {
-        if (stale()) return;
+        if (stale() || settled || stopRequested) return;
         if (firstAt == null) {
           firstAt = Date.now() - t0;
           dropThink();
@@ -4014,9 +4049,9 @@
           else overall = 'completed';
         }
         var ctrlPlan = r.control && r.control.plan;
-        var llmPlanned = !!(ctrlState && Array.isArray(ctrlState.events) && ctrlState.events.some(function (ev) {
-          return ev && ev.type === 'task.replanned' && ev.payload && ev.payload.reason === 'llm_plan';
-        }));
+        /* 规划来源只读取 Control 本次运行显式记录的 planning 元数据；
+         * 不从 task.replanned / 步骤变化反推，旧结果缺少来源时保持未记录。 */
+        var ctrlPlanning = r.control && r.control.planning ? r.control.planning : null;
         r.answer.meta.execution = {
           schemaVersion: 2,
           executionId: (ctrlState && ctrlState.id) ? ('exec-' + ctrlState.id) : null,
@@ -4036,7 +4071,13 @@
             template: ctrlPlan.template || null,
             steps: (ctrlPlan.steps || []).length,
             agentRuntime: rtOn,
-            source: llmPlanned ? 'llm' : 'template'
+            source: (ctrlPlanning && (ctrlPlanning.source === 'llm' || ctrlPlanning.source === 'template'))
+              ? ctrlPlanning.source : null,
+            llmConfigured: ctrlPlanning ? ctrlPlanning.configured === true : null,
+            llmAttempted: ctrlPlanning ? ctrlPlanning.attempted === true : null,
+            llmFallback: ctrlPlanning ? ctrlPlanning.fallback === true : null,
+            llmReason: ctrlPlanning && ctrlPlanning.reason ? String(ctrlPlanning.reason).slice(0, 80) : null,
+            replannedTemplate: ctrlPlanning ? ctrlPlanning.replannedTemplate === true : false
           } : null,
           steps: stepsSnap,
           agentResults: (ctrlState && ctrlState.agentResults) || [],
@@ -4195,6 +4236,8 @@
     if (norm.code === 'truncated') toast(norm.msg);
     if (state.busy) return;
     if (RUN_GUARD) RUN_GUARD.begin();
+    var myAskRun = RUN_GUARD ? RUN_GUARD.current() : null;
+    function askStale() { return !!(myAskRun && RUN_GUARD && !RUN_GUARD.isCurrent(myAskRun)); }
     $('#input').value = '';
     $('#input').style.height = 'auto';
 
@@ -4228,6 +4271,10 @@
     busy(true);
 
     setTimeout(function () {
+      if (askStale()) {
+        try { think.remove(); } catch (e) { /* 已被新请求接管 */ }
+        return;
+      }
       var ans, ctx;
       var tAgent = taskStart('agent', '编排 · ' + q.slice(0, 16));
       try {
@@ -4374,11 +4421,19 @@
             ? window.Security.makePrincipal({ agentId: 'scholar' }) : null
         }).then(function (rec) {
           taskEnd(tWeb);
+          if (askStale()) {
+            try { think.remove(); } catch (e) { /* 已被新请求接管 */ }
+            return;
+          }
           applyResearch(ans, rec, q, cfgRun);
           attachSources(ans, { query: q, intent: ans.intent, targets: ans.targets, attachments: atts, research: rec });
           think.remove(); busy(false); renderAnswer(ans, {});
         }).catch(function (err) {
           taskEnd(tWeb, err);
+          if (askStale()) {
+            try { think.remove(); } catch (e) { /* 已被新请求接管 */ }
+            return;
+          }
           /* 规划层自身异常：仍给出可读结论，并保留本地索引兜底 */
           var loc = localIndexItems(q);
           ans.sections.splice(sectionIndexAfterVerdict(ans), 0, {
@@ -4453,6 +4508,10 @@
           principal: window.Security && window.Security.makePrincipal
             ? window.Security.makePrincipal({ agentId: 'scholar' }) : null
         }).then(function (rec) {
+          if (askStale()) {
+            try { think.remove(); } catch (e) { /* 已被新请求接管 */ }
+            return;
+          }
           applyResearch(ans, rec, q, cfgRun);
           /* 契约：没有任何可核实事实时不外发模型。
            * 模型手上只有「缺口说明」时，只会把它改写成一段貌似结论的话，
@@ -4529,6 +4588,10 @@
           });
         }).catch(function (err) {
           taskEnd(tModel, err);
+          if (askStale()) {
+            try { think.remove(); } catch (e) { /* 已被新请求接管 */ }
+            return;
+          }
           ans.sections.splice(sectionIndexAfterVerdict(ans), 0, noteFor(src,
             '调用失败：' + err.message + '。已回退本地表述，数值未受影响。', 0, true));
           attachSources(ans, { query: q, intent: ans.intent, targets: ans.targets, attachments: atts, research: rec, model: { code: 'exception', ok: false } });
@@ -4757,6 +4820,7 @@
     vbox.setAttribute('role', 'dialog');
     vbox.setAttribute('aria-modal', 'true');
     vbox.setAttribute('aria-label', '星空全图');
+    pushModal(vbox);
     sizeViewerCanvas();
     renderBodyRail();
     requestAnimationFrame(function () {
@@ -5009,19 +5073,35 @@
   }
 
   function closeViewer() {
-    $('#viewer').classList.remove('on');
-    $('#viewer').setAttribute('aria-hidden', 'true');
-    $('#viewer').removeAttribute('aria-modal');
+    var box = $('#viewer');
+    box.classList.remove('on');
+    box.setAttribute('aria-hidden', 'true');
+    box.removeAttribute('aria-modal');
+    removeModal(box);
     var ret = viewerReturnFocus;
     viewerReturnFocus = null;
     if (ret) focusIfUsable(ret, '#input');
   }
 
-  /* 星图键盘等价路径：方向键平移，+/- 缩放，Esc 关闭；不依赖 Canvas 读屏 */
+  function isEditableTarget(t) {
+    if (!t || !t.tagName) return false;
+    var tag = String(t.tagName).toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    if (t.isContentEditable) return true;
+    if (t.closest && t.closest('[contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]')) return true;
+    return false;
+  }
+
+  /* 星图键盘等价路径：方向键平移，+/- 缩放，Esc 关闭；不依赖 Canvas 读屏。
+   * 仅在星图为顶层活动弹层且事件不来自输入/可编辑区域时生效，不阻断浏览器快捷键。 */
   function viewerKey(e) {
-    if (!$('#viewer').classList.contains('on')) return false;
+    var v = $('#viewer');
+    if (!v || !v.classList.contains('on')) return false;
+    if (topModal() !== v) return false;
+    if (e.ctrlKey || e.metaKey || e.altKey) return false;
+    if (isEditableTarget(e.target) || isEditableTarget(document.activeElement)) return false;
     var ae = document.activeElement;
-    if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
+    if (!(v.contains(e.target) || v.contains(ae) || !ae || ae === document.body)) return false;
     var handled = true;
     if (e.key === 'ArrowLeft') panViewer(-6);
     else if (e.key === 'ArrowRight') panViewer(6);
@@ -5087,6 +5167,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', '太阳系观测');
+    pushModal(box);
     solarKey = opts.key || solarKey;
     SV.open({ key: solarKey, level: opts.level || 'system' });
     var ld = $('#solarLoading');
@@ -5111,6 +5192,7 @@
     box.classList.remove('on');
     box.setAttribute('aria-hidden', 'true');
     box.removeAttribute('aria-modal');
+    removeModal(box);
     if (SV) SV.close();
     document.removeEventListener('keydown', solarKeys);
     var ret = solarReturnFocus;
@@ -5119,9 +5201,14 @@
   }
 
   function solarKeys(e) {
-    if (!$('#solar').classList.contains('on')) return;
+    var s = $('#solar');
+    if (!s || !s.classList.contains('on')) return;
+    if (topModal() !== s) return;
+    if (e.defaultPrevented) return;
     if (e.key === 'Escape') { closeSolar(); return; }
-    if (e.key === '1') { SV.setLevel('system', solarKey); syncSolarTools(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditableTarget(e.target) || isEditableTarget(document.activeElement)) return;
+    if (e.key === '1') { e.preventDefault(); SV.setLevel('system', solarKey); syncSolarTools(); return; }
     if (e.key === '2') { SV.setLevel('planet', solarKey); syncSolarTools(); return; }
     if (e.key === '3') { SV.setLevel('close', solarKey); syncSolarTools(); return; }
     if (e.key === 'l' || e.key === 'L') { SV.setLabels(!SV.state.labels); syncSolarTools(); return; }
@@ -5134,8 +5221,8 @@
       selectSolar(list[n]);
       return;
     }
-    if (e.key === 'ArrowLeft') { SV.zoom(1.12); return; }
-    if (e.key === 'ArrowRight') { SV.zoom(0.89); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); SV.zoom(1.12); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); SV.zoom(0.89); return; }
     if (e.key === '+' || e.key === '=') { e.preventDefault(); SV.zoom(0.8); return; }
     if (e.key === '-' || e.key === '_') { e.preventDefault(); SV.zoom(1.25); return; }
   }
@@ -5292,40 +5379,52 @@
   }
 
   /* ================= 抽屉 / 设置 ================= */
-  var sheetReturnFocus = null;
+  var sheetReturnFocus = {};
   /* 打开面板后有 30ms 延时聚焦；若期间就关掉（Esc 很快），
    * 这个定时器仍会执行，把焦点塞进已经隐藏的面板里。必须能取消。 */
   var sheetFocusTimer = null;
   var viewerReturnFocus = null;
   var solarReturnFocus = null;
+  /* 只登记真正模态的弹层；侧栏、观测台、来源 popover 等非模态面板不进入此栈。 */
+  var modalStack = [];
+  function pushModal(node) {
+    if (!node) return;
+    modalStack = modalStack.filter(function (x) { return x !== node; });
+    modalStack.push(node);
+  }
+  function removeModal(node) {
+    if (!node) return;
+    modalStack = modalStack.filter(function (x) { return x !== node; });
+  }
+  function topModal() {
+    for (var i = modalStack.length - 1; i >= 0; i--) {
+      var b = modalStack[i];
+      if (b && b.classList.contains('on')) return b;
+    }
+    return null;
+  }
   var TRAP_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function isNodeVisible(node) {
+    if (!node || !document.documentElement.contains(node)) return false;
+    if (node.disabled) return false;
+    if (node === document.body || node === document.documentElement) return true;
+    return !!(node.offsetWidth || node.offsetHeight || (node.getClientRects && node.getClientRects().length));
+  }
   function focusIfUsable(node, fallbackSel) {
     var target = node;
-    if (!target || !document.documentElement.contains(target) || target.disabled ||
-      (target.offsetParent === null && target !== document.body && target !== document.documentElement)) {
-      target = fallbackSel ? $(fallbackSel) : null;
-      if (!target) target = $('#input') || document.body;
+    if (!isNodeVisible(target)) {
+      var top = topModal();
+      target = top ? visibleFocusables(top)[0] : null;
+      if (!target && fallbackSel) target = $(fallbackSel);
+      if (!isNodeVisible(target)) target = $('#input') || document.body;
     }
     if (target && target.focus) { try { target.focus(); } catch (e) { /* 忽略 */ } }
   }
   function visibleFocusables(root) {
-    return $$(TRAP_SEL, root).filter(function (n) {
-      return !!(n.offsetWidth || n.offsetHeight || n.getClientRects().length);
-    });
+    return $$(TRAP_SEL, root).filter(isNodeVisible);
   }
   function topOpenDialog() {
-    var order = ['#viewer', '#feedback', '#settings', '#drawer', '#sourcePop', '#obsPanel', '#sidebar'];
-    for (var i = 0; i < order.length; i++) {
-      var box = $(order[i]);
-      if (!box || !box.classList.contains('on')) continue;
-      if (box.contains(document.activeElement)) return box;
-      var open = order.filter(function (s) {
-        var b = $(s);
-        return b && b.classList.contains('on');
-      });
-      return $(open[0]) || box;
-    }
-    return null;
+    return topModal();
   }
   function trapFocusIn(e) {
     var box = topOpenDialog();
@@ -5359,12 +5458,16 @@
 
   function openSheet(id) {
     /* 记住触发点，关闭后把焦点还回去，否则键盘用户会掉到页面顶部 */
-    sheetReturnFocus = document.activeElement;
     var box0 = $('#' + id);
+    if (!box0.classList.contains('on')) {
+      var ae = document.activeElement;
+      sheetReturnFocus[id] = (ae && ae !== document.body) ? ae : null;
+    }
     box0.classList.add('on');
     box0.setAttribute('aria-hidden', 'false');
     if (!box0.hasAttribute('role')) box0.setAttribute('role', 'dialog');
     box0.setAttribute('aria-modal', 'true');
+    pushModal(box0);
     $('#scrim').classList.add('on');
     if (id === 'settings') renderSettings();
     if (sheetFocusTimer) clearTimeout(sheetFocusTimer);
@@ -5386,8 +5489,9 @@
     box.classList.remove('on');
     box.setAttribute('aria-hidden', 'true');
     box.removeAttribute('aria-modal');
-    var ret = sheetReturnFocus;
-    sheetReturnFocus = null;
+    removeModal(box);
+    var ret = sheetReturnFocus[id];
+    delete sheetReturnFocus[id];
     if (ret) focusIfUsable(ret, id === 'settings' ? '#btnSettings' : (id === 'drawer' ? '#btnMenu' : '#input'));
     if (!$('#drawer').classList.contains('on') && !$('#settings').classList.contains('on')
       && !$('#sidebar').classList.contains('on') && !$('#obsPanel').classList.contains('on')
@@ -6602,15 +6706,23 @@
       }
       if (viewerKey(e)) return;
       if (e.key === 'Escape') {
-        if ($('#viewer').classList.contains('on')) { closeViewer(); return; }
-        /* 设置面板是两级导航：在分类详情里按 Esc 先退到列表，
-         * 再按一次才关面板——这样 Esc 的层次与点击「返回」一致。 */
-        if ($('#settings').classList.contains('on') && settingsSection) {
-          settingsSection = '';
-          renderSettings();
+        var topM = topModal();
+        if (topM && topM.id === 'solar') return; /* 交给 solarKeys 统一处理，避免重复关闭 */
+        if (topM) {
+          if (topM.id === 'settings' && settingsSection) {
+            /* 设置面板是两级导航：在分类详情里按 Esc 先退到列表，
+             * 再按一次才关面板——这样 Esc 的层次与点击「返回」一致。 */
+            settingsSection = '';
+            renderSettings();
+            e.preventDefault();
+            var backItem = document.querySelector('#settingsBody .sec-item');
+            if (backItem) backItem.focus();
+            return;
+          }
           e.preventDefault();
-          var backItem = document.querySelector('#settingsBody .sec-item');
-          if (backItem) backItem.focus();
+          if (topM.id === 'viewer') closeViewer();
+          else if (topM.classList.contains('sheet')) closeSheet(topM.id);
+          else closeAll();
           return;
         }
         closeAll();
@@ -8494,6 +8606,7 @@
 
   function offerResumeTask() {
     if (!window.AstroTaskStore || !window.AstroControlBridge) return;
+    var listScope = runScopeKey();
     /* P0：旧任务归属未知，先复制到隔离区，避免被当前档案当成自己的任务。 */
     if (window.AstroTaskStore.migrateLegacy) {
       try {
@@ -8522,6 +8635,7 @@
           return store.get(h.id).then(function (s) { return { meta: h, state: s }; }).catch(function () { return null; });
         }));
       }).then(function (items) {
+        if (listScope !== runScopeKey()) return;
         items = (items || []).filter(Boolean);
         if (!items.length) return;
         var box = el('div', 'msg bot research-resume');
@@ -8553,15 +8667,25 @@
           btn.addEventListener('click', function () {
             btn.disabled = true;
             btn.textContent = L('研究任务执行中');
+            var resumeScope = runScopeKey();
+            var resumeSeq = RUN_GUARD ? RUN_GUARD.seq() : null;
+            var resumeTaskId = item.meta.id;
             var ctx = readCtx();
             var cfgRun = JSON.parse(JSON.stringify(cfg));
-            window.AstroControlBridge.resume(item.meta.id, ctx, cfgRun, { store: store }).then(function (r) {
+            /* 恢复走独立 task id / 存储 revision / Profile 校验；这里只额外防止
+             * 跨 Profile/Project 或新提问开始后旧恢复结果回写到当前界面。 */
+            window.AstroControlBridge.resume(resumeTaskId, ctx, cfgRun, { store: store }).then(function (r) {
+              if (runScopeKey() !== resumeScope) return;
+              if (resumeSeq != null && RUN_GUARD && RUN_GUARD.seq() !== resumeSeq) return;
+              if (r && r.state && r.state.id && r.state.id !== resumeTaskId) return;
               row.remove();
               if (!card.querySelector('.resume-row')) box.remove();
               if (!r || !r.answer) { toast(L(resumeFailureText(r && r.error))); return; }
               r.answer.query = item.meta.question;
               renderAnswer(r.answer, { control: true, resumed: true, state: r.state || null });
             }).catch(function (e) {
+              if (runScopeKey() !== resumeScope) return;
+              if (resumeSeq != null && RUN_GUARD && RUN_GUARD.seq() !== resumeSeq) return;
               btn.disabled = false;
               btn.textContent = L('继续任务');
               toast(L('任务恢复失败'));

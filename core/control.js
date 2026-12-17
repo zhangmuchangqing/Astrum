@@ -345,7 +345,7 @@
       intent: prepared.intent, targets: prepared.targets,
       route: prepared.route, plan: state.plan || prepared.plan, state: state,
       runner: runner, answer: answer, legacy: false,
-      delivery: delivery
+      delivery: delivery, planning: prepared.planning || null
     };
     Object.keys(extra || {}).forEach(function (k) { out[k] = extra[k]; });
     return out;
@@ -409,22 +409,44 @@
     });
     var state = prepared.state;
 
-    /* V2 P3：LLM 规划（显式开关 + 可用云模型来源）。失败/非法输出自动保留模板计划。 */
-    if ((opts.llmPlanner === true || root.ASTRUM_LLM_PLANNER === true) &&
-      prepared.plan && root.AstroPlanner && typeof root.AstroPlanner.planWithModel === 'function' &&
-      root.AstroAgentExecutor && root.AstroAgentExecutor.available()) {
-      var llmPlan = null;
-      try {
-        llmPlan = await root.AstroPlanner.planWithModel(
-          { query, intent: prepared.intent, targets: prepared.targets, route: prepared.route, ctx: ctx, cfg: cfg },
-          { registry: rt.registry, sourceId: root.AstroAgentExecutor.available() }
-        );
-      } catch (e) { llmPlan = null; }
-      if (llmPlan && llmPlan.ok && llmPlan.plan) {
-        prepared.plan = llmPlan.plan;
-        state.plan = llmPlan.plan;
-        state.steps = llmPlan.plan.steps.map(T.makeStep);
-        T.appendEvent(state, 'task.replanned', { reason: 'llm_plan' });
+    /* V2 P3：LLM 规划（显式开关 + 可用云模型来源）。失败/非法输出自动保留模板计划。
+     * 规划来源只在本次运行结果中显式记录（不写入 TaskState 持久化结构）；
+     * 不依赖 task.replanned 反推：后续 critical_failed 重规划也可能追加同名事件。 */
+    var planning = {
+      source: 'template',
+      configured: !!(opts.llmPlanner === true || root.ASTRUM_LLM_PLANNER === true),
+      attempted: false,
+      fallback: false,
+      reason: null,
+      replannedTemplate: false
+    };
+    prepared.planning = planning;
+    if (planning.configured) {
+      if (prepared.plan && root.AstroPlanner && typeof root.AstroPlanner.planWithModel === 'function' &&
+        root.AstroAgentExecutor && typeof root.AstroAgentExecutor.available === 'function' &&
+        root.AstroAgentExecutor.available()) {
+        planning.attempted = true;
+        var llmPlan = null;
+        try {
+          llmPlan = await root.AstroPlanner.planWithModel(
+            { query, intent: prepared.intent, targets: prepared.targets, route: prepared.route, ctx: ctx, cfg: cfg },
+            { registry: rt.registry, sourceId: root.AstroAgentExecutor.available() }
+          );
+        } catch (e) { llmPlan = { ok: false, reason: 'planner_error' }; }
+        if (llmPlan && llmPlan.ok && llmPlan.plan) {
+          planning.source = 'llm';
+          prepared.plan = llmPlan.plan;
+          state.plan = llmPlan.plan;
+          state.steps = llmPlan.plan.steps.map(T.makeStep);
+          T.appendEvent(state, 'task.replanned', { reason: 'llm_plan' });
+        } else {
+          planning.fallback = true;
+          planning.reason = (llmPlan && llmPlan.reason) || 'planner_failed';
+        }
+      } else {
+        planning.reason = !prepared.plan ? 'no_template'
+          : (!root.AstroAgentExecutor || typeof root.AstroAgentExecutor.available !== 'function'
+            || !root.AstroAgentExecutor.available() ? 'model_unavailable' : 'planner_unavailable');
       }
     }
     var eventIndex = 0;
@@ -592,6 +614,7 @@
         plan: newPlan
       });
       T.appendEvent(state, 'task.replanned', { reason: 'critical_failed' });
+      planning.replannedTemplate = true;
       state.plan = newPlan;
       var existing = {};
       state.steps.forEach(function (s) { existing[s.id] = 1; });
