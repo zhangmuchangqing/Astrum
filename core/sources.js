@@ -1271,7 +1271,8 @@
    * 供应商协议转换位于 core/model-protocol.js；本函数只提供注册表配置。 */
   function buildToolRequest(id, payload) {
     return MP().buildToolRequest({
-      shape: shapeOf(id), conf: conf(id), buildRequest: buildRequest
+      shape: shapeOf(id), conf: conf(id),
+      buildRequest: function (p) { return buildRequest(id, p); }
     }, payload);
   }
 
