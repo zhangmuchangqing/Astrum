@@ -141,9 +141,16 @@
     var u = urlRuntimeOverride();
     window.ASTRUM_AGENT_RUNTIME = agentRuntimeOn();
     window.ASTRUM_AGENT_RUNTIME_SOURCE = u !== null ? 'url' : (state.settings.agentRuntime ? 'settings' : 'default');
+    try { renderRunModeLine(); } catch (e) { /* DOM 未就绪时由 renderSources 补上 */ }
     return window.ASTRUM_AGENT_RUNTIME;
   }
   applyRuntime();
+  /* 仅 UI 层的请求代次防护：新提问/旧响应/跨 Profile 隔离，不替代 TaskState。 */
+  var RUN_GUARD = window.AstroRunGuard
+    ? window.AstroRunGuard.create(function () {
+      return (window.Profile && typeof window.Profile.currentId === 'function') ? window.Profile.currentId() : '';
+    })
+    : null;
 
   function mergeCfg(saved) {
     var d = AC.defaultConfig();
@@ -953,6 +960,7 @@
     /* 语言在运行中切换时（测试扫描或不重载的调用方），
      * 配置下拉与「已存 N 套」需要按当前语言重算，不能停留在启动时的中文。 */
     renderWorkspaces();
+    try { renderRunModeLine(); } catch (e) { /* 仅展示：失败不影响面板刷新 */ }
     state.ctx = readCtx();
     var key = [state.ctx.y, state.ctx.mo, state.ctx.d, state.ctx.h, state.ctx.mi, state.ctx.city].join('|');
     if (key !== state.cacheKey) { state.cacheKey = key; state.preview = AC.preview(state.ctx); }
@@ -1009,6 +1017,64 @@
     }
   }
 
+  /* ================= 运行模式只读投影（UX-03） ================= */
+  function runModeInput() {
+    var src = sourceById(state.settings.sourceId);
+    var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    var agentReady = !!(window.AstroAgentExecutor && typeof window.AstroAgentExecutor.available === 'function' &&
+      window.AstroAgentExecutor.available());
+    var modelAvailable = src.type === 'device'
+      ? !!(src.status && src.status.state === 'ready')
+      : (src.type === 'cloud' && !!src.hasKey);
+    return {
+      source: { name: src.name || '', type: src.type || 'local', vision: !!src.vision },
+      mode: state.settings.mode,
+      agentRuntime: agentRuntimeOn(),
+      agentReady: agentReady,
+      llmPlanner: window.ASTRUM_LLM_PLANNER === true,
+      networkDisabled: offline,
+      modelAvailable: modelAvailable
+    };
+  }
+
+  function renderRunModeLine(planInfo) {
+    var line = $('#runModeLine');
+    if (!line || !window.AstroRunModeView) return;
+    var base = runModeInput();
+    try {
+      if (planInfo) {
+        var p = window.AstroRunModeView.planned(Object.assign({}, base, planInfo));
+        var parts = [L('本地计算'), L('知识库')];
+        parts.push(L('外部检索') + '：' + (p.online.planned
+          ? (p.online.available ? L('将尝试') : L('将尝试（当前离线）')) : L('不调用')));
+        parts.push(L('模型表述') + '：' + (p.model.planned ? L('将调用') : L('不调用')));
+        parts.push(L('Agent') + '：' + (p.agent.planned ? L('将尝试')
+          : (p.agent.configured ? L('已开启，本次不使用') : L('未开启'))));
+        parts.push(L('LLM 规划') + '：' + (p.planner.planned ? L('将尝试')
+          : (p.planner.configured ? L('已开启，本次不使用') : L('未开启'))));
+        parts.push(p.cancelable ? L('可取消') : L('不可中途取消'));
+        line.textContent = L('本次计划') + '：' + parts.join(' · ');
+        line.setAttribute('data-mode-state', 'planned');
+        line.title = p.fallbackNote || '';
+      } else {
+        var c = window.AstroRunModeView.configured(base);
+        var cp = [L('本地计算') + L('可用'), L('知识库') + L('可用')];
+        cp.push(L('联网检索') + '：' + (!c.online.configured ? L('未选择')
+          : c.online.available ? L('已选择') : L('已选择，当前离线')));
+        cp.push(L('模型表述') + '：' + (!c.model.configured ? L('未选择')
+          : c.model.available ? c.model.name : c.model.name + '（' + L('缺密钥或未就绪') + '）'));
+        cp.push(L('Agent') + '：' + (!c.agent.configured ? L('未开启')
+          : c.agent.available ? L('已开启') : L('已开启（不可用）')));
+        cp.push(L('LLM 规划') + '：' + (c.planner.configured ? L('已开启') : L('未开启')));
+        line.textContent = L('当前配置') + '：' + cp.join(' · ');
+        line.setAttribute('data-mode-state', 'configured');
+        line.title = L('当前配置只说明可用能力；实际是否调用以提交后的本次计划和答案中的实际执行记录为准');
+      }
+    } catch (e) {
+      line.textContent = '';
+    }
+  }
+
   /* ================= 侧栏 ================= */
   function renderSources() {
     /* 侧栏来源列表已移除（顶栏 chip 与输入区 pill 已能切换与显示状态）；
@@ -1044,6 +1110,7 @@
       cmpBtn.disabled = false;
       cmpBtn.title = '本地表述与联网检索、已连接模型并排对照';
     }
+    renderRunModeLine();
   }
 
   function selectSource(id) {
@@ -1966,6 +2033,42 @@
     return box;
   }
 
+  /* UX-03：答案里的实际执行摘要。只读答案已有字段，不推断未记录的能力。 */
+  function runActualLine(ans) {
+    if (!ans || !ans.meta || !window.AstroRunModeView) return null;
+    var meta = ans.meta;
+    if (!meta.execution && !meta.cloudExpression && !meta.llmExecution && !meta.sourcePlan) return null;
+    var a = window.AstroRunModeView.actual({ answer: ans, agentRuntime: agentRuntimeOn() });
+    var bits = [L('本地计算'), L('知识库')];
+    bits.push(L('外部科研来源') + '：' + (a.external.recorded
+      ? L({ ok: '已获取', partial: '部分失败', failed: '不可用', skipped: '未调用' }[a.external.status] || a.external.status)
+      : L('未记录')));
+    if (a.model.recorded) {
+      bits.push(a.model.status === 'ok' ? L('模型表述已调用')
+        : a.model.status === 'cancelled' ? L('模型表述已取消')
+          : a.model.status === 'not-used' ? L('模型表述未调用')
+            : L('模型表述失败，保留证据链结论'));
+    } else {
+      bits.push(L('模型表述未调用'));
+    }
+    if (a.agent.used) bits.push(T('Agent 实际执行 {0} 个', a.agent.agents.length));
+    else if (a.agent.runtimeEnabled) bits.push(L('Agent 已开启但本次未实际执行'));
+    else bits.push(L('Agent 未使用'));
+    if (a.planner.recorded) bits.push(a.planner.source === 'llm' ? L('规划：LLM 生成') : L('规划：模板'));
+    if (a.fallback) bits.push(L('失败后保留本地结果/证据链结论'));
+    if (a.attachments.recorded) {
+      var n = a.attachments.names.length;
+      if (a.attachments.status === 'sent') bits.push(T('模型请求已提交附件 {0} 个', n));
+      else if (a.attachments.status === 'aborted') bits.push(T('模型请求已取消，附件曾随请求提交 {0} 个', n));
+      else if (a.attachments.status === 'failed') bits.push(T('模型请求失败，附件曾随请求提交 {0} 个', n));
+      else bits.push(T('模型请求进行中，附件 {0} 个', n));
+    }
+    var node = el('div', 'run-actual');
+    node.setAttribute('data-state', a.fallback ? 'fallback' : 'ok');
+    node.textContent = L('实际执行') + '：' + bits.join(' · ');
+    return node;
+  }
+
   function renderAnswer(ans, extra) {
     extra = extra || {};
     /* 反馈关联用的稳定标识：首渲染生成，随 ans 持久化；恢复历史时复用。
@@ -2094,6 +2197,8 @@
       card.appendChild(sw);
     }
     if (ans.meta && ans.meta.recall) card.appendChild(recallLine(ans.meta.recall));
+    var actualLine = runActualLine(ans);
+    if (actualLine) card.appendChild(actualLine);
     /* 恢复态同样挂操作条：否则刷新后答案就没有复制/分享/SIMBAD/云量，
      * 而这些动作不写存储，重复渲染没有副作用。 */
     card.appendChild(answerActions(card, ans, extra));
@@ -2814,6 +2919,8 @@
     var settled = false;
     var removedThink = false;
     var ext = opts.signal || null;
+    var myRun = RUN_GUARD ? RUN_GUARD.current() : null;
+    function stale() { return !!(myRun && RUN_GUARD && !RUN_GUARD.isCurrent(myRun)); }
 
     if (opts.think) {
       var lb = opts.think.querySelector('span:not(.wave)');
@@ -2847,6 +2954,11 @@
       dropThink();
       card.flush();
       card.remove();
+      if (stale()) return Promise.resolve(m);
+      if (ans && ans.meta && ans.meta.attachmentsRequest) {
+        ans.meta.attachmentsRequest.status = (m && m.aborted) ? 'aborted'
+          : (m && m.ok) ? 'sent' : 'failed';
+      }
       busy(false);
       var p = Promise.resolve();
       if (opts.onFinish) {
@@ -2857,6 +2969,7 @@
     }
 
     function finishWithText(text, m, note, streamMeta) {
+      if (stale()) return settle(m);
       var latency = m && m.latency != null ? m.latency : (Date.now() - t0);
       var modelSource = { name: src.name, vendor: src.vendor, latency: latency };
       var body = text || '';
@@ -2902,8 +3015,16 @@
       return msg;
     }
 
+    if (ans && ans.meta && ((payload.attachments && payload.attachments.length) || (payload.images && payload.images.length))) {
+      ans.meta.attachmentsRequest = {
+        texts: (payload.attachments || []).map(function (x) { return x.name; }),
+        images: (payload.images || []).map(function (x) { return x.name; }),
+        status: 'sending', at: new Date().toISOString()
+      };
+    }
     return window.AstroControlBridge.modelStream(src.id, payload, {
       onToken: function (d) {
+        if (stale()) return;
         if (firstAt == null) {
           firstAt = Date.now() - t0;
           dropThink();
@@ -2950,6 +3071,7 @@
           Object.assign({}, streamMeta, { completed: false }));
       }
       /* 零 token 且明确不支持流式/解析异常：降级一次非流式（不重试 401/429/超时/网络）。 */
+      if (stale()) return settle(m);
       if (m && (m.code === 'stream' || m.code === 'parse') && !settled) {
         card.setStatus(L('正在切换非流式模式'), 'fallback');
         return window.AstroControlBridge.modelGenerate(src.id, payload, { signal: ac.signal }).then(function (r) {
@@ -2972,6 +3094,7 @@
       return finishWithText('', m, failNote(m), Object.assign({}, streamMeta, { completed: false }));
     }).catch(function (e) {
       if (settled) throw e;
+      if (stale()) return settle({ code: 'stale', aborted: true, ok: false });
       card.setStatus(L('生成失败'), 'error');
       return finishWithText('', {
         code: 'exception', reason: String(e && e.message || e), latency: Date.now() - t0,
@@ -3440,10 +3563,23 @@
       files = files.slice(0, room);
       toast('超出上限，只添加前 {0} 个', room);
     }
-    var pending = files.map(function (f) {
+    /* 立即在待发送区显示占位项（状态 parsing），让用户看到本机解析中；
+     * 解析完成后再原位替换为真实结果，不改变 state.attachments 的最终结构。 */
+    var placeholders = files.map(function (f) {
+      var ph = {
+        id: 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        name: f.name || '未命名', size: f.size || 0, sizeText: A_ATT.fmtSize(f.size || 0),
+        kind: 'other', status: 'parsing', note: '', text: '', thumb: '', full: '', fits: null
+      };
+      state.attachments.push(ph);
+      return ph;
+    });
+    renderAttachTray();
+    var pending = files.map(function (f, idx) {
+      var ph = placeholders[idx];
       return A_ATT.process(f).catch(function (e) {
         return {
-          id: 'F' + Math.random().toString(36).slice(2, 7),
+          id: ph.id,
           name: f.name || '未命名', size: f.size || 0, sizeText: A_ATT.fmtSize(f.size || 0),
           kind: 'other', status: 'error', note: '处理失败：' + (e && e.message || e),
           text: '', thumb: '', full: '', fits: null
@@ -3451,7 +3587,11 @@
       });
     });
     return Promise.all(pending).then(function (list) {
-      list.forEach(function (it) { state.attachments.push(it); });
+      list.forEach(function (it, idx) {
+        var ph = placeholders[idx];
+        var pos = state.attachments.indexOf(ph);
+        if (pos >= 0) state.attachments.splice(pos, 1, it);
+      });
       renderAttachTray();
       var bad = list.filter(function (x) { return x.status === 'error' || x.status === 'unparsed'; }).length;
       if (bad) toast('已添加 {0} 个附件，其中 {1} 个未能解析（已标注原因）', list.length, bad);
@@ -3475,12 +3615,23 @@
     if (!list.length) {
       tray.hidden = true;
       tray.innerHTML = '';
+      renderRunModeLine();
       return;
     }
     tray.hidden = false;
     tray.innerHTML = '';
+    var src = sourceById(state.settings.sourceId);
+    var attOpts = { sourceType: src.type, sourceVision: !!src.vision };
+    var anyUnusable = false;
     list.forEach(function (it) {
+      var view = window.AstroRunModeView ? window.AstroRunModeView.attachmentView(it, attOpts) : null;
+      var vStatus = view ? view.status : (it.status || 'parsing');
+      var statusText = view ? L(view.statusLabelKey) : '';
+      var useText = view ? L(view.modelUseKey) : '';
+      var unusable = view ? view.canContinueWithout : false;
+      if (unusable) anyUnusable = true;
       var chip = el('div', 'atch atch-' + it.kind);
+      chip.setAttribute('data-attach-status', vStatus);
       var thumb = '';
       if (it.kind === 'image' && it.thumb) {
         thumb = '<span class="atch-thumb"><img alt="" src="' + esc(it.thumb) + '"></span>';
@@ -3494,9 +3645,13 @@
       }
       var warn = (it.status === 'error' || it.status === 'unparsed' || it.status === 'partial' || it.status === 'too-large')
         ? '<span class="atch-warn">' + esc(it.note || '') + '</span>' : '';
+      var statusLine = statusText
+        ? '<span class="atch-status" data-status="' + esc(vStatus) + '">' + esc(statusText) + '</span>' : '';
+      var useLine = useText
+        ? '<span class="atch-use">' + esc(useText) + '</span>' : '';
       chip.innerHTML = thumb +
         '<span class="atch-body"><span class="atch-name">' + esc(it.name) + '</span>' +
-        '<span class="atch-meta">' + esc(meta) + '</span>' + warn + '</span>' +
+        '<span class="atch-meta">' + esc(meta) + '</span>' + statusLine + warn + useLine + '</span>' +
         '<button class="atch-x" aria-label="移除">×</button>';
       chip.querySelector('.atch-x').addEventListener('click', function (e) {
         e.stopPropagation();
@@ -3504,18 +3659,29 @@
       });
       tray.appendChild(chip);
     });
+    var foot = el('div', 'atch-foot');
+    foot.textContent = L('以上文件均在本机浏览器解析；解析成功不等于已发送。只有选择云端/设备模型且本次模型请求实际附带时，才视为已提交给模型。') +
+      (anyUnusable ? ' ' + L('未解析成功的文件不参与本次回答；仍可继续提问，但基于这些文件的内容不可用。') : '');
+    tray.appendChild(foot);
+    renderRunModeLine();
   }
 
   /* 附件章节：在答案里如实列出每个附件被怎么处理了 */
-  function attachSection(items) {
+  function attachSection(items, opts) {
     if (!items || !items.length) return null;
+    opts = opts || {};
+    var attOpts = { sourceType: opts.sourceType || 'local', sourceVision: opts.sourceVision === true };
     return {
       kind: 'attach', title: '附件',
       items: items.map(function (it) {
+        var view = window.AstroRunModeView ? window.AstroRunModeView.attachmentView(it, attOpts) : null;
         var o = {
           id: it.id, name: it.name, kind: it.kind,
           kindLabel: ATTACH_KIND_LABEL[it.kind] || '文件',
           size: it.sizeText, status: it.status, note: it.note,
+          statusLabel: view ? L(view.statusLabelKey) : '',
+          modelUse: view ? L(view.modelUseKey) : '',
+          summary: view ? view.summary : '',
           thumb: it.thumb || '', width: it.width, height: it.height
         };
         if (it.kind === 'fits' && it.fits) {
@@ -3603,6 +3769,8 @@
 
   function controlAnswer(info, q, qForAns, ctx, cfgRun, think, tAgent, attachmentsEvidence, src, atts) {
     var ac = new AbortController();
+    var myRun = RUN_GUARD ? RUN_GUARD.current() : null;
+    function stale() { return !!(myRun && RUN_GUARD && !RUN_GUARD.isCurrent(myRun)); }
     var label = think.querySelector('span:not(.wave)');
     if (label) label.textContent = L('研究任务执行中');
     var cancel = el('button', 'btn-ghost', L('取消'));
@@ -3637,6 +3805,7 @@
         pauseBtn.textContent = L('暂停请求已发出');
         if (label) label.textContent = L('正在暂停，等待安全边界');
         window.AstroControlBridge.pause(runningTaskId, { store: store }).then(function (pr) {
+          if (stale()) return;
           if (pr && (pr.paused || pr.verdict === 'PAUSED')) {
             pausedUi = true;
             pauseBtn.textContent = L('已暂停');
@@ -3654,6 +3823,7 @@
           if (label) label.textContent = L('研究任务执行中');
           toast(L((pr && pr.error) || 'PAUSE_FAILED'));
         }).catch(function () {
+          if (stale()) return;
           pauseBtn.disabled = false;
           pauseBtn.textContent = L('暂停');
           toast(L('PAUSE_FAILED'));
@@ -3708,7 +3878,7 @@
     var tpTimer = null;
     var tpSig = '';
     function renderProgress() {
-      if (!tpView) return;
+      if (!tpView || stale()) return;
       var snap = window.AstroTaskProgress.snapshot(tpView);
       var stKey = snap.status && snap.status.key;
       var text = stKey
@@ -3743,7 +3913,7 @@
       });
     }
     function onEvent(ev) {
-      if (!tpView || !ev || !ev.type) return;
+      if (!tpView || !ev || !ev.type || stale()) return;
       window.AstroTaskProgress.push(tpView, ev);
       if (tpTimer) return;
       tpTimer = setTimeout(function () { tpTimer = null; renderProgress(); }, 90);
@@ -3766,12 +3936,17 @@
       researchLoop: info.route.mode === 'research',
       onEvent: onEvent,
       onTask: function (id) {
+        if (stale()) return;
         runningTaskId = id;
         if (pauseBtn) pauseBtn.disabled = false; /* 拿到真实任务 id 后才允许暂停 */
       },
       forceCompare: state.settings.mode === 'compare'
     }).then(function (r) {
       taskEnd(tAgent, r && r.cancelled ? new Error('cancelled') : null);
+      if (stale()) {
+        try { think.remove(); } catch (e) { /* 已被新请求接管 */ }
+        return;
+      }
       if (!r) { fail(L('研究任务未能完成，未生成结论。')); return; }
       if (r.cancelled) { fail(L('任务已取消；已完成步骤不会作为结论使用。')); return; }
       /* 暂停只有在持久化确认成功后才显示「已暂停」；
@@ -3839,6 +4014,9 @@
           else overall = 'completed';
         }
         var ctrlPlan = r.control && r.control.plan;
+        var llmPlanned = !!(ctrlState && Array.isArray(ctrlState.events) && ctrlState.events.some(function (ev) {
+          return ev && ev.type === 'task.replanned' && ev.payload && ev.payload.reason === 'llm_plan';
+        }));
         r.answer.meta.execution = {
           schemaVersion: 2,
           executionId: (ctrlState && ctrlState.id) ? ('exec-' + ctrlState.id) : null,
@@ -3857,7 +4035,8 @@
           planner: ctrlPlan ? {
             template: ctrlPlan.template || null,
             steps: (ctrlPlan.steps || []).length,
-            agentRuntime: rtOn
+            agentRuntime: rtOn,
+            source: llmPlanned ? 'llm' : 'template'
           } : null,
           steps: stepsSnap,
           agentResults: (ctrlState && ctrlState.agentResults) || [],
@@ -3996,6 +4175,10 @@
     }).catch(function (e) {
       taskEnd(tAgent, e);
       console.warn('control run failed', e);
+      if (stale()) {
+        try { think.remove(); } catch (e2) { /* 已被新请求接管 */ }
+        return;
+      }
       fail(L('研究任务执行失败：') + String(e && e.message || e).slice(0, 120));
     });
   }
@@ -4011,6 +4194,7 @@
     var q = norm.ok ? norm.text : '请根据我上传的附件给出说明';
     if (norm.code === 'truncated') toast(norm.msg);
     if (state.busy) return;
+    if (RUN_GUARD) RUN_GUARD.begin();
     $('#input').value = '';
     $('#input').style.height = 'auto';
 
@@ -4074,10 +4258,15 @@
             LAST_ROUTE = routeInfo;
             /* 资源定位问题（“数据在哪下载”）不进入论文检索链路。 */
             var locationOnly = /在哪下载|哪里下载|何处下载|下载地址|下载链接|数据(包|文件)?(在|从)哪|如何获取.{0,8}(数据|观测)|获取原始数据|原始数据.{0,8}下载/.test(qForAns);
-            if (!locationOnly && window.AstroControlBridge.canControl(routeInfo, {
+            var ctlOk = !locationOnly && window.AstroControlBridge.canControl(routeInfo, {
               mode: state.settings.mode, sourceType: src.type, attachments: atts,
               forceCompare: state.settings.mode === 'compare'
-            })) {
+            });
+            var readyCloud = S.list().some(function (x) {
+              return x.type === 'cloud' && x.status && x.status.state === 'ready';
+            });
+            renderRunModeLine({ route: routeInfo && routeInfo.route, control: ctlOk, readyCloud: readyCloud });
+            if (ctlOk) {
               var attPack = atts.length && window.AstroAttachmentEvidence
                 ? window.AstroAttachmentEvidence.fromAttachments(atts) : null;
               controlAnswer(routeInfo, q, qForAns, ctx, cfgRun, think, tAgent,
@@ -4085,6 +4274,7 @@
               return;
             }
           } catch (e) { console.warn('route failed', e); }
+          renderRunModeLine({ route: null, control: false, readyCloud: false });
         }
         ans = AC.buildAnswer(qForAns, ctx, cfgRun);
         if (styleSwitch) ans.meta.styleSwitch = styleSwitch;
@@ -4137,7 +4327,7 @@
 
       /* 附件：任何来源都先处理，保证「上传了什么、被怎么处理」可见 */
       if (atts.length) {
-        var attSec = attachSection(atts);
+        var attSec = attachSection(atts, { sourceType: src.type, sourceVision: !!src.vision });
         /* 图片但当前来源不支持视觉时，明确告知未送给模型，避免用户误以为「AI 看过了」 */
         if (!src.vision && atts.some(function (it) { return it.kind === 'image'; })) {
           attSec.note = '当前来源「' + src.name + '」不支持图像输入，图片只在本机预览，未发送给模型。' +
@@ -4546,6 +4736,10 @@
   }
 
   function openViewer(opts) {
+    if (!$('#viewer').classList.contains('on')) {
+      var ae = document.activeElement;
+      viewerReturnFocus = (ae && ae !== document.body) ? ae : null;
+    }
     var ctx = state.ctx || readCtx();
     var jd = A.fromLocal(ctx.y, ctx.mo, ctx.d, ctx.h, ctx.mi, ctx.tz);
     opts = opts || {};
@@ -4557,8 +4751,12 @@
     vw.level = vw.level || 'labeled';
     $('#viewerMeta').textContent = ctx.city + ' · ' + ctx.y + '-' + pad(ctx.mo) + '-' + pad(ctx.d) +
       ' ' + pad(ctx.h) + ':' + pad(ctx.mi) + ' · ' + ctx.lat.toFixed(2) + '°, ' + ctx.lon.toFixed(2) + '°';
-    $('#viewer').classList.add('on');
-    $('#viewer').setAttribute('aria-hidden', 'false');
+    var vbox = $('#viewer');
+    vbox.classList.add('on');
+    vbox.setAttribute('aria-hidden', 'false');
+    vbox.setAttribute('role', 'dialog');
+    vbox.setAttribute('aria-modal', 'true');
+    vbox.setAttribute('aria-label', '星空全图');
     sizeViewerCanvas();
     renderBodyRail();
     requestAnimationFrame(function () {
@@ -4570,6 +4768,13 @@
     $$('#viewerLabels button').forEach(function (b) {
       b.classList.toggle('on', b.dataset.lv === vw.level);
     });
+    setTimeout(function () {
+      if (!vbox.classList.contains('on')) return;
+      if (!vbox.contains(document.activeElement)) {
+        var first = $('#vwClose') || visibleFocusables(vbox)[0];
+        if (first) { try { first.focus(); } catch (e) { /* 忽略 */ } }
+      }
+    }, 30);
   }
 
   /* 天体导航：九大天体常驻可见，点击即定位并展开资料卡 */
@@ -4806,6 +5011,31 @@
   function closeViewer() {
     $('#viewer').classList.remove('on');
     $('#viewer').setAttribute('aria-hidden', 'true');
+    $('#viewer').removeAttribute('aria-modal');
+    var ret = viewerReturnFocus;
+    viewerReturnFocus = null;
+    if (ret) focusIfUsable(ret, '#input');
+  }
+
+  /* 星图键盘等价路径：方向键平移，+/- 缩放，Esc 关闭；不依赖 Canvas 读屏 */
+  function viewerKey(e) {
+    if (!$('#viewer').classList.contains('on')) return false;
+    var ae = document.activeElement;
+    if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
+    var handled = true;
+    if (e.key === 'ArrowLeft') panViewer(-6);
+    else if (e.key === 'ArrowRight') panViewer(6);
+    else if (e.key === 'ArrowUp') {
+      vw.pitch = Math.max(-5, Math.min(72, vw.pitch + 4));
+      drawViewer(); applyViewerTransform();
+    } else if (e.key === 'ArrowDown') {
+      vw.pitch = Math.max(-5, Math.min(72, vw.pitch - 4));
+      drawViewer(); applyViewerTransform();
+    } else if (e.key === '+' || e.key === '=') zoomViewer(1.15);
+    else if (e.key === '-' || e.key === '_') zoomViewer(0.87);
+    else handled = false;
+    if (handled) e.preventDefault();
+    return handled;
   }
 
   function zoomViewer(factor) {
@@ -4848,8 +5078,15 @@
     if (!SV) return;
     opts = opts || {};
     var box = $('#solar');
+    if (!box.classList.contains('on')) {
+      var ae = document.activeElement;
+      solarReturnFocus = (ae && ae !== document.body) ? ae : null;
+    }
     box.classList.add('on');
     box.setAttribute('aria-hidden', 'false');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', '太阳系观测');
     solarKey = opts.key || solarKey;
     SV.open({ key: solarKey, level: opts.level || 'system' });
     var ld = $('#solarLoading');
@@ -4860,6 +5097,10 @@
       renderSolarRail();
       renderSolarInfo(solarKey);
       syncSolarTools();
+      if (!box.contains(document.activeElement)) {
+        var focusTarget = $('#solarClose') || visibleFocusables(box)[0];
+        if (focusTarget) { try { focusTarget.focus(); } catch (e) { /* 忽略 */ } }
+      }
     }, 120);
     document.addEventListener('keydown', solarKeys);
   }
@@ -4869,8 +5110,12 @@
     if (!box.classList.contains('on')) return;
     box.classList.remove('on');
     box.setAttribute('aria-hidden', 'true');
+    box.removeAttribute('aria-modal');
     if (SV) SV.close();
     document.removeEventListener('keydown', solarKeys);
+    var ret = solarReturnFocus;
+    solarReturnFocus = null;
+    if (ret) focusIfUsable(ret, '#input');
   }
 
   function solarKeys(e) {
@@ -5051,10 +5296,75 @@
   /* 打开面板后有 30ms 延时聚焦；若期间就关掉（Esc 很快），
    * 这个定时器仍会执行，把焦点塞进已经隐藏的面板里。必须能取消。 */
   var sheetFocusTimer = null;
+  var viewerReturnFocus = null;
+  var solarReturnFocus = null;
+  var TRAP_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function focusIfUsable(node, fallbackSel) {
+    var target = node;
+    if (!target || !document.documentElement.contains(target) || target.disabled ||
+      (target.offsetParent === null && target !== document.body && target !== document.documentElement)) {
+      target = fallbackSel ? $(fallbackSel) : null;
+      if (!target) target = $('#input') || document.body;
+    }
+    if (target && target.focus) { try { target.focus(); } catch (e) { /* 忽略 */ } }
+  }
+  function visibleFocusables(root) {
+    return $$(TRAP_SEL, root).filter(function (n) {
+      return !!(n.offsetWidth || n.offsetHeight || n.getClientRects().length);
+    });
+  }
+  function topOpenDialog() {
+    var order = ['#viewer', '#feedback', '#settings', '#drawer', '#sourcePop', '#obsPanel', '#sidebar'];
+    for (var i = 0; i < order.length; i++) {
+      var box = $(order[i]);
+      if (!box || !box.classList.contains('on')) continue;
+      if (box.contains(document.activeElement)) return box;
+      var open = order.filter(function (s) {
+        var b = $(s);
+        return b && b.classList.contains('on');
+      });
+      return $(open[0]) || box;
+    }
+    return null;
+  }
+  function trapFocusIn(e) {
+    var box = topOpenDialog();
+    if (!box) return false;
+    var list = visibleFocusables(box);
+    if (!list.length) {
+      e.preventDefault();
+      if (!box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
+      try { box.focus(); } catch (err) { /* 忽略 */ }
+      return true;
+    }
+    var active = document.activeElement;
+    var idx = list.indexOf(active);
+    if (idx < 0) {
+      e.preventDefault();
+      (e.shiftKey ? list[list.length - 1] : list[0]).focus();
+      return true;
+    }
+    if (e.shiftKey && idx === 0) {
+      e.preventDefault();
+      list[list.length - 1].focus();
+      return true;
+    }
+    if (!e.shiftKey && idx === list.length - 1) {
+      e.preventDefault();
+      list[0].focus();
+      return true;
+    }
+    return false;
+  }
+
   function openSheet(id) {
     /* 记住触发点，关闭后把焦点还回去，否则键盘用户会掉到页面顶部 */
     sheetReturnFocus = document.activeElement;
-    $('#' + id).classList.add('on');
+    var box0 = $('#' + id);
+    box0.classList.add('on');
+    box0.setAttribute('aria-hidden', 'false');
+    if (!box0.hasAttribute('role')) box0.setAttribute('role', 'dialog');
+    box0.setAttribute('aria-modal', 'true');
     $('#scrim').classList.add('on');
     if (id === 'settings') renderSettings();
     if (sheetFocusTimer) clearTimeout(sheetFocusTimer);
@@ -5062,17 +5372,23 @@
       sheetFocusTimer = null;
       var box = $('#' + id);
       if (!box || !box.classList.contains('on')) return;
-      var f = box.querySelector('button:not([disabled]), input, select, textarea, [href]');
+      var f = visibleFocusables(box)[0] || box.querySelector('button:not([disabled]), input, select, textarea, [href]');
       if (f) f.focus();
+      else {
+        box.setAttribute('tabindex', '-1');
+        try { box.focus(); } catch (e) { /* 忽略 */ }
+      }
     }, 30);
   }
   function closeSheet(id) {
     if (sheetFocusTimer) { clearTimeout(sheetFocusTimer); sheetFocusTimer = null; }
-    $('#' + id).classList.remove('on');
-    if (sheetReturnFocus && sheetReturnFocus.focus) {
-      try { sheetReturnFocus.focus(); } catch (e) {}
-      sheetReturnFocus = null;
-    }
+    var box = $('#' + id);
+    box.classList.remove('on');
+    box.setAttribute('aria-hidden', 'true');
+    box.removeAttribute('aria-modal');
+    var ret = sheetReturnFocus;
+    sheetReturnFocus = null;
+    if (ret) focusIfUsable(ret, id === 'settings' ? '#btnSettings' : (id === 'drawer' ? '#btnMenu' : '#input'));
     if (!$('#drawer').classList.contains('on') && !$('#settings').classList.contains('on')
       && !$('#sidebar').classList.contains('on') && !$('#obsPanel').classList.contains('on')
       && !$('#sourcePop').classList.contains('on')) {
@@ -6278,6 +6594,13 @@
       }
     });
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        /* 太阳系视图用 Tab 遍历天体，保留其既有键盘语义。 */
+        if ($('#solar') && $('#solar').classList.contains('on')) return;
+        trapFocusIn(e);
+        return;
+      }
+      if (viewerKey(e)) return;
       if (e.key === 'Escape') {
         if ($('#viewer').classList.contains('on')) { closeViewer(); return; }
         /* 设置面板是两级导航：在分类详情里按 Esc 先退到列表，

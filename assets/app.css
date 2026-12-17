@@ -736,6 +736,39 @@ body.chatting .scroll { padding-top: 18px; }
 .dock { padding: 8px 28px 14px; background: linear-gradient(180deg, rgba(246, 244, 239, 0), var(--paper) 32%); }
 .dock .composer, .dock .dock-note { max-width: calc(var(--content-max) - 40px); margin: 0 auto; transition: max-width 0.26s ease; }
 .dock-note { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--muted-2); }
+.composer .run-mode-line {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 0;
+  padding: 4px 2px 0;
+  border-top: 1px dashed var(--line-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.run-mode-line[data-mode-state="planned"] { color: var(--ink-2); }
+.run-actual {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.run-actual[data-state="fallback"] { border-color: rgba(200, 121, 31, 0.45); }
+.atch-status { font-size: 11px; color: var(--muted-2); }
+.atch-status[data-status="error"],
+.atch-status[data-status="too-large"],
+.atch-status[data-status="unparsed"],
+.atch-status[data-status="unsupported"] { color: #a86212; }
+.atch-status[data-status="ready"],
+.atch-status[data-status="partial"] { color: var(--green, #1a7f37); }
+.atch-use { font-size: 11px; color: var(--muted-2); line-height: 1.35; }
+.atch-foot { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); font-size: 11px; line-height: 1.5; color: var(--muted); }
 
 /* ================= 观测台 ================= */
 .obspanel {
@@ -1891,6 +1924,7 @@ details.tip .body b { color: var(--ink-2); }
 }
 .atch-meta { font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
 .atch-warn { font-size: 12px; color: #a86212; line-height: 1.3; }
+.atch-body .atch-use { margin-top: 1px; }
 .atch-x {
   flex: 0 0 auto; width: 16px; height: 16px; border-radius: 4px; border: 0;
   background: transparent; color: var(--muted-2); cursor: pointer;
@@ -3022,6 +3056,10 @@ html[data-adapt="on"][data-w="narrow"] .hero h1 { letter-spacing: 0; }
 .run-step[data-status="skipped"] .run-step-state { color: #8a5a12; }
 @media (prefers-reduced-motion: reduce) {
   .run-state, .run-steps { transition: none; }
+}
+@media (max-width: 720px) {
+  .composer .run-mode-line { padding: 4px 2px 0; }
+  .atch-foot { font-size: 11px; }
 }
 .step-panel,
 .exec-snapshot-panel {

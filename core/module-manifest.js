@@ -26,6 +26,8 @@
       { script: 'core/answer-plan.js', global: 'AstroAnswerPlan', deps: [], fallback: '启动守卫阻断并列出缺失模块' },
       { script: 'core/settings-model.js', global: 'AstroSettingsModel', deps: [], fallback: '启动守卫阻断并列出缺失模块' },
       { script: 'core/settings-renderers.js', global: 'AstroSettingsRenderers', deps: ['AstroSettingsModel'], fallback: '启动守卫阻断并列出缺失模块' },
+      { script: 'core/run-mode-view.js', global: 'AstroRunModeView', deps: [], fallback: '启动守卫阻断并列出缺失模块' },
+      { script: 'core/run-guard.js', global: 'AstroRunGuard', deps: [], fallback: '启动守卫阻断并列出缺失模块' },
       { script: 'core/task-progress.js', global: 'AstroTaskProgress', deps: [], fallback: '启动守卫阻断并列出缺失模块' }
     ],
     optional: [

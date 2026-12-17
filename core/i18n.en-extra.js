@@ -277,8 +277,8 @@
 
     /* ---------- 全屏星图与太阳系视图 ---------- */
     '星空全图': 'Full sky chart',
-    '拖动环顾天空 · 滚轮缩放 · 悬停看名称 · 点击天体查看资料 · 上方天体条可直接定位 · Esc 关闭':
-      'Drag to look around · scroll to zoom · hover for names · click a body for details · use the strip above to jump · Esc to close',
+    '拖动环顾天空 · 滚轮缩放 · 悬停看名称 · 点击天体查看资料 · 上方天体条可直接定位 · 键盘：方向键平移，+/- 缩放 · Esc 关闭':
+      'Drag to look around · scroll to zoom · hover for names · click a body for details · use the strip above to jump · keyboard: arrows pan, +/- zoom · Esc to close',
     /* 键里的分隔符是全角空格（U+3000），照抄 HTML 原文——半角空格匹配不到 */
     '点=恒星　菱形=深空天体　球体=行星　淡点=银河星场（示意）　虚线圈=地平线下　右下=你所在的地球':
       'dot = star　diamond = deep-sky object　sphere = planet　faint dots = Milky Way field (schematic)　dashed arc = below horizon　lower right = your Earth',

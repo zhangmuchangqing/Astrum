@@ -96,8 +96,12 @@
       head += '<span class="ar-name">' + c.esc(it.name) + '</span>' +
         '<span class="ar-meta">' + c.esc(it.size) + ' · ' + c.esc(it.kindLabel) +
         (it.width ? ' · ' + it.width + '×' + it.height : '') +
-        (it.chars ? ' · ' + it.chars + ' 字' : '') + '</span></div>';
+        (it.chars ? ' · ' + it.chars + ' 字' : '') +
+        (it.summary ? ' · ' + c.esc(it.summary) : '') + '</span>' +
+        (it.statusLabel ? '<span class="atch-status ar-status" data-status="' + c.esc(it.status || '') + '">' +
+          c.esc(it.statusLabel) + '</span>' : '') + '</div>';
       row.innerHTML = head;
+      if (it.modelUse) row.appendChild(c.el('div', 'atch-use ar-use', c.esc(it.modelUse)));
       if (it.facts && it.facts.length) {
         var grid = c.el('div', 'kv ar-kv');
         it.facts.forEach(function (p) {
