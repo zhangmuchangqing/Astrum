@@ -35,7 +35,8 @@ var STATIC_TESTS = [
   'tools/daily-test.js', 'tools/v1-2-deploy-test.js', 'tools/csptest.js', 'tools/i18n-scan.js',
   'tools/v1-4-ci-test.js', 'tools/v1-4-pages-test.js',
   'tools/module-manifest-test.js', 'tools/task-progress-test.js',
-  'tools/run-mode-view-test.js', 'tools/run-guard-test.js'
+  'tools/run-mode-view-test.js', 'tools/run-guard-test.js',
+  'tools/planner-evidence-test.js'
 ];
 var CORE_TESTS = [
   'tools/research-test.js', 'tools/task-test.js', 'tools/p0-03-test.js', 'tools/control-test.js',

@@ -79,6 +79,10 @@ jobs:
       - name: 响应代次守卫 run-guard-test
         run: node tools/run-guard-test.js
 
+      # T1 规划来源证据：模板 / LLM 开启未执行 / 成功采用 / 失败回退
+      - name: 规划来源证据 planner-evidence-test
+        run: node tools/planner-evidence-test.js
+
       - name: Worker 语法检查
         run: node --input-type=module --check < worker/cors-proxy.js
 

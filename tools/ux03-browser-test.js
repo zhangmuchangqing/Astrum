@@ -131,14 +131,15 @@ function ok(name, cond, extra) { results.push({ n: name, p: !!cond, x: extra == 
           execution:{runtimeEnabled:true,mode:'agent',executedAgents:['literature'],planner:{source:'llm'}},
           sourcePlan:{rows:[{key:'user',status:'hit'},{key:'external',status:'ok'},{key:'system',status:'hit'}]},
           cloudExpression:{sourceId:'openai',code:'ok',fallback:false},
-          attachmentsRequest:{texts:['note.txt'],images:[],status:'sent'}
+          attachmentsRequest:{texts:['note.txt'],images:[],status:'returned',payloadIncluded:true,requestAttempted:true,responseReceived:true}
         }},{state:{id:'t-act',steps:[]}});
       var line=th.querySelector('.run-actual');
       return { text:line?line.textContent:'', state:line?line.getAttribute('data-state'):'' };
     })()`, 10000);
     ok('答案实际执行摘要显示模型/Agent/附件证据', actual && /实际执行/.test(actual.text) &&
       /模型表述已调用/.test(actual.text) && /Agent 实际执行 1 个/.test(actual.text) &&
-      /模型请求已提交附件 1 个/.test(actual.text) && /规划：LLM 生成/.test(actual.text), actual && actual.text);
+      /模型请求成功返回，附件 1 个随请求提交/.test(actual.text) && /未单独验证模型是否采用/.test(actual.text) &&
+      /规划：LLM 生成/.test(actual.text), actual && actual.text);
 
     /* 5) 失败回退标注 */
     var fb = await cdp.eval(`(function(){
@@ -155,6 +156,49 @@ function ok(name, cond, extra) { results.push({ n: name, p: !!cond, x: extra == 
     })()`, 10000);
     ok('失败回退实际摘要明确标注', fb && fb.state === 'fallback' && /模型表述失败，保留证据链结论/.test(fb.text) &&
       /失败后保留本地结果/.test(fb.text) && !/模型表述已调用/.test(fb.text), fb && fb.text);
+
+    /* 5b) 历史答案/仅有 task.replanned：规划来源未记录，不默认模板或 LLM；无附件记录显示未记录 */
+    var hist = await cdp.eval(`(function(){
+      var th=document.getElementById('thread'); th.innerHTML='';
+      window.__astrum.renderAnswer({query:'历史答案',intent:'knowledge-target',targets:[],trace:[],
+        sections:[{kind:'verdict',head:'历史结论。'}],
+        meta:{register:'pop',tier:'infer',confidence:0.8,quality:{mode:'C',passed:true,issues:[],unsupportedNumbers:[]},
+          execution:{runtimeEnabled:false,mode:'control',executedAgents:[],planner:{template:'T-E',steps:3}},
+          sourcePlan:{rows:[{key:'external',status:'skipped'}]}
+        }},{state:{id:'t-hist',steps:[],events:[{type:'task.replanned',payload:{reason:'llm_plan'}}]}});
+      var line=th.querySelector('.run-actual');
+      return { text:line?line.textContent:'' };
+    })()`, 10000);
+    ok('历史答案缺少 planner.source：显示来源未记录且不默认模板/LLM', hist &&
+      /规划：来源未记录/.test(hist.text) && !/规划：模板/.test(hist.text) && !/规划：LLM 生成/.test(hist.text), hist && hist.text);
+    ok('历史答案缺少 attachmentsRequest：显示未记录且不推断未发送', hist &&
+      /附件请求：未记录（不能推断未发送）/.test(hist.text), hist && hist.text);
+
+    /* 5c) 附件请求失败/取消/仅加入 payload 的不同表述 */
+    var attPhases = await cdp.eval(`(function(){
+      function render(status, extra){
+        var th=document.getElementById('thread'); th.innerHTML='';
+        window.__astrum.renderAnswer({query:'附件阶段',intent:'knowledge-target',targets:[],trace:[],
+          sections:[{kind:'verdict',head:'阶段。'}],
+          meta:{register:'pop',tier:'infer',confidence:0.8,quality:{mode:'C',passed:true,issues:[],unsupportedNumbers:[]},
+            execution:{runtimeEnabled:false,mode:'control',executedAgents:[],planner:{source:'template',llmConfigured:false,llmAttempted:false}},
+            attachmentsRequest:Object.assign({texts:['a.txt'],images:[],status:status}, extra||{})
+          }},{state:{id:'t-'+status,steps:[]}});
+        var l=th.querySelector('.run-actual'); return l?l.textContent:'';
+      }
+      return { included:render('included',{payloadIncluded:true,requestAttempted:false}),
+        attempted:render('attempted',{payloadIncluded:true,requestAttempted:true}),
+        failed:render('failed',{payloadIncluded:true,requestAttempted:true,responseReceived:false}),
+        aborted:render('aborted',{payloadIncluded:true,requestAttempted:true,responseReceived:false}) };
+    })()`, 10000);
+    ok('附件仅加入 payload 尚未发出：不标成功', attPhases && /附件已加入模型请求内容 1 个（尚未发出）/.test(attPhases.included) &&
+      !/模型请求成功返回/.test(attPhases.included), attPhases && attPhases.included);
+    ok('附件请求发起等待响应：不标成功', attPhases && /已发起模型请求，附件 1 个随请求提交（等待响应）/.test(attPhases.attempted) &&
+      !/模型请求成功返回/.test(attPhases.attempted), attPhases && attPhases.attempted);
+    ok('附件请求失败/取消：不继续标成功', attPhases &&
+      /模型请求失败，附件 1 个曾随请求提交（未成功返回）/.test(attPhases.failed) && !/模型请求成功返回/.test(attPhases.failed) &&
+      /模型请求已取消，附件 1 个曾随请求提交/.test(attPhases.aborted) && !/模型请求成功返回/.test(attPhases.aborted),
+      JSON.stringify(attPhases));
 
     /* 6) 英文界面动态摘要 */
     var en = await cdp.eval(`(function(){

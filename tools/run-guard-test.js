@@ -38,5 +38,18 @@ ok('取消后等待中的旧响应不能通过 isCurrent', guard.isCurrent(token
 var tokenAfter = guard.begin();
 ok('取消后新请求开启新代次', guard.isCurrent(tokenAfter) === true && guard.isCurrent(tokenCancel) === false);
 
+/* 跨 Project（组合作用域）与正常任务事件：只在新请求/作用域变化时失效 */
+var scope = 'p1|projA';
+var scoped = G.create(function () { return scope; });
+var tokenS = scoped.begin();
+scope = 'p1|projB';
+ok('切换 Project 后旧请求 token 失效', scoped.isCurrent(tokenS) === false);
+var tokenS2 = scoped.begin();
+ok('同一任务多次读取与进度事件期间 token 保持有效', scoped.isCurrent(tokenS2) === true &&
+  scoped.isCurrent(tokenS2) === true && scoped.current() === tokenS2);
+var tokenS3 = scoped.begin();
+ok('新任务请求只使旧任务 token 失效，新 token 正常', scoped.isCurrent(tokenS2) === false &&
+  scoped.isCurrent(tokenS3) === true);
+
 console.log('\nRESULT ' + pass + '/' + (pass + fail));
 process.exitCode = fail ? 1 : 0;

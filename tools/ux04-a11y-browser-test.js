@@ -170,20 +170,123 @@ function ok(name, cond, extra) { results.push({ n: name, p: !!cond, x: extra == 
     ok('太阳系视图焦点进入并可 Escape 返回', solar && solar.inPanel === true && solar.role === 'dialog' &&
       solar.modal === 'true' && solar.closed === true && solar.returned === true, JSON.stringify(solar));
 
+    /* 4b) 星图键盘作用域：焦点在输入框或浏览器组合键时不劫持 */
+    var scope = await cdp.eval(`(async function(){
+      var btn=document.getElementById('skyExpand');
+      btn.focus(); btn.click();
+      await new Promise(function(r){setTimeout(r,140);});
+      var before=document.getElementById('vwVal').textContent;
+      var inp=document.getElementById('input');
+      inp.focus();
+      var evInput=new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true});
+      inp.dispatchEvent(evInput);
+      var afterInput=document.getElementById('vwVal').textContent;
+      var close=document.getElementById('vwClose');
+      close.focus();
+      var evCtrl=new KeyboardEvent('keydown',{key:'+',ctrlKey:true,bubbles:true,cancelable:true});
+      close.dispatchEvent(evCtrl);
+      var afterCtrl=document.getElementById('vwVal').textContent;
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+      await new Promise(function(r){setTimeout(r,80);});
+      return {before:before,afterInput:afterInput,afterCtrl:afterCtrl,
+        inputPrevented:evInput.defaultPrevented,ctrlPrevented:evCtrl.defaultPrevented,
+        closed:!document.getElementById('viewer').classList.contains('on')};
+    })()`, 10000);
+    ok('星图快捷键不劫持输入框与浏览器组合键', scope && scope.before === scope.afterInput &&
+      scope.before === scope.afterCtrl && scope.inputPrevented === false && scope.ctrlPrevented === false &&
+      scope.closed === true, JSON.stringify(scope));
+
+    /* 4c) 太阳系输入控件不被快捷键劫持 */
+    var solarInput = await cdp.eval(`(async function(){
+      var btn=document.getElementById('btnSolar');
+      btn.focus(); btn.click();
+      await new Promise(function(r){setTimeout(r,320);});
+      var sel=document.getElementById('solarSpeed');
+      sel.focus();
+      var ev1=new KeyboardEvent('keydown',{key:'1',bubbles:true,cancelable:true});
+      sel.dispatchEvent(ev1);
+      var evArrow=new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true});
+      sel.dispatchEvent(evArrow);
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+      await new Promise(function(r){setTimeout(r,100);});
+      return {onePrevented:ev1.defaultPrevented,arrowPrevented:evArrow.defaultPrevented,
+        closed:!document.getElementById('solar').classList.contains('on')};
+    })()`, 10000);
+    ok('太阳系快捷键不劫持 select/range 等输入控件', solarInput &&
+      solarInput.onePrevented === false && solarInput.arrowPrevented === false && solarInput.closed === true,
+      JSON.stringify(solarInput));
+
+    /* 4d) 嵌套弹层：顶层焦点约束，逐层 Esc 返回下一层触发点，再回到原触发元素 */
+    var nested = await cdp.eval(`(async function(){
+      var btn=document.getElementById('btnSettings');
+      btn.focus(); btn.click();
+      await new Promise(function(r){setTimeout(r,140);});
+      var settings=document.getElementById('settings');
+      var trigger=document.getElementById('settingsClose') || settings.querySelector('button');
+      trigger.focus();
+      window.__astrum.openSheet('coord');
+      await new Promise(function(r){setTimeout(r,100);});
+      var coord=document.getElementById('coord');
+      var inCoord=coord.contains(document.activeElement);
+      var coordModal=coord.getAttribute('aria-modal');
+      // 在 coord 内 Tab 循环：确保不跳到 settings 里的其他控件
+      var f=Array.from(coord.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href]'));
+      var last=f[f.length-1]; last.focus();
+      var evTab=new KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true});
+      last.dispatchEvent(evTab);
+      var stillCoord=coord.contains(document.activeElement);
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+      await new Promise(function(r){setTimeout(r,80);});
+      var backToTrigger=document.activeElement===trigger && settings.classList.contains('on') && !coord.classList.contains('on');
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+      await new Promise(function(r){setTimeout(r,80);});
+      return {inCoord:inCoord,coordModal:coordModal,stillCoord:stillCoord,
+        backToTrigger:backToTrigger,settingsClosed:!settings.classList.contains('on'),
+        returnedToBtn:document.activeElement===btn};
+    })()`, 10000);
+    ok('嵌套弹层只约束顶层焦点并逐层返回', nested && nested.inCoord === true && nested.coordModal === 'true' &&
+      nested.stillCoord === true && nested.backToTrigger === true && nested.settingsClosed === true &&
+      nested.returnedToBtn === true, JSON.stringify(nested));
+
+    /* 4e) 非模态侧栏/观测台不伪装为模态 */
+    var nonModal = await cdp.eval(`(async function(){
+      var sb=document.getElementById('sidebar');
+      var btnS=document.getElementById('btnSidebar');
+      if(btnS) btnS.click();
+      await new Promise(function(r){setTimeout(r,80);});
+      var obs=document.getElementById('obsPanel');
+      var btnO=document.getElementById('btnObs');
+      if(btnO) btnO.click();
+      await new Promise(function(r){setTimeout(r,80);});
+      var out={sbRole:sb.getAttribute('role'),sbModal:sb.getAttribute('aria-modal'),
+        obsRole:obs.getAttribute('role'),obsModal:obs.getAttribute('aria-modal')};
+      sb.classList.remove('on'); obs.classList.remove('on');
+      var scrim=document.getElementById('scrim'); if(scrim) scrim.classList.remove('on');
+      return out;
+    })()`, 10000);
+    ok('非模态侧栏/观测台不具备 dialog/aria-modal', nonModal &&
+      nonModal.sbModal == null && nonModal.obsModal == null &&
+      nonModal.sbRole !== 'dialog' && nonModal.obsRole !== 'dialog', JSON.stringify(nonModal));
+
     /* 5) 窄屏与 200% 缩放等价视口：关键控件可达且无阻断横向溢出 */
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
     await sleep(150);
     var narrow = await cdp.eval(`(function(){
       var over=document.documentElement.scrollWidth>window.innerWidth+1;
       function vis(id){var e=document.getElementById(id);if(!e)return false;var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.left<window.innerWidth;}
+      var se=document.getElementById('btnSettings'); se.focus(); var scs=getComputedStyle(se); var sr=se.getBoundingClientRect();
       return {over:over,sw:document.documentElement.scrollWidth,iw:window.innerWidth,
-        input:vis('input'),send:vis('send'),settings:vis('btnSettings'),attach:vis('btnAttach'),mode:vis('runModeLine')};
+        input:vis('input'),send:vis('send'),settings:vis('btnSettings'),attach:vis('btnAttach'),mode:vis('runModeLine'),
+        focusRing:scs.outlineStyle!=='none' && parseFloat(scs.outlineWidth)>0,
+        inViewport:sr.left>=0 && sr.right<=window.innerWidth+1};
     })()`);
-    ok('390px 窄屏关键操作可达', narrow && !narrow.over && narrow.input && narrow.send && narrow.settings && narrow.attach && narrow.mode, JSON.stringify(narrow));
+    ok('390px 窄屏关键操作可达', narrow && !narrow.over && narrow.input && narrow.send && narrow.settings && narrow.attach && narrow.mode &&
+      narrow.focusRing && narrow.inViewport, JSON.stringify(narrow));
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 640, height: 600, deviceScaleFactor: 1, mobile: false });
     await sleep(120);
-    var zoom = await cdp.eval(`(function(){return {over:document.documentElement.scrollWidth>window.innerWidth+1,sw:document.documentElement.scrollWidth,iw:window.innerWidth};})()`);
-    ok('200% 缩放等价视口无阻断横向溢出', zoom && !zoom.over, JSON.stringify(zoom));
+    var zoom = await cdp.eval(`(function(){var ids=['input','send','btnSettings','btnAttach','runModeLine'];var vis={};ids.forEach(function(id){var e=document.getElementById(id);var r=e?e.getBoundingClientRect():null;vis[id]=!!r&&r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;});return {over:document.documentElement.scrollWidth>window.innerWidth+1,sw:document.documentElement.scrollWidth,iw:window.innerWidth,vis:vis};})()`);
+    ok('200% 缩放等价视口无阻断横向溢出且关键控件可达', zoom && !zoom.over &&
+      zoom.vis && Object.keys(zoom.vis).every(function(k){return zoom.vis[k];}), JSON.stringify(zoom));
     await cdp.send('Emulation.clearDeviceMetricsOverride');
 
     /* 6) 英文界面动态摘要与静态翻译 */
