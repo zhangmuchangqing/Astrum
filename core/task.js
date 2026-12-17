@@ -93,44 +93,32 @@
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
   ];
 
-  /** @returns {string} 当前时间的 ISO 8601 字符串 */
   function nowIso() {
     return new Date().toISOString();
   }
 
-  /** @returns {string} 新的任务 ID */
   function nextId() {
     idSeq += 1;
     return 'tsk_' + Date.now().toString(36) + '_' + idSeq.toString(36);
   }
 
-  /** @param {unknown} v @returns {boolean} 是否为数组 */
   function isArray(v) {
     return Object.prototype.toString.call(v) === '[object Array]';
   }
 
-  /** @param {unknown} v @returns {boolean} 是否为普通对象 */
   function isPlainObject(v) {
     return v !== null && typeof v === 'object' && !isArray(v);
   }
 
-  /** @param {unknown} v @returns {boolean} 是否为有限数字 */
   function isFiniteNumber(v) {
     return typeof v === 'number' && isFinite(v);
   }
 
-  /** @param {Array<unknown>} list @param {unknown} v @returns {boolean} 列表是否包含该值 */
   function includes(list, v) {
     return list.indexOf(v) >= 0;
   }
 
   /* 结构化错误：同时携带 code / path / from / to / reason，便于测试断言 */
-  /**
-   * @param {string} code
-   * @param {string} message
-   * @param {Record<string, unknown>} [extra]
-   * @returns {Error}
-   */
   function TaskError(code, message, extra) {
     var err = new Error(message);
     err.name = 'AstroTaskError';
@@ -143,17 +131,14 @@
     return err;
   }
 
-  /** @param {string} code @param {string} message @param {string} [path] @returns {never} */
   function fail(code, message, path) {
     throw TaskError(code, message, { path: path });
   }
 
-  /** @param {unknown} v @returns {Array<unknown>} */
   function cloneArray(v) {
     return isArray(v) ? v.slice() : [];
   }
 
-  /** @param {unknown} value @returns {string} 稳定排序后的 JSON 文本 */
   function canonicalJSON(value) {
     if (value === null || typeof value === 'undefined') return 'null';
     var t = typeof value;
@@ -210,7 +195,6 @@
     return ((x >>> n) | (x << (32 - n))) >>> 0;
   }
 
-  /** @param {string} text @returns {string} 小写十六进制 SHA-256 */
   function sha256Hex(text) {
     var bytes = utf8Bytes(String(text));
     var len = bytes.length;
@@ -270,7 +254,6 @@
     return hex(h0) + hex(h1) + hex(h2) + hex(h3) + hex(h4) + hex(h5) + hex(h6) + hex(h7);
   }
 
-  /** @param {unknown} args @returns {string} */
   function computeInputHash(args) {
     return sha256Hex(canonicalJSON(args == null ? {} : args));
   }
@@ -279,12 +262,10 @@
      1. Phase / Step / Budget / Event 构造
      ============================================================ */
 
-  /** @param {string} phase @returns {boolean} */
   function isTerminal(phase) {
     return includes(TERMINAL_PHASES, phase);
   }
 
-  /** @param {string} level @returns {TaskBudget} */
   function makeBudget(level) {
     var key = includes(['L1', 'L2', 'L3', 'L4'], level) ? level : 'L1';
     var limit = BUDGET_LIMITS[key];
@@ -298,7 +279,6 @@
 
   /* P3：旧任务预算可能缺少新增字段（如 recoveries）；读取时按档位补齐默认值，
    * 不改变已记录的 used，保证 schemaVersion=1 的旧任务仍可加载。 */
-  /** @param {Record<string, unknown>} [budget] @param {string} [level] @returns {TaskBudget} */
   function normalizeBudget(budget, level) {
     if (!budget) return makeBudget(level || 'L1');
     var key = includes(['L1', 'L2', 'L3', 'L4'], budget.level) ? budget.level
@@ -320,7 +300,6 @@
     return out;
   }
 
-  /** @param {Record<string, unknown>} [input] @returns {TaskStep} */
   function makeStep(input) {
     input = input || {};
     var args = input.args == null ? {} : input.args;
@@ -422,11 +401,6 @@
     };
   }
 
-  /**
-   * 创建任务状态对象
-   * @param {TaskState} [input]
-   * @returns {TaskState}
-   */
   function create(input) {
     input = input || {};
     var created = input.createdAt || nowIso();
@@ -467,13 +441,11 @@
     };
   }
 
-  /** @param {TaskState} state @returns {string} */
   function toJSON(state) {
     /* 只保留可序列化数据；函数无法进入 JSON，循环引用会在此明确报错。 */
     return JSON.stringify(state);
   }
 
-  /** @param {string|Record<string, unknown>} json @returns {TaskState} */
   function fromJSON(json) {
     var obj = json;
     if (typeof json === 'string') obj = JSON.parse(json);
@@ -489,7 +461,6 @@
      3. 不变量与结构校验
      ============================================================ */
 
-  /** @param {TaskState} state @returns {void} */
   function validate(state) {
     if (!isPlainObject(state)) fail('E_STATE_SHAPE', '$ 必须是 TaskState 对象', '$');
     if (state.schemaVersion !== 1) fail('E_STATE_SCHEMA', '$.schemaVersion 必须为 1', '$.schemaVersion');
@@ -680,7 +651,6 @@
     );
   }
 
-  /** @param {string} from @param {string} to @param {Record<string, unknown>} [ctx] @returns {void} */
   function assertValidTransition(from, to, ctx) {
     if (!includes(PHASES, from)) invalidTransition(from, to, '未知的 from 状态');
     if (!includes(PHASES, to)) invalidTransition(from, to, '未知的 to 状态');
@@ -715,7 +685,6 @@
     return true;
   }
 
-  /** @param {TaskState} state @param {string} to @param {Record<string, unknown>} [ctx] @returns {TaskState} */
   function transition(state, to, ctx) {
     assertValidTransition(state.phase, to, ctx);
     var from = state.phase;
@@ -726,7 +695,6 @@
     return state;
   }
 
-  /** @param {string} from @param {string} to @param {Record<string, unknown>} [ctx] @returns {boolean} */
   function canTransition(from, to, ctx) {
     try {
       assertValidTransition(from, to, ctx);
@@ -740,7 +708,6 @@
      5. Event 追加（只追加、无总线）
      ============================================================ */
 
-  /** @param {TaskState} state @param {string} type @param {Record<string, unknown>} [payload] @param {string} [stepId] @returns {TaskEvent} */
   function appendEvent(state, type, payload, stepId) {
     if (!isArray(state.events)) fail('E_STATE_EVENTS', '$.events 必须是数组', '$.events');
     if (!includes(EVENT_TYPES, type)) fail('E_EVENT_TYPE', '事件 type 不在枚举范围: ' + type, '$.events.type');
@@ -760,7 +727,6 @@
 
   /* P1：检查点只记录可恢复所需的最小快照，不复制正文。
    * 调用方负责避免在 running 中间态写入。 */
-  /** @param {TaskState} state @param {Record<string, unknown>} [meta] @returns {Record<string, unknown>} */
   function addCheckpoint(state, meta) {
     meta = meta || {};
     if (!isArray(state.checkpoints)) fail('E_STATE_CHECKPOINTS', '$.checkpoints 必须是数组', '$.checkpoints');
@@ -841,7 +807,6 @@
      6. 预算辅助（只做结构约束，不实现调度）
      ============================================================ */
   /* V2 P0-E：成本聚合。只累计真实 usage；无价格表时 estimatedCost 保持 null。 */
-  /** @param {TaskState} state @param {Record<string, unknown>} usage @param {Record<string, unknown>} [meta] @returns {TaskCost|null} */
   function addCost(state, usage, meta) {
     if (!state) return null;
     var c = state.cost || {
@@ -862,14 +827,7 @@
     return c;
   }
 
-  /**
-   * 检查预算是否可负担
-   * @param {TaskBudget} budget
-   * @param {Record<string, number>} [delta]
-   * @returns {boolean}
-   */
-  function canAfford(budget, delta) {
-    delta = delta || {};
+  function canAfford(budget, delta) {    delta = delta || {};
     var k;
     for (k in delta) {
       if (Object.prototype.hasOwnProperty.call(delta, k) && includes(BUDGET_FIELDS, k)) {
@@ -879,7 +837,6 @@
     return true;
   }
 
-  /** @param {TaskBudget} budget @param {Record<string, number>} [delta] @returns {TaskBudget} */
   function spend(budget, delta) {
     delta = delta || {};
     var next = {}, k;

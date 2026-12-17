@@ -1721,33 +1721,6 @@ details.tip .body b { color: var(--ink-2); }
 .ev-badge.ok { color: #1a7d5b; background: rgba(26, 125, 91, 0.08); border-color: rgba(26, 125, 91, 0.22); }
 .ev-badge.pending { color: #a86212; background: rgba(200, 121, 31, 0.09); border-color: rgba(200, 121, 31, 0.26); }
 .ev-badge.weak { color: var(--muted-2); background: var(--surface-2); border-color: var(--line-soft); }
-/* 置信度徽章：与其他 ev-badge 共存，颜色由内联状态色驱动，作为圆点/提示标记 */
-.ev-badge.ev-status {
-  display: inline-flex; align-items: center; gap: 4px;
-  margin-left: 6px; padding: 0 6px; line-height: 1.6;
-  background: transparent; border-color: currentColor;
-  font-size: 11px; cursor: help; vertical-align: middle;
-}
-:root[data-theme="night"] .ev-badge.ev-status { filter: brightness(1.35); }
-.simple-flag {
-  display: inline-block; margin: 0 0 8px; padding: 1px 8px;
-  border-radius: 999px; border: 1px solid var(--line);
-  font-size: 11px; color: var(--muted);
-}
-/* 调试模式性能面板（?debug=1） */
-.perf-bar {
-  margin-top: 12px; padding: 10px 12px;
-  border: 1px dashed var(--line); border-radius: 10px;
-  background: var(--surface-2); font-size: 12px;
-}
-.perf-bar .perf-metrics table { width: 100%; border-collapse: collapse; }
-.perf-bar .perf-metrics th { text-align: left; font-weight: 500; color: var(--muted); padding: 2px 8px 2px 0; }
-.perf-bar .perf-metrics td.v { text-align: right; font-family: var(--mono); color: var(--ink); }
-.perf-chart { margin-top: 8px; overflow-x: auto; }
-.perf-chart canvas { display: block; max-width: 100%; height: auto; }
-.perf-empty { color: var(--muted); font-size: 12px; }
-.fr-sentinel { height: 1px; }
-.fr-more-list { margin: 8px auto 0; display: block; }
 
 /* 来源冲突：并列展示，不擅自择一 */
 .conflict-box {

@@ -8,17 +8,6 @@
   var R = root.AstroAnswerSections;
   if (!R) return;
 
-  function confidenceBadgeNode(s, c) {
-    var B = root.AstroConfidenceBadge;
-    if (B && typeof B.render === 'function') {
-      try { var b = B.render(s, c); if (b) return b; } catch (e) { /* 回退占位 */ }
-    }
-    var fb = c.el('span', 'ev-badge ev-status ev-unknown', '?');
-    fb.title = '置信度未知';
-    if (typeof fb.setAttribute === 'function') fb.setAttribute('aria-label', '置信度未知');
-    return fb;
-  }
-
   function renderVerdict(s, c) {
     var wrap = c.el('div', 'sec');
     var highlight = c.mode === 'C' || c.mode === 'D' || c.mode === 'E';
@@ -58,11 +47,8 @@
 
   function renderEvidence(s, c) {
     var wrap = c.el('div', 'sec');
-    var titleEl = c.el('div', 'sec-title');
-    titleEl.innerHTML = c.esc(s.title || '依据') +
-      (s.status ? '<span class="st st-' + s.status + '">' + c.statusLabel(s.status) + '</span>' : '');
-    if (s.evidenceStatus || s.evidenceGate) titleEl.appendChild(confidenceBadgeNode(s, c));
-    wrap.appendChild(titleEl);
+    wrap.innerHTML = '<div class="sec-title">' + c.esc(s.title || '依据') +
+      (s.status ? '<span class="st st-' + s.status + '">' + c.statusLabel(s.status) + '</span>' : '') + '</div>';
     var dataItems = [], metaItems = [];
     (s.items || []).forEach(function (it) {
       (/[0-9]/.test(String(it.value)) ? dataItems : metaItems).push(it);

@@ -153,13 +153,6 @@
     '机构报道': 'Reports',
     '长期阵地': 'Standing sources',
     '打开原文': 'Open source',
-    '显示更多（剩余 {0} 条）': 'Show more ({0} remaining)',
-    '简明模式': 'Concise mode',
-    '置信度未知': 'Confidence unknown',
-    '总耗时': 'Total time',
-    '章节数': 'Sections',
-    '平均每节': 'Avg per section',
-    '无性能数据': 'No performance data',
     '围绕它提问': 'Ask about it',
     '同步于 ': 'Synced ',
     '。内容来自公开接口，未经本项目核验，因此不参与答案推理；引用前请打开原文核对。':

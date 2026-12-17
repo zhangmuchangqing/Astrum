@@ -64,18 +64,6 @@ jobs:
       - name: 英文残留基线 i18n-scan
         run: node tools/i18n-scan.js --quiet --max=0
 
-      # 搜索缓存 / 输入防抖 / 渲染性能日志 / 置信度徽章
-      - name: 新增离线测试 search-cache / debounce / perf-logger / badge
-        run: |
-          node tools/search-cache-test.js
-          node tools/debounce-test.js
-          node tools/perf-logger-test.js
-          node tools/badge-test.js
-
-      # TypeScript 阶段 1：离线结构契约校验（CI 手动 types workflow 另跑 tsc）
-      - name: 类型契约 check-types
-        run: node tools/check-types.js
-
       - name: Worker 语法检查
         run: node --input-type=module --check < worker/cors-proxy.js
 

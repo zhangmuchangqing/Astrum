@@ -8,22 +8,6 @@
   var R = root.AstroAnswerSections;
   if (!R) return;
 
-  /* 置信度徽章：模块缺失时显示 "?" 占位，不影响章节渲染。 */
-  function confidenceBadgeNode(s, c) {
-    var B = root.AstroConfidenceBadge;
-    if (B && typeof B.render === 'function') {
-      try { var b = B.render(s, c); if (b) return b; } catch (e) { /* 回退占位 */ }
-    }
-    var fb = c.el('span', 'ev-badge ev-status ev-unknown', '?');
-    fb.title = '置信度未知';
-    if (typeof fb.setAttribute === 'function') fb.setAttribute('aria-label', '置信度未知');
-    return fb;
-  }
-
-  function hasIntersectionObserver() {
-    return typeof root.IntersectionObserver === 'function';
-  }
-
   /* 证据条目的元信息、徽标与卡片拆分，避免单个渲染函数承担全部条件分支。 */
   function webMetaHtml(it, c) {
     var meta2 = [];
@@ -97,56 +81,9 @@
     if (s.note) wrap.appendChild(c.el('div', 'sec-note', c.esc(c.tn(s.note))));
 
     var list = c.el('div', 'web-list');
-    var items = s.items || [];
-    var pageSize = 20;
-    var shown = 0;
-    var moreBtn = null;
-    var sentinel = null;
-    var observer = null;
-
-    function appendChunk(n) {
-      var end = Math.min(items.length, shown + n);
-      var frag = (c.doc && typeof c.doc.createDocumentFragment === 'function') ? c.doc.createDocumentFragment() : null;
-      var host = frag || list;
-      for (; shown < end; shown++) host.appendChild(webItemRow(items[shown], c));
-      if (frag) list.appendChild(frag);
-    }
-    function cleanupMore() {
-      if (observer) { try { observer.disconnect(); } catch (e) { /* ignore */ } observer = null; }
-      if (moreBtn && moreBtn.parentNode) moreBtn.parentNode.removeChild(moreBtn);
-      if (sentinel && sentinel.parentNode) sentinel.parentNode.removeChild(sentinel);
-      moreBtn = null;
-      sentinel = null;
-    }
-    function loadMore() {
-      appendChunk(pageSize);
-      if (shown >= items.length) { cleanupMore(); return; }
-      if (moreBtn) moreBtn.textContent = c.esc(c.T('显示更多（剩余 {0} 条）', items.length - shown));
-      if (observer && sentinel) {
-        try { observer.unobserve(sentinel); observer.observe(sentinel); } catch (e) { /* ignore */ }
-      }
-    }
-    if (!hasIntersectionObserver() || items.length <= pageSize) {
-      /* 老浏览器降级：无 IntersectionObserver 时一次性渲染全部条目 */
-      appendChunk(items.length || pageSize);
-    } else {
-      appendChunk(pageSize);
-      if (shown < items.length) {
-        moreBtn = c.el('button', 'btn-ghost web-more', c.esc(c.T('显示更多（剩余 {0} 条）', items.length - shown)));
-        moreBtn.type = 'button';
-        moreBtn.addEventListener('click', loadMore);
-        list.appendChild(moreBtn);
-        sentinel = c.el('div', 'web-more-sentinel');
-        if (sentinel.style) sentinel.style.height = '1px';
-        list.appendChild(sentinel);
-        try {
-          observer = new root.IntersectionObserver(function (entries) {
-            entries.forEach(function (en) { if (en && en.isIntersecting) loadMore(); });
-          }, { root: null, rootMargin: '200px' });
-          observer.observe(sentinel);
-        } catch (e) { observer = null; }
-      }
-    }
+    (s.items || []).forEach(function (it) {
+      list.appendChild(webItemRow(it, c));
+    });
     wrap.appendChild(list);
     return wrap;
   }
@@ -246,12 +183,9 @@
   function renderCitation(s, c) {
     var wrap = c.el('div', 'sec sec-citation');
     var vlabel = { 'verified': '可溯源', 'partially-verified': '部分待核验', 'no-source-url': '缺少原文链接', 'no-evidence': '无检索证据' };
-    var titleEl = c.el('div', 'sec-title');
-    titleEl.innerHTML = c.esc(c.tn(s.title || '引用核验')) +
+    wrap.innerHTML = '<div class="sec-title">' + c.esc(c.tn(s.title || '引用核验')) +
       '<span class="st ' + (s.verdict === 'verified' ? 'st-established' : 'st-emerging') + '">' +
-      c.esc(c.tn(vlabel[s.verdict] || s.verdict)) + '</span>';
-    if (s.verdict) titleEl.appendChild(confidenceBadgeNode({ verdict: s.verdict }, c));
-    wrap.appendChild(titleEl);
+      c.esc(c.tn(vlabel[s.verdict] || s.verdict)) + '</span></div>';
     wrap.appendChild(c.el('div', 'cit-line',
       '共 ' + (s.total || 0) + ' 条证据 · ' + c.tn('可溯源') + ' ' + (s.supported || 0) +
       ' · ' + c.tn('待核验') + ' ' + (s.pending || 0)));
@@ -282,12 +216,9 @@
   function renderEvidenceGate(s, c) {
     var wrap = c.el('div', 'sec sec-evidence-gate');
     var g0 = s.gate || {};
-    var titleEl = c.el('div', 'sec-title');
-    titleEl.innerHTML = c.esc(s.title || '证据充分性') +
+    wrap.innerHTML = '<div class="sec-title">' + c.esc(s.title || '证据充分性') +
       '<span class="st ' + (g0.status === 'VERIFIED' ? 'st-established' : 'st-emerging') + '">' +
-      c.esc(c.tn(g0.status || '未评估')) + '</span>';
-    if (g0.status) titleEl.appendChild(confidenceBadgeNode({ evidenceStatus: g0.status }, c));
-    wrap.appendChild(titleEl);
+      c.esc(c.tn(g0.status || '未评估')) + '</span></div>';
     var gt = c.el('div', 'kv kv-meta');
     [['合格证据', g0.validEvidenceCount], ['辅助证据', g0.auxiliaryEvidenceCount],
      ['无法确认', g0.unknownEvidenceCount], ['已排除', g0.offTopicEvidenceCount],

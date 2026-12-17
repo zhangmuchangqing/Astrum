@@ -5,39 +5,6 @@
  */
 (function (root) {
   'use strict';
-
-  /* 输入防抖工具（供界面筛选与检索入口复用）：
-   * 连续触发只在最后一次触发后 delay 毫秒执行一次；支持 cancel/flush。 */
-  function debounce(fn, delay) {
-    var timer = null;
-    var lastCtx = null;
-    var lastArgs = null;
-    function invoke() {
-      timer = null;
-      var ctx = lastCtx, args = lastArgs;
-      lastCtx = null;
-      lastArgs = null;
-      return fn.apply(ctx, args);
-    }
-    function wrapped() {
-      lastCtx = this;
-      lastArgs = arguments;
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(invoke, delay == null ? 300 : delay);
-    }
-    wrapped.cancel = function () {
-      if (timer) { clearTimeout(timer); timer = null; }
-      lastCtx = null;
-      lastArgs = null;
-    };
-    wrapped.flush = function () {
-      if (!timer) return undefined;
-      clearTimeout(timer);
-      return invoke();
-    };
-    return wrapped;
-  }
-
   function create(deps) {
     'use strict';
     var classifyError = deps.classifyError;
@@ -48,33 +15,6 @@
     var AVAILABILITY = deps.AVAILABILITY;
     var ENDPOINT_CHAIN = deps.endpoints;
     var ACTIVE_CHAIN = deps.activeEndpoints;
-
-    /* 搜索结果 LRU（纯内存，key = 归一化查询 + 可序列化选项）。
-     * 缺失 AstroSearchCache 模块时自动跳过，不改变既有行为。 */
-    function searchLru() {
-      var cache = root.AstroSearchCache;
-      return cache && typeof cache.get === 'function' && typeof cache.set === 'function' ? cache : null;
-    }
-    function searchOptsKey(opts) {
-      var out = {};
-      Object.keys(opts || {}).sort().forEach(function (k) {
-        if (k === 'signal' || k === 'skipCache') return;
-        var v = opts[k];
-        if (typeof v === 'function' || typeof v === 'undefined') return;
-        out[k] = v;
-      });
-      return JSON.stringify(out);
-    }
-    function cloneSearchResult(r) {
-      var out = {};
-      Object.keys(r || {}).forEach(function (k) {
-        var v = r[k];
-        out[k] = Array.isArray(v) ? v.slice() : v;
-      });
-      out.cached = true;
-      out.ms = 0;
-      return out;
-    }
 
       /* ---------- 端点健康度、熔断与结果缓存 ---------- */
       var HEALTH = {};        /* id -> {ok, fails, cooldownUntil, lastErr, lastMs, total, success, cached} */
@@ -330,20 +270,6 @@
         qs = uniq;
         if (!qs.length) return Promise.resolve({ items: [], calls: 0, errors: [], truncated: false });
 
-        /* 缓存查询：skipCache 或带 signal 的调用不读写内存缓存，
-         * 避免绕过取消语义或破坏既有缓存失效测试。 */
-        var cache = searchLru();
-        var useLru = !!(cache && !opts.skipCache && !opts.signal);
-        var lruKey = '';
-        if (useLru) {
-          lruKey = JSON.stringify({ queries: qs, opts: searchOptsKey(opts) });
-          var hitLru = cache.get(lruKey);
-          if (hitLru) {
-            if (typeof setStatus === 'function') setStatus('web', 'ready', '缓存命中');
-            return Promise.resolve(cloneSearchResult(hitLru));
-          }
-        }
-
         var wantTypes = opts.types && opts.types.length ? opts.types : null;
         var maxCalls = opts.maxCalls == null ? 12 : opts.maxCalls;
         var budgetMs = opts.budgetMs == null ? 9000 : opts.budgetMs;
@@ -456,7 +382,7 @@
           }).filter(function (p) { return p.attempted; }).concat(skippedProviders);
           setStatus('web', deduped.items.length ? 'ready' : 'error',
             deduped.items.length ? '在线 · ' + eps.map(function (e) { return e.name; }).join('/') : '全部端点不可用');
-          var result = {
+          return {
             items: deduped.items, calls: calls, errors: errors,
             duplicates: deduped.duplicates,
             providerStats: providerStats,
@@ -465,10 +391,6 @@
             ms: Date.now() - t0,
             endpoints: eps.map(function (e) { return e.id; })
           };
-          if (useLru && result.items.length && !result.truncated) {
-            try { cache.set(lruKey, cloneSearchResult(result)); } catch (e) { /* 缓存失败不影响返回 */ }
-          }
-          return result;
         });
       }
 
@@ -572,5 +494,5 @@
       }
     };
   }
-  root.AstroSourceSearch = { create: create, debounce: debounce };
+  root.AstroSourceSearch = { create: create };
 })(typeof window !== 'undefined' ? window : globalThis);
