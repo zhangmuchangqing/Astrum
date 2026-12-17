@@ -75,3 +75,12 @@
 - **UX-03 异步保护**：`AstroRunGuard` 以 `seq + Profile` 令牌隔离旧响应、取消后晚到响应与跨 Profile 响应；`ask` 每次有效提交开启新代次，取消使旧令牌失效；新配置只影响后续请求，不改写已执行答案的来源说明。
 - **UX-04 键盘与焦点**：设置/反馈/抽屉/来源/观测台/星图/太阳系弹层具备 `role=dialog`、`aria-modal`、Tab 循环、Escape 关闭与焦点返回（触发元素失效时回退到可见控件）；星图支持方向键平移、`+/-` 缩放、Esc 关闭；保留太阳系原有 Tab 语义；窄屏与 200% 缩放无阻断横向溢出；动态状态维持既有 `role=status`/`aria-live` 克制播报。
 - **测试**：新增 `run-mode-view-test.js`、`run-guard-test.js`、`ux03-browser-test.js`、`ux04-a11y-browser-test.js`，已纳入本地 `v1-4-ci-test.js` 与 `.github/workflows/test.yml`（仅本地修改，未触发远端工作流）。
+
+## 8. 发布前审计修正（T1–T4，本地待推送）
+
+- **规划来源证据**：`core/control.js` 在本次运行结果中显式记录 `planning = {source:'template'|'llm', configured, attempted, fallback, reason, replannedTemplate}`（不写入 TaskState 持久化结构）；只有 LLM 规划成功并采用才为 `llm`，失败/非法输出回退模板时保留 `attempted/fallback/reason`，后续 `critical_failed` 重规划只标 `replannedTemplate`。`core/app.js` 的 `meta.execution.planner` 只读取该字段；`core/run-mode-view.js` 对历史缺少 `planner.source` 的答案返回“规划来源未记录”，不再由 `task.replanned` 或事件推断。
+- **网络状态语义**：`AstroRunModeView` 删除把 `navigator.onLine` 当“联网可用”的 `available` 布尔，改为 `browserOnline + providerVerified:false`；界面只显示“浏览器报告在线/离线”，并说明不代表 Provider 可访问或检索成功。计划、请求与来源成功状态分别来自计划投影、附件请求记录与 `sourcePlan`。
+- **附件请求阶段**：`streamAnswer` 通过 `attachmentRequestRecord/markAttachmentAttempted/markAttachmentOutcome` 区分 `included → attempted → returned/failed/aborted`；仅在 payload 真正含附件时创建记录，失败/取消不显示成功；界面明确“成功返回不等于模型采用”；历史答案缺少 `attachmentsRequest` 显示“附件请求：未记录（不能推断未发送）”。
+- **RunGuard 完整性**：`runScopeKey` 绑定 Profile + Project；`ask` 的 setTimeout 及 web/cloud 研究 Promise 回调在更新 DOM 前检查代次；`streamAnswer` 的 delta/settle 检查代次与已停止状态，旧答案请求结果只更新自身元数据不写当前 DOM；resume 保留独立 task id / revision / Profile 校验，并额外防止跨作用域或新提问后旧恢复结果回写；`offerResumeTask` 异步列表回写前检查作用域。
+- **弹层与键盘**：新增 `modalStack`，仅 `#viewer/#solar` 与 sheet 类模态弹层进入栈，侧栏/观测台/来源 popover 不伪装为模态也不约束 Tab；嵌套弹层按栈只约束顶层，逐层关闭后返回下一层触发点或原触发元素；星图/太阳系快捷键仅在顶层活动且事件目标非输入/可编辑控件、非 Ctrl/Meta/Alt 组合键时生效；`Escape` 优先关闭顶层弹层。
+- **新增测试**：`tools/planner-evidence-test.js`（规划来源四种场景 + 后续模板重规划标记）；扩展 `run-mode-view-test.js`、`run-guard-test.js`、`ux03-browser-test.js`、`ux04-a11y-browser-test.js` 覆盖历史答案、附件阶段、跨 Project、输入框/组合键不劫持、嵌套弹层、非模态侧栏、390px/640px 焦点环与可达性。已全部纳入本地 CI 清单。
