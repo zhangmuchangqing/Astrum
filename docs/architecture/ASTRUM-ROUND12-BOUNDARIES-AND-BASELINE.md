@@ -36,6 +36,7 @@
 - 启动守卫读取清单，必需模块缺失时显示 `全局名 (脚本路径)`；清单缺失时才退回内置 `FALLBACK` 列表。
 - `tools/module-manifest-test.js` 校验：清单 ↔ `index.html` 顺序 ↔ 依赖先后 ↔ 启动守卫 fallback ↔ CSP 内联哈希 ↔ `csptest` 探针顺序 ↔ `build-standalone` 顺序 ↔ Pages 白名单。
 - 修改 `index.html` 内联守卫后必须运行 `node tools/sync-csp-hash.js` 与 `node tools/build-standalone.js`。
+- UX-03 新增两个必需模块并按序接入清单、页面加载、启动守卫、探针与 standalone：`core/run-mode-view.js`（`AstroRunModeView`，纯展示投影，无路由/状态权威）与 `core/run-guard.js`（`AstroRunGuard`，UI 请求代次守卫）；均在 `core/task-progress.js` 之前加载。
 
 ## 4. 阶段 A 基线与性能判断（PERF）
 
@@ -65,3 +66,12 @@
 当前仓库零运行时依赖、无锁文件，构建/测试只用 Node 内置模块；上一轮引入的 `package.json`、`tsconfig.json`、`src/types.d.ts` 与在线安装 TypeScript 的 workflow 已回退（存在大量 `any`、未锁版本、违反部署零工具链约束）。
 
 **本轮结论：暂不引入类型检查工具链。** 适合试点的是 `core/settings-model.js` 与 `core/answer-plan.js` 这类纯数据/纯函数边界；后续若引入，需用户批准新增 devDependency + lockfile，固定 TypeScript 精确版本，仅开发期运行 `tsc --noEmit`，且不进入 `_site`/standalone。届时 JSDoc 类型必须从现有测试 fixture 与持久化字段推导，外部 JSON/存储/模型输出仍保留运行时校验。
+
+## 7. 回退核验与 UX-03/UX-04（本地待推送）
+
+- **T0 回退核验**：`b08e4fc..8716d2b` 差异与 `git grep` 未发现远程搜索 LRU/localStorage 缓存、`?simple=1` 简明模式、彩色置信度徽章、自制火焰图/默认性能遥测、未锁定 TypeScript 工具链或大量 `any` 声明残留；`origin/refactor/ui-polish-2026-12-15` 为 `8716d2b` 祖先（本地领先 2 个提交，可 fast-forward，未 push）。
+- **UX-03 运行模式**：`core/run-mode-view.js` 区分 `configured`（已配置/可用）、`planned`（本次计划，提交前）与 `actual`（答案 `meta.execution`/`sourcePlan`/`cloudExpression`/`llmExecution`/`attachmentsRequest` 证据）；`#runModeLine` 在输入区显示配置摘要、提交后显示本次计划；答案内 `.run-actual` 只陈述真实记录，无伪 Agent/联网/发送；失败回退单独标注 `data-state="fallback"`。
+- **UX-03 附件**：`app.js` 在加入文件时即创建 `parsing` 占位项，按 `attachments.js` 真实状态渲染（解析中/成功/部分成功/不支持/超限/失败）；明确“本机浏览器解析”与“仅选择云端/设备模型且本次实际附带才提交”；`streamAnswer` 在模型请求真正携带附件时记录 `meta.attachmentsRequest`，不把未发送内容自动加入请求，不展示正文/密钥。
+- **UX-03 异步保护**：`AstroRunGuard` 以 `seq + Profile` 令牌隔离旧响应、取消后晚到响应与跨 Profile 响应；`ask` 每次有效提交开启新代次，取消使旧令牌失效；新配置只影响后续请求，不改写已执行答案的来源说明。
+- **UX-04 键盘与焦点**：设置/反馈/抽屉/来源/观测台/星图/太阳系弹层具备 `role=dialog`、`aria-modal`、Tab 循环、Escape 关闭与焦点返回（触发元素失效时回退到可见控件）；星图支持方向键平移、`+/-` 缩放、Esc 关闭；保留太阳系原有 Tab 语义；窄屏与 200% 缩放无阻断横向溢出；动态状态维持既有 `role=status`/`aria-live` 克制播报。
+- **测试**：新增 `run-mode-view-test.js`、`run-guard-test.js`、`ux03-browser-test.js`、`ux04-a11y-browser-test.js`，已纳入本地 `v1-4-ci-test.js` 与 `.github/workflows/test.yml`（仅本地修改，未触发远端工作流）。
