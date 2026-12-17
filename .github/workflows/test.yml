@@ -238,6 +238,10 @@ jobs:
       - name: V2 模型与快照契约 p2-llm-contract-test
         run: node tools/p2-llm-contract-test.js
 
+      # V2 P3：LLM 规划器（mock 模型，离线、确定性，代表当前规划契约）
+      - name: V2 LLM 规划器 p3-llm-planner-test
+        run: node tools/p3-llm-planner-test.js
+
       - name: V1.5 TaskStore 压力 v1-5-store-stress-test
         run: node --expose-gc tools/v1-5-store-stress-test.js
 
