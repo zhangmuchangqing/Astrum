@@ -72,6 +72,13 @@ jobs:
       - name: 任务进度模型 task-progress-test
         run: node tools/task-progress-test.js
 
+      # UX-03 运行模式投影与旧响应代次守卫
+      - name: 运行模式投影 run-mode-view-test
+        run: node tools/run-mode-view-test.js
+
+      - name: 响应代次守卫 run-guard-test
+        run: node tools/run-guard-test.js
+
       - name: Worker 语法检查
         run: node --input-type=module --check < worker/cors-proxy.js
 
@@ -420,3 +427,11 @@ jobs:
       # UX-02：任务进度状态，暂停保存失败不假报已暂停，取消中/已取消区分
       - name: 任务进度 UI 浏览器 task-progress-browser-test
         run: node tools/task-progress-browser-test.js
+
+      # UX-03：提交前配置/本次计划/实际执行，附件逐项状态与本地/模型使用分离
+      - name: UX-03 透明度浏览器 ux03-browser-test
+        run: node tools/ux03-browser-test.js
+
+      # UX-04：星图/设置/太阳系弹层焦点约束与返回，窄屏与 200% 缩放可达
+      - name: UX-04 可访问性浏览器 ux04-a11y-browser-test
+        run: node tools/ux04-a11y-browser-test.js
