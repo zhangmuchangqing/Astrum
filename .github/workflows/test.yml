@@ -64,6 +64,14 @@ jobs:
       - name: 英文残留基线 i18n-scan
         run: node tools/i18n-scan.js --quiet --max=0
 
+      # 架构防回归：模块清单/启动守卫/CSP/探针/standalone 加载顺序
+      - name: 模块清单 module-manifest-test
+        run: node tools/module-manifest-test.js
+
+      # 研究任务进度视图模型（暂停请求/边界/确认/保存失败/取消/审批）
+      - name: 任务进度模型 task-progress-test
+        run: node tools/task-progress-test.js
+
       - name: Worker 语法检查
         run: node --input-type=module --check < worker/cors-proxy.js
 
@@ -408,3 +416,7 @@ jobs:
       # V1.14：单一正文、来源轻量化、长答案不截断、审计提示入详情
       - name: V1.14 输出渲染浏览器 v1-14-stream-browser-test
         run: node tools/v1-14-stream-browser-test.js
+
+      # UX-02：任务进度状态，暂停保存失败不假报已暂停，取消中/已取消区分
+      - name: 任务进度 UI 浏览器 task-progress-browser-test
+        run: node tools/task-progress-browser-test.js

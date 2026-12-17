@@ -2990,13 +2990,38 @@ html[data-adapt="on"][data-w="narrow"] .hero h1 { letter-spacing: 0; }
 .research-resume .answer { padding: 10px 12px; }
 
 /* 实时任务进度与步骤面板（V1.6 遗留修复） */
+.run-state {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  max-width: 460px;
+}
+.run-state[data-phase="pause_requested"],
+.run-state[data-phase="pause_boundary"] { color: #8a5a12; }
+.run-state[data-phase="pause_failed"],
+.run-state[data-phase="cancelled"] { color: var(--danger, #b42318); }
+.run-state[data-phase="paused"] { color: var(--ok, #1a7f37); }
 .run-progress {
-  margin-top: 5px;
+  margin-top: 3px;
   font-size: 12px;
   color: var(--muted-2);
   line-height: 1.5;
-  max-width: 420px;
-  word-break: break-all;
+  max-width: 460px;
+  word-break: break-word;
+}
+.run-steps { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.run-step { display: inline-flex; gap: 4px; align-items: baseline; }
+.run-step-id { font-family: var(--mono); color: var(--muted-2); }
+.run-step-state { color: var(--muted-2); }
+.run-step[data-status="running"] .run-step-state { color: var(--accent); }
+.run-step[data-status="ok"] .run-step-state { color: var(--ok, #1a7f37); }
+.run-step[data-status="failed"] .run-step-state,
+.run-step[data-status="cancelled"] .run-step-state { color: var(--danger, #b42318); }
+.run-step[data-status="paused"] .run-step-state,
+.run-step[data-status="skipped"] .run-step-state { color: #8a5a12; }
+@media (prefers-reduced-motion: reduce) {
+  .run-state, .run-steps { transition: none; }
 }
 .step-panel,
 .exec-snapshot-panel {

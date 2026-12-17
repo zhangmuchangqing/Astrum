@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f6f4ef" />
 <meta name="referrer" content="no-referrer" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8bmn+C3+dsG0AJzfifsQ4nZmJNYXGMsc7+La8KSAby4=' 'sha256-QzJjnSOITbgL4MaoyDTuuERHRg+4+KOtB2LS6V4LDDY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.deepseek.com https://api.moonshot.cn https://open.bigmodel.cn https://dashscope.aliyuncs.com https://api.mistral.ai https://api.groq.com https://api.x.ai https://images-api.nasa.gov https://api.openalex.org https://api.crossref.org https://api.semanticscholar.org https://api.wikimedia.org https://zh.wikipedia.org https://ipapi.co https://ipwho.is https://ipinfo.io https://api.ipapi.is https://geocoding-api.open-meteo.com https://photon.komoot.io https://timeapi.io https://simbad.u-strasbg.fr https://simbad.harvard.edu https://arxiv.org https://export.arxiv.org https://api.adsabs.harvard.edu https://api.open-meteo.com https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8bmn+C3+dsG0AJzfifsQ4nZmJNYXGMsc7+La8KSAby4=' 'sha256-/5Ed7rf4JbMX7LbM/bVUMx3hYyVP2St+0xG5Jbi+ciA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.deepseek.com https://api.moonshot.cn https://open.bigmodel.cn https://dashscope.aliyuncs.com https://api.mistral.ai https://api.groq.com https://api.x.ai https://images-api.nasa.gov https://api.openalex.org https://api.crossref.org https://api.semanticscholar.org https://api.wikimedia.org https://zh.wikipedia.org https://ipapi.co https://ipwho.is https://ipinfo.io https://api.ipapi.is https://geocoding-api.open-meteo.com https://photon.komoot.io https://timeapi.io https://simbad.u-strasbg.fr https://simbad.harvard.edu https://arxiv.org https://export.arxiv.org https://api.adsabs.harvard.edu https://api.open-meteo.com https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" />
 <title>ASTRUM · 天文多智能体工作台</title>
 <meta name="description" content="天文问答工作台：星历本地复算，事实带来源与核验日期，联网检索多源取证并标注证据强弱。纯静态、可离线。" />
 <meta property="og:type" content="website" />
@@ -494,6 +494,7 @@
 <script src="data/obsplan.js"></script>
 <script src="data/gear.js"></script>
 <script src="data/daily.js"></script>
+<script src="core/module-manifest.js"></script>
 <script src="core/astro.js"></script>
 <script src="core/runtime.js"></script>
 <script src="core/task.js"></script>
@@ -592,6 +593,7 @@
 <script src="core/answer-plan.js"></script>
 <script src="core/settings-model.js"></script>
 <script src="core/settings-renderers.js"></script>
+<script src="core/task-progress.js"></script>
 <script src="core/app.js"></script>
 
 <!-- 启动守卫：核心模块未加载时给出明确修复指引（避免退化成无样式裸页面） -->
@@ -599,12 +601,21 @@
 window.addEventListener('DOMContentLoaded', function () {
 (function () {
   'use strict';
-  var MISSING = ['Astro', 'CATALOG', 'KNOWLEDGE', 'AgentCore', 'Sources', 'SolarView', 'SkyLayers', 'SkyVM', 'SkyRender', 'SkyBackground',
+  var FALLBACK = ['Astro', 'CATALOG', 'KNOWLEDGE', 'AgentCore', 'Sources', 'SolarView', 'SkyLayers', 'SkyVM', 'SkyRender', 'SkyBackground',
     'AstroAnswerSections', 'AstroAnswerPlan', 'AstroModelProtocol', 'AstroSSE', 'AstroSourceAdapters',
     'AstroSourcePrompt', 'AstroSourceDevice', 'AstroSourceSearch',
-    'AstroSettingsModel', 'AstroSettingsRenderers']
-    .filter(function (k) { return typeof window[k] === 'undefined'; });
+    'AstroSettingsModel', 'AstroSettingsRenderers', 'AstroTaskProgress'];
+  var manifest = window.ASTRUM_MODULE_MANIFEST;
+  var REQUIRED = manifest && Array.isArray(manifest.required) && manifest.required.length
+    ? manifest.required
+    : FALLBACK.map(function (k) { return { global: k, script: '' }; });
+  var MISSING = REQUIRED.filter(function (m) {
+    return m && m.global && typeof window[m.global] === 'undefined';
+  });
   if (!MISSING.length) return;
+  var MISSING_TEXT = MISSING.map(function (m) {
+    return '<code>' + (m.script ? m.global + ' (' + m.script + ')' : m.global) + '</code>';
+  }).join(', ');
 
   var d = document.createElement('div');
   d.setAttribute('id', 'bootFail');
@@ -617,7 +628,7 @@ window.addEventListener('DOMContentLoaded', function () {
   d.innerHTML =
     '<div style="max-width:620px;background:#fff;border:1px solid #e3e0d8;border-radius:14px;padding:28px 30px;box-shadow:0 18px 48px rgba(0,0,0,.08)">' +
       '<h1 style="margin:0 0 10px;font-size:19px">资源未加载，页面无法启动</h1>' +
-      '<p style="margin:0 0 14px;color:#5c574c">缺失的模块：<code>' + MISSING.join('</code>, <code>') + '</code></p>' +
+      '<p style="margin:0 0 14px;color:#5c574c">缺失的模块：' + MISSING_TEXT + '</p>' +
       '<p style="margin:0 0 14px;color:#5c574c">原因：<code>index.html</code> 依赖同级的 <code>assets/</code>、<code>core/</code>、<code>data/</code> 三个目录。' +
         '当前文件与这些目录分离（常见于单独拷贝文件、在预览沙箱中单文件打开、或目录被拆散），导致全部外部子资源 404。</p>' +
       '<ol style="margin:0 0 16px;padding-left:20px;color:#5c574c">' +

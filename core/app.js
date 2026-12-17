@@ -3611,7 +3611,12 @@
     think.appendChild(cancel);
     cancel.addEventListener('click', function () {
       cancel.disabled = true;
-      if (label) label.textContent = L('已取消，等待收尾');
+      /* 点击后是「取消中」，真实「已取消」只能由 task.cancelled 事件确认。 */
+      if (label) label.textContent = L('取消中，等待当前步骤收尾');
+      if (runState) {
+        runState.textContent = L('取消中，等待当前步骤收尾');
+        runState.setAttribute('data-phase', 'cancelling');
+      }
       ac.abort();
     });
 
@@ -3681,42 +3686,67 @@
       }
     }
 
-    /* 实时步骤进度：只消费 Control 发出的真实事件，不生成模拟百分比。 */
+    /* 实时步骤进度：只消费 Control 发出的真实事件，不生成模拟百分比。
+     * 视图模型在 core/task-progress.js 中纯函数化；DOM 更新每 90ms 合并一次，
+     * 既避免高频重排，也保证 task.paused + task.persist_failed 同批到达时
+     * 不会先闪出“已暂停”。 */
+    var runState = el('div', 'run-state');
+    runState.setAttribute('role', 'status');
+    runState.setAttribute('aria-live', 'polite');
+    runState.setAttribute('aria-atomic', 'true');
+    runState.setAttribute('data-phase', 'running');
     var progress = el('div', 'run-progress');
-    var stepMarks = {};
+    var progressList = el('div', 'run-steps');
+    progress.appendChild(progressList);
+    think.appendChild(runState);
     think.appendChild(progress);
-    function onEvent(ev) {
-      if (!ev || !ev.type) return;
-      var sid = ev.stepId || '';
-      var key = sid || ev.type;
-      var label = '';
-      if (ev.type === 'step.started') label = '运行 ' + sid;
-      else if (ev.type === 'step.ok') label = '完成 ' + sid;
-      else if (ev.type === 'step.failed') label = '失败 ' + sid;
-      else if (ev.type === 'step.skipped') label = '跳过 ' + sid;
-      else if (ev.type === 'plan.expanded') label = '追加定向检索';
-      else if (ev.type === 'agent.started') label = 'Agent 执行中 · ' + ((ev.payload && ev.payload.agentId) || '');
-      else if (ev.type === 'agent.result.created') {
-        var ap = ev.payload || {};
-        label = 'Agent 完成 · ' + (ap.agentId || '') +
-          (typeof ap.toolCalls === 'number' ? ' · 工具 ' + ap.toolCalls : '') +
-          (typeof ap.evidence === 'number' ? ' · 证据 ' + ap.evidence : '');
-      }
-      else if (ev.type === 'critic.supplement') label = '独立评审要求补充取证';
-      else if (ev.type === 'critic.reviewed') label = '独立评审 · ' + ((ev.payload && ev.payload.verdict) || '');
-      else if (ev.type === 'task.replanned') label = '重规划';
-      else if (ev.type === 'task.cancelled') label = '已取消';
-      else if (ev.type === 'task.pause_requested') label = L('暂停请求已发出');
-      else if (ev.type === 'step.paused') label = L('步骤已停在安全边界');
-      else if (ev.type === 'task.paused') {
-        label = L('已暂停');
+    var tpView = window.AstroTaskProgress ? window.AstroTaskProgress.create() : null;
+    if (!tpView) {
+      if (label) label.textContent = L('进度组件缺失，已降级显示');
+      think.setAttribute('data-progress-degraded', '1');
+    }
+    var tpTimer = null;
+    var tpSig = '';
+    function renderProgress() {
+      if (!tpView) return;
+      var snap = window.AstroTaskProgress.snapshot(tpView);
+      var stKey = snap.status && snap.status.key;
+      var text = stKey
+        ? (snap.status.params && snap.status.params.length
+          ? T(stKey, snap.status.params[0], snap.status.params[1]) : L(stKey))
+        : '';
+      if (text && runState.textContent !== text) runState.textContent = text;
+      runState.setAttribute('data-phase', snap.phase);
+      if (snap.phase === 'paused') {
         pausedUi = true;
         if (pauseBtn) { pauseBtn.textContent = L('已暂停'); pauseBtn.disabled = true; }
+        if (label) label.textContent = L('已暂停');
+      } else if (snap.phase === 'pause_failed') {
+        pausedUi = false;
+        if (pauseBtn) { pauseBtn.textContent = L('暂停'); pauseBtn.disabled = false; }
+        if (label) label.textContent = L('研究任务执行中');
+      } else if (snap.phase === 'cancelled') {
+        if (label) label.textContent = L('已取消');
       }
-      if (!label) return;
-      stepMarks[key] = label;
-      var lines = Object.keys(stepMarks).slice(-6).map(function (k) { return stepMarks[k]; });
-      progress.textContent = lines.join(' · ');
+      var sig = snap.phase + '|' + text + '|' + snap.steps.map(function (x) {
+        return x.id + ':' + x.status;
+      }).join(',');
+      if (sig === tpSig) return;
+      tpSig = sig;
+      progressList.textContent = '';
+      snap.steps.forEach(function (st) {
+        var row = el('div', 'run-step');
+        row.setAttribute('data-status', st.status);
+        row.appendChild(el('span', 'run-step-id', esc(st.id)));
+        row.appendChild(el('span', 'run-step-state', L(st.label)));
+        progressList.appendChild(row);
+      });
+    }
+    function onEvent(ev) {
+      if (!tpView || !ev || !ev.type) return;
+      window.AstroTaskProgress.push(tpView, ev);
+      if (tpTimer) return;
+      tpTimer = setTimeout(function () { tpTimer = null; renderProgress(); }, 90);
     }
 
     function fail(text) {
@@ -3744,9 +3774,31 @@
       taskEnd(tAgent, r && r.cancelled ? new Error('cancelled') : null);
       if (!r) { fail(L('研究任务未能完成，未生成结论。')); return; }
       if (r.cancelled) { fail(L('任务已取消；已完成步骤不会作为结论使用。')); return; }
-      /* R-07：暂停是预期收尾，不是失败。如实呈现已暂停/请求态，
+      /* 暂停只有在持久化确认成功后才显示「已暂停」；
+       * 保存失败或仅请求态必须如实区分，不能承诺刷新后可恢复。 */
+      if (r.verdict === 'PAUSE_PERSIST_FAILED') {
+        think.remove(); busy(false);
+        pausedUi = false;
+        toast(L('暂停保存失败：任务未进入已暂停状态，请重试'));
+        if (r.answer) {
+          r.answer.query = q;
+          renderAnswer(r.answer, { control: true, verdict: r.verdict,
+            state: r.control && r.control.state ? r.control.state : null });
+        } else {
+          fail(L('暂停保存失败：任务未进入已暂停状态，可重试暂停。'));
+        }
+        return;
+      }
+      if (r.pauseRequested && !r.paused && r.verdict !== 'PAUSED') {
+        think.remove(); busy(false);
+        pausedUi = false;
+        toast(L('暂停请求已发出，尚未进入已暂停状态'));
+        if (typeof offerResumeTask === 'function') offerResumeTask();
+        return;
+      }
+      /* R-07：暂停是预期收尾，不是失败。仅在持久化确认后呈现已暂停，
        * 任务仍可恢复（刷新后由 offerResumeTask 提供继续入口）。 */
-      if (r.paused || r.pauseRequested || r.verdict === 'PAUSED') {
+      if (r.paused || r.verdict === 'PAUSED') {
         think.remove(); busy(false);
         pausedUi = true;
         toast(L('任务已暂停，可从任务列表继续'));
@@ -8164,6 +8216,7 @@
           var metaText = done + '/' + steps.length + ' 步 · ' + (st.phase || '');
           if (waiting) metaText += ' · ' + L('待审批');
           else if (item.meta.paused || (st && st.pausedAt)) metaText += ' · ' + L('已暂停');
+          else if (item.meta.pauseRequested || (st && st.pauseRequestedAt)) metaText += ' · ' + L('暂停请求待确认');
           if (item.meta.recoveries) metaText += ' · ' + L('已恢复') + item.meta.recoveries + L('次');
           if (item.meta.updatedAt) {
             var saved = String(item.meta.updatedAt).slice(0, 16).replace('T', ' ');
