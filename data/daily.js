@@ -10,10 +10,461 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-21",
-    "generatedAt": "2026-12-22T07:21:32.050Z",
+    "updated": "2026-12-22",
+    "generatedAt": "2026-12-22T07:21:51.497Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.33803",
+        "title": "First scattered-light imaging of HD 170773: HST/STIS observations and disk morphology",
+        "authors": [
+          "Emmanouil Smpokos",
+          "Paul Kalas",
+          "Thomas M. Esposito"
+        ],
+        "summary": "Circumstellar debris disks are sustained by ongoing collisional processes that provide information about the formation and evolution of planetary systems. HD 170773, a nearby F5V star at 37 pc, hosts a large and narrow d…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T01:12:08Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T01:12:08Z",
+        "doi": "10.1051/0004-6361/202661163",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.33803",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.33951",
+        "title": "From Inheritance to Reprocessing: Chemical Evolution of Protostellar Ices from Class 0 to Class I Revealed by JWST/MIRI",
+        "authors": [
+          "Prathap Rayalacheruvu",
+          "Liton Majumdar",
+          "Ewine F. van Dishoeck"
+        ],
+        "summary": "The inheritance and reprocessing of interstellar ices during protostellar evolution remain poorly constrained, limiting our understanding of planet-forming chemical inventories. We characterize the ice inventories of fou…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T03:55:33Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T03:55:33Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.33951",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34095",
+        "title": "X-Ray Polarization Can Rise with Energy Even as the Scattered Fraction Falls",
+        "authors": [
+          "Zhenyu Zhang"
+        ],
+        "summary": "Does a rise in X-ray polarization with energy imply that a larger fraction of the observed light has scattered in a disk wind? Tracing polarized radiation from a thermal accretion disk around a Kerr black hole as it prop…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T06:10:40Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T06:10:40Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34095",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34099",
+        "title": "Nonlinear Structure Formation with Enhanced Small-Scale Primordial Power Spectra",
+        "authors": [
+          "Haina Huang",
+          "Tsang Keung Chan",
+          "Jianhao Wu"
+        ],
+        "summary": "The primordial power spectrum is well constrained on large scales but remains uncertain on small scales. We use dark-matter-only cosmological $N$-body simulations initialized with the same random phases to determine how…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T06:16:15Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T06:16:15Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34099",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34158",
+        "title": "Self-consistently solving the quantum kinetic equation for a hot, dense, homogeneous, and isotropic neutrino gas",
+        "authors": [
+          "Lila Fowler",
+          "Macie M. Medes",
+          "Emma L. Horner"
+        ],
+        "summary": "In a hot and dense neutrino gas, the evolution of neutrino states is influenced by the coherent growth of quantum phase as well as the concomitant scattering-induced destruction of phase and redistribution in energy spac…",
+        "cat": "hep-ph",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T06:53:20Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T06:53:20Z",
+        "doi": "10.1103/gf43-8hgp",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34158",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34162",
+        "title": "Thermal Higgs Effects in ALP Cogenesis",
+        "authors": [
+          "Kwang Sik Jeong",
+          "Junbeom Park"
+        ],
+        "summary": "We show that thermal Higgs fluctuations can allow an axionlike particle (ALP) coupled to the Higgs field and the electroweak anomaly to account for both dark matter and the baryon asymmetry without additional dissipation…",
+        "cat": "hep-ph",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T06:56:39Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T06:56:39Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34162",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34172",
+        "title": "Mass Modeling of MaNGA-Selected Dwarf Galaxies",
+        "authors": [
+          "Chengzhang Jiang",
+          "Gabriela Canalizo",
+          "Haibo Yu"
+        ],
+        "summary": "Dark matter is an essential building block driving the evolution of the universe, yet its nature remains elusive. Circular velocity curves provides excellent probes to the underlying dark matter distribution, especially…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T07:05:22Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T07:05:22Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34172",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34204",
+        "title": "A view of GD-1 in angle-action coordinates: The density gaps are caused by a rapid mass loss of a dissolved cluster",
+        "authors": [
+          "Carles G. Palau",
+          "Wenting Wang",
+          "Binbin Gao"
+        ],
+        "summary": "We study the density distribution of the GD-1 stellar stream using astrometric data from the \\textit{Gaia}-DR3 catalogue and photometry from the DESI Legacy Imaging Surveys-DR11. We select a total of $938$ highly likely…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T07:33:40Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T07:33:40Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34204",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34287",
+        "title": "The Frontier-E Simulation: Exascale Hydrodynamics for Cosmological Surveys",
+        "authors": [
+          "Nicholas Frontiere",
+          "J. D. Emberson",
+          "Michael Buehlmann"
+        ],
+        "summary": "We present the first scientific results from Frontier-E, a four-trillion-particle cosmological hydrodynamic simulation evolved to $z=0$ in a 4.656 Gpc box using the CRK-HACC framework. By jointly evolving gas and dark ma…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T08:35:09Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T08:35:09Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34287",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34315",
+        "title": "SN~1006: a supernova remnant with severe disorientation problems. Results from a detailed analysis of radio polarization data",
+        "authors": [
+          "R. Bandiera",
+          "O. Petruk"
+        ],
+        "summary": "We present a detailed re-analysis of previously published radio polarization data of the supernova remnant SN 1006, with the aim of identifying evidence for internal Faraday rotation and, consequently, constraining the s…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T08:46:03Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T08:46:03Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34315",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34318",
+        "title": "Blue compact dwarf analogs in TNG50 are not starbursts",
+        "authors": [
+          "Ana Mitrašinović",
+          "Nemanja Martinović",
+          "Majda Pleansri"
+        ],
+        "summary": "Blue compact dwarf galaxies (BCDs) are compact, blue systems commonly associated with intense, short-lived episodes of star formation. Locally, quiescent galaxies with the structure of BCDs outnumber them by about 30 to…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T08:48:12Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T08:48:12Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34318",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34326",
+        "title": "Orbital Elements and Component Masses of X-Ray Binaries from Gaia DR4",
+        "authors": [
+          "Ying-jie Li",
+          "Xianjin Shen",
+          "Dejian Liu"
+        ],
+        "summary": "Multi-epoch astrometry and radial velocity (RV) measurements from Gaia Data Release 4 (DR4) enable the determination of orbital elements and component masses for X-ray binaries (XBs). In this Letter, we derive these para…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T08:57:17Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T08:57:17Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34326",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34368",
+        "title": "Carpe Diem! 28 Hours of Roman Observations of the Large Magellanic Cloud: Eight Microlensing Candidates and Dark Matter Constraints",
+        "authors": [
+          "David Rubin",
+          "Istvan Szapudi"
+        ],
+        "summary": "Primordial black holes (PBHs) that contribute to dark matter can be detected through gravitational microlensing when they temporarily brighten a background star. The Nancy Grace Roman Space Telescope observed the Large M…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T09:24:23Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T09:24:23Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34368",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34409",
+        "title": "Wind or jet? X-ray absorption in 1H 0323+342 in relation to a possible neutrino flare",
+        "authors": [
+          "Luigi Foschini"
+        ],
+        "summary": "On 2015 October 31, IceCube detected two neutrino events within 106 s from the direction of the jetted narrow-line Seyfert 1 galaxy 1H 0323+342, during $γ$-ray activity and X-ray absorption. I reanalysed the Swift and Fe…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T09:48:27Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T09:48:27Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34409",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34501",
+        "title": "SKA weak lensing IV. Self-calibration of multiplicative shear systematics with SKA and Stage-IV optical surveys",
+        "authors": [
+          "Roberto Ingrao",
+          "Stefano Camera",
+          "Ian Harrison"
+        ],
+        "summary": "We present forecasts for the self-calibration of multiplicative weak lensing shear-calibration systematics through cross-correlations between radio continuum surveys from the SKA Observatory and Stage-IV optical/near-inf…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T10:46:32Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T10:46:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34501",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34579",
+        "title": "A runaway massive star paving its way through its parent cloud after an explosive event",
+        "authors": [
+          "Toktarkhan Komesh",
+          "Andrey M. Sobolev",
+          "Sergey Yu. Parfenov"
+        ],
+        "summary": "Runaway stars and stellar explosions within molecular clouds have attracted attention for decades, but the connection between them has remained largely indirect. Here we present the first direct evidence of a runaway mas…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T11:40:14Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T11:40:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34579",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34601",
+        "title": "Sub-parsec Opposite Line-of-sight Magnetic Fields in Starless Cloud B227",
+        "authors": [
+          "Chenrui Li",
+          "Di Li",
+          "Tao-Chung Ching"
+        ],
+        "summary": "Dense molecular clouds have to overcome magnetic support to form stars. Direct measurements of field strength remain rare. Using the H I narrow self-absorption (HINSA) technique calibrated for the Five-hundred-meter Aper…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T11:51:12Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T11:51:12Z",
+        "doi": "10.3847/2041-8213/aed099",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34601",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34610",
+        "title": "Nonlinear Evolution of Cosmological Collider Signals in the Parity-Odd Matter Trispectrum",
+        "authors": [
+          "Philipp Fritsch",
+          "Sha Azyzy",
+          "Drew Jamieson"
+        ],
+        "summary": "Parity violation in the primordial Universe opens a unique window into new physics during inflation. For scalar perturbations, the 4-point correlation function, or the trispectrum, is the lowest-order correlation functio…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T11:58:40Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T11:58:40Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34610",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34694",
+        "title": "Galactic-center counterpart of galaxy-cluster $\\sim70$ GeV WIMP annihilation lines",
+        "authors": [
+          "Uri Keshet"
+        ],
+        "summary": "Self- and cross-annihilation lines consistent with $69.7^{+0.4}_{-1.0}$ and $74.5^{+1.1}_{-0.6}$ GeV weakly interacting massive particles (WIMPs) were reported as three $\\{γγ,γZ,γh\\}$ triads in distant Fermi-LAT galaxy c…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T12:49:37Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T12:49:37Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34694",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "id": "2612.34752",
+        "title": "ALP-photon coupling constraints from three-year LHAASO observations of Mrk 421",
+        "authors": [
+          "Yugen Lin",
+          "Lin-Qing Gao",
+          "Jun-Guang Guo"
+        ],
+        "summary": "Axion-like particles (ALPs) may mix with photons in astrophysical magnetic fields, imprinting spectral distortions on the very-high-energy (VHE) gamma-rays of blazars. The nearby BL Lac object Markarian 421 (Mrk 421; $z=…",
+        "cat": "hep-ph",
+        "published": "2026-12-21",
+        "publishedAt": "2026-12-21T13:22:19Z",
+        "updated": "2026-12-21",
+        "updatedAt": "2026-12-21T13:22:19Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.34752",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
       {
         "id": "2612.30788",
         "title": "Ultracool Dwarfs in the First Public Roman Slitless Spectra",
@@ -15172,6 +15623,42 @@
     ],
     "news": [
       {
+        "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
+        "summary": "Astronomers propose that the mysterious Little Red Dots detected by James Webb may be ancient globular clusters in the making, powered by extraordinarily massiv…",
+        "source": "ScienceDaily",
+        "date": "2026-12-21",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261219225145.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "title": "Mars may still be capable of supporting life today, scientists say",
+        "summary": "Mars repeatedly experienced conditions capable of supporting life over billions of years, alternating between warm, wet environments and cold, dry landscapes. S…",
+        "source": "ScienceDaily",
+        "date": "2026-12-19",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261215225728.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
+        "summary": "Using ancient light from the Big Bang, scientists have created their most sensitive map yet of how matter is distributed across the universe. The remarkable ach…",
+        "source": "ScienceDaily",
+        "date": "2026-12-19",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261215010432.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
         "title": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
         "summary": "Microscopic creatures known as tardigrades could survive on Mars for more than 1,000 years if properly shielded from ultraviolet radiation while in a dormant st…",
         "source": "ScienceDaily",
@@ -15181,7 +15668,19 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-19",
-        "fetchedAt": "2026-12-21T06:58:09.774Z"
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
+      },
+      {
+        "title": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
+        "summary": "Physicists have discovered that an extraordinarily thin coating of environmental carbon-based molecules can control how electrical charge flows between collidin…",
+        "source": "ScienceDaily",
+        "date": "2026-12-17",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261217005712.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-22",
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -15193,7 +15692,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-21T06:58:09.774Z"
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -15217,7 +15716,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-21T06:58:09.774Z"
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
       },
       {
         "title": "NASA’s Roman Space Telescope “turns off” a star in stunning technological breakthrough",
@@ -15241,7 +15740,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-21T06:58:09.774Z"
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -15277,7 +15776,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-14",
-        "fetchedAt": "2026-12-21T06:58:09.774Z"
+        "fetchedAt": "2026-12-22T07:21:51.497Z"
       },
       {
         "title": "NASA’s Roman Telescope captures billions of years of cosmic history in a single snapshot",
@@ -15746,30 +16245,6 @@
         ],
         "firstSeen": "2026-11-23",
         "fetchedAt": "2026-11-28T12:38:08.563Z"
-      },
-      {
-        "title": "A mysterious gap hints at black holes born from stars that never exploded",
-        "summary": "Massive stars may be quietly collapsing into black holes without ever producing the spectacular supernova explosions scientists typically expect. A surprising p…",
-        "source": "ScienceDaily",
-        "date": "2026-11-22",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261121221126.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-23",
-        "fetchedAt": "2026-11-25T13:47:31.547Z"
-      },
-      {
-        "title": "Interstellar solar sails hit a bizarre problem at 75% of light speed",
-        "summary": "Scientists have discovered a surprising obstacle to interstellar travel: at extreme speeds, the light propelling futuristic solar sails could actually begin slo…",
-        "source": "ScienceDaily",
-        "date": "2026-11-22",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261120071305.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-23",
-        "fetchedAt": "2026-11-23T08:39:50.097Z"
       }
     ],
     "community": [
@@ -15823,13 +16298,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-22T07:21:32.050Z",
-      "lastSuccessAt": "2026-12-21T06:58:09.774Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-22T07:21:51.497Z",
+      "lastSuccessAt": "2026-12-22T07:21:51.497Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 668,
-      "totalNews": 50,
+      "newNews": 7,
+      "totalPapers": 688,
+      "totalNews": 52,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -15844,9 +16319,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
