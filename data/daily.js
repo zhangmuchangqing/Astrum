@@ -10,10 +10,467 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-22",
-    "generatedAt": "2026-12-23T06:55:34.610Z",
+    "updated": "2026-12-23",
+    "generatedAt": "2026-12-23T06:55:52.648Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.37393",
+        "title": "Flattened Axion Monodromy Inflation in the Large Volume Scenario",
+        "authors": [
+          "Michele Cicoli",
+          "Francesco Cominelli",
+          "Alexander Westphal"
+        ],
+        "summary": "We embed axion monodromy inflation in the type IIB Large Volume Scenario which provides a mechanism to stabilise all Kähler moduli. We derive the backreaction of the Kähler moduli on the inflationary dynamics, showing th…",
+        "cat": "hep-th",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T16:18:18Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T16:18:18Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37393",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37416",
+        "title": "Distributed sequential simulation-based inference for massive black hole binaries",
+        "authors": [
+          "Huifang Lyu",
+          "James Alvey",
+          "Philippa S. Cole"
+        ],
+        "summary": "Massive black hole binaries (MBHBs) are one of the key target sources for the Laser Interferometer Space Antenna (LISA). The main data analysis challenge for this source class resides in the very large prior-to-posterior…",
+        "cat": "gr-qc",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T16:26:32Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T16:26:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37416",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37454",
+        "title": "The internal rotation of the Milky Way dwarf satellites revealed by Gaia Data Release 4",
+        "authors": [
+          "Alberto Manuel Martínez-García",
+          "Andrés del Pino",
+          "Roeland P. van der Marel"
+        ],
+        "summary": "We present an analysis of the internal kinematics of dwarf galaxies in the vicinity of the Milky Way (MW), using proper motions (PMs) from Gaia Data Release 4 (DR4). We selected member stars with GetGaia 2.0 and projecte…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T16:47:34Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T16:47:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37454",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37474",
+        "title": "Tracing fragmentation and precursors of chemical complexity in two molecular cores",
+        "authors": [
+          "G. Kebroth",
+          "L. Cladera",
+          "S. Paron"
+        ],
+        "summary": "The study of the fragmentation of clumps in molecular cores is important to advance our understanding of how stars form. Likewise, investigating the chemistry that occurs within the interior of these clumps helps to unde…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T16:55:34Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T16:55:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37474",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37528",
+        "title": "Black hole seeds from self-interacting dark matter I: Gravothermal evolution, the role of baryons and velocity-dependent cross sections",
+        "authors": [
+          "Roberto Caiozzo",
+          "Dominic Agius",
+          "Daniele Gaggero"
+        ],
+        "summary": "We revisit the gravothermal evolution of self-interacting dark matter (SIDM) halos from core formation to core collapse. We present a new numerical code that follows the process deep into the short-mean-free-path (SMFP)…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T17:23:45Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T17:23:45Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37528",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37548",
+        "title": "Backreaction Effects on the Observed Celestial Sphere",
+        "authors": [
+          "Pierre Béchaz",
+          "Francesco Ferrarin",
+          "Giovanni Marozzi"
+        ],
+        "summary": "We study the cosmological evolution of the celestial two-sphere defined by surfaces of constant redshift, using a set of effective equations averaged over the observed past light-cone. By accounting for a stochastic spec…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T17:33:01Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T17:33:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37548",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37631",
+        "title": "Bounds on 3+1 active-sterile neutrino oscillations in very low reheating scenarios",
+        "authors": [
+          "Nicola Barbieri",
+          "Thejs Brinckmann",
+          "Mario Fernández Navarro"
+        ],
+        "summary": "We investigate the cosmological viability of a light sterile neutrino mixed with the active states in scenarios with a very low reheating temperature. Using {\\tt FortEPiaNO}, {\\tt PArthENoPE} and {\\tt CLASS}, we track th…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:13:02Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:13:02Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37631",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37648",
+        "title": "A kink in the Orphan-Chenab stream constrains the past orbit of the LMC",
+        "authors": [
+          "Denis Erkal",
+          "Sergey E. Koposov",
+          "Ting S. Li"
+        ],
+        "summary": "The Orphan-Chenab (OC) stream is a poster child for the effect of the Large Magellanic Cloud (LMC) on structures in the Milky Way. In this work, we report the discovery of a previously predicted kink in the OC stream at…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:20:15Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:20:15Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37648",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37650",
+        "title": "Eccentricities of the Gaia DR4 Gold Sample: Evidence for Distinct Giant and Super-Giant Planet Populations",
+        "authors": [
+          "Gregory J. Gilbert",
+          "Andrew W. Howard",
+          "Luke B. Handley"
+        ],
+        "summary": "From the more than two billion sources in Gaia DR4, Ségransan et al. (2026) identified a \"Gold\" sample of 1800 stars of ${\\sim}0.6-1.0 M_\\odot$ within 200 pc. These stars have a single detected low-mass companion with a…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:21:08Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:21:08Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37650",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37658",
+        "title": "How fast does an orbiting companion erode a dark matter spike? Depletion timescales and dynamical friction from $N$-body simulations",
+        "authors": [
+          "Francesca Scarcella",
+          "Bradley J. Kavanagh"
+        ],
+        "summary": "Dark matter (DM) around black holes can imprint promising environmental signatures in gravitational-wave (GW) signals. However, orbiting compact objects inject energy into this DM `spike' and deplete it substantially. In…",
+        "cat": "gr-qc",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:25:23Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:25:23Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37658",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37662",
+        "title": "Exoplanet atmospheric characterization with ELT/MICADO through simulated long-slit spectroscopy of AF Lep b",
+        "authors": [
+          "P. Palma-Bifani",
+          "P. Requeijo",
+          "P. Baudoz"
+        ],
+        "summary": "MICADO will be the first Extremely Large Telescope (ELT) instrument to enable direct near-infrared observations of exoplanets. MICADO's Long-Slit Spectrograph (LSS) will deliver high-spectral-resolution observations (R~2…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:28:50Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:28:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37662",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37682",
+        "title": "Long-period Galactic Wolf-Rayet binaries are truly missing: Constraints from Gaia DR4 astrometry and binary population synthesis",
+        "authors": [
+          "K. Deshmukh",
+          "H. Sana",
+          "T. Shenar"
+        ],
+        "summary": "Wolf-Rayet (WR) stars are among the final evolutionary stages of the most massive stars. How often they reside in binaries is shaped by stable mass transfer. Stable Case B mass transfer is expected to produce many WR bin…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:38:52Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:38:52Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37682",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37694",
+        "title": "An ultramassive black hole 7.1 Gyr ago in the first Einstein spiral gravitational lens",
+        "authors": [
+          "Anowar J. Shajib",
+          "Keerthi Vasan G. C.",
+          "Glenn G. Kacprzak"
+        ],
+        "summary": "Supermassive black holes (SMBHs) reside in the centres of most galaxies, with the most massive of them, ultramassive black holes (UMBHs), found in the most massive galaxies. Their masses correlate tightly with the stella…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:43:34Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:43:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37694",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37695",
+        "title": "Validating Gaia's Cold Jupiters around Hot Stars with Pulsation Timing",
+        "authors": [
+          "Caleb Lammers",
+          "Joshua N. Winn"
+        ],
+        "summary": "The demographics of giant planets as a function of orbital separation and stellar mass provide clues about the physics of planet formation. Surveys have discovered hundreds of giant planets orbiting Sun-like stars at dis…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:43:46Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:43:46Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37695",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37701",
+        "title": "Two-Loop Power Spectrum, One-Loop Bispectrum, and One-Loop Trispectrum of Galaxies in Redshift Space",
+        "authors": [
+          "Mikhail M. Ivanov",
+          "Oliver H. E. Philcox"
+        ],
+        "summary": "We present a joint computation of the two-loop power spectrum, one-loop bispectrum and one-loop trispectrum of galaxies in redshift space, within effective field theory. We pay particular attention to the consistent trea…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:45:35Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:45:35Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37701",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37732",
+        "title": "On the naturalness of gravitational waves from strong first-order phase transitions",
+        "authors": [
+          "Fabio Bernardo",
+          "Andrea Ianniccari",
+          "Antonio Junior Iovino"
+        ],
+        "summary": "Strong and slow first-order phase transitions in the early universe can produce a stochastic gravitational-wave background within reach of the Laser Interferometer Space Antenna (LISA). Applying a modified version of Wil…",
+        "cat": "hep-ph",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:56:59Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:56:59Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37732",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37733",
+        "title": "$\\textit{Roman Space Telescope}$ Characterization of Distant Activity in Comet C/2024 R4 (PANSTARRS) at 5.3 au",
+        "authors": [
+          "Bryce T. Bolin",
+          "Argyro Sasli",
+          "Emma T. Chickles"
+        ],
+        "summary": "We present $\\textit{Roman Space Telescope}$ observations of comet C/2024 R4 (PANSTARRS) with F146 ($λ_{\\mathrm{eff}}=1361$ nm) on 2026 November 3 at 5.27 au from the Sun. At R4's distance of 5.15 au from Roman, the $0.20…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:57:07Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:57:07Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37733",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37734",
+        "title": "An Even Brighter Cosmic Dawn Revealed by Roman and Euclid: An $M_{\\rm UV}=-22.5$ Galaxy Candidate at $z\\approx 10$",
+        "authors": [
+          "Thomas Harvey",
+          "Anna de Graaff",
+          "Rohan P. Naidu"
+        ],
+        "summary": "The James Webb Space Telescope has found surprisingly luminous galaxies at $z\\gtrsim10$ that exceed many pre-launch empirical and model expectations. Whether even more extreme early galaxies exist is unclear, as the mode…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:57:32Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:57:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37734",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37742",
+        "title": "The Asymmetric Nuclear AGN Outflows in the Hyper-Luminous Obscured Quasar WISE J224607.6-052634.9",
+        "authors": [
+          "Mai Liao",
+          "Roberto J. Assef",
+          "Chao-Wei Tsai"
+        ],
+        "summary": "WISE J224607.6-052634.9 (W2246-0526) is one of the most luminous obscured quasars known and therefore an ideal laboratory for probing active galactic nucleus (AGN) feedback. In this work, we aim to characterize the nucle…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:59:07Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:59:07Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37742",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
+        "id": "2612.37751",
+        "title": "Two Space Telescopes, Three Detection Methods, and a Pair of Transiting Brown Dwarfs on Eccentric 100-Day Orbits",
+        "authors": [
+          "Juan I. Espinoza-Retamal",
+          "Caleb Lammers",
+          "Joshua N. Winn"
+        ],
+        "summary": "Transiting brown dwarfs on wide orbits offer opportunities to study substellar evolution without much interference from stellar irradiation and tidal dissipation. Although wider orbits make it harder to detect and confir…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-22",
+        "publishedAt": "2026-12-22T18:59:55Z",
+        "updated": "2026-12-22",
+        "updatedAt": "2026-12-22T18:59:55Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.37751",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
       {
         "id": "2612.33803",
         "title": "First scattered-light imaging of HD 170773: HST/STIS observations and disk morphology",
@@ -15623,6 +16080,18 @@
     ],
     "news": [
       {
+        "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
+        "summary": "Scientists analyzing Apollo 17 samples discovered a mysterious sulfur signature unlike anything found on Earth. It could reveal evidence of the Moon’s ancient a…",
+        "source": "ScienceDaily",
+        "date": "2026-12-22",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222065140.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-23",
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
+      },
+      {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
         "summary": "Astronomers propose that the mysterious Little Red Dots detected by James Webb may be ancient globular clusters in the making, powered by extraordinarily massiv…",
         "source": "ScienceDaily",
@@ -15632,7 +16101,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -15644,7 +16113,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
@@ -15656,7 +16125,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
@@ -15668,7 +16137,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-19",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
@@ -15680,7 +16149,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -15692,7 +16161,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -15716,7 +16185,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "NASA’s Roman Space Telescope “turns off” a star in stunning technological breakthrough",
@@ -15740,7 +16209,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-22T07:21:51.497Z"
+        "fetchedAt": "2026-12-23T06:55:52.648Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -16221,30 +16690,6 @@
         ],
         "firstSeen": "2026-11-24",
         "fetchedAt": "2026-11-26T09:14:33.637Z"
-      },
-      {
-        "title": "Two monster black holes from the dawn of time defy explanation",
-        "summary": "Astronomers have discovered the oldest known compact pair of quasars, powered by two enormous black holes that existed just 900 million years after the Big Bang…",
-        "source": "ScienceDaily",
-        "date": "2026-11-23",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261122060342.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-23",
-        "fetchedAt": "2026-11-29T12:51:28.991Z"
-      },
-      {
-        "title": "A galactic shock wave could rewrite the map of the Milky Way",
-        "summary": "A surprising discovery suggests the Milky Way may be making stars in places where most galaxies cannot. Scientists found evidence that a massive rotating struct…",
-        "source": "ScienceDaily",
-        "date": "2026-11-23",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261122060329.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-23",
-        "fetchedAt": "2026-11-28T12:38:08.563Z"
       }
     ],
     "community": [
@@ -16298,13 +16743,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-23T06:55:34.610Z",
-      "lastSuccessAt": "2026-12-22T07:21:51.497Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-23T06:55:52.648Z",
+      "lastSuccessAt": "2026-12-23T06:55:52.648Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 688,
-      "totalNews": 52,
+      "newNews": 4,
+      "totalPapers": 708,
+      "totalNews": 51,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -16319,9 +16764,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
