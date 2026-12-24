@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-24",
-    "generatedAt": "2026-12-24T11:06:57.151Z",
+    "generatedAt": "2026-12-24T11:07:13.920Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -33,7 +33,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.38427",
@@ -56,7 +56,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39110",
@@ -79,7 +79,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39224",
@@ -102,7 +102,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39263",
@@ -123,7 +123,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39270",
@@ -144,7 +144,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39291",
@@ -167,7 +167,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39326",
@@ -190,7 +190,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39354",
@@ -213,7 +213,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39418",
@@ -236,7 +236,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39419",
@@ -259,7 +259,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39456",
@@ -281,7 +281,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39517",
@@ -304,7 +304,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39520",
@@ -327,7 +327,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39596",
@@ -350,7 +350,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39610",
@@ -373,7 +373,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39677",
@@ -394,7 +394,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39678",
@@ -416,7 +416,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39716",
@@ -439,7 +439,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.39760",
@@ -462,7 +462,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "id": "2612.37393",
@@ -16539,7 +16539,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -16551,7 +16551,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -16563,7 +16563,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -16575,7 +16575,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
@@ -16587,7 +16587,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
@@ -16599,7 +16599,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-19",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
@@ -16611,7 +16611,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -16623,7 +16623,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -16671,7 +16671,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-24T07:08:01.353Z"
+        "fetchedAt": "2026-12-24T11:07:13.920Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -17181,39 +17181,30 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-24T11:06:57.151Z",
-      "lastSuccessAt": "2026-12-24T07:08:01.353Z",
+      "lastAttemptAt": "2026-12-24T11:07:13.920Z",
+      "lastSuccessAt": "2026-12-24T11:07:13.920Z",
       "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
+      "updatedPapers": 20,
+      "newNews": 3,
       "totalPapers": 728,
       "totalNews": 50,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
           "astro-ph.CO(8)",
-          "astro-ph.EP(8)"
+          "astro-ph.EP(8)",
+          "astro-ph.HE(8)",
+          "astro-ph.SR(8)"
         ],
         "news": [
           "ESA(8)",
           "ScienceDaily(8)"
         ]
       },
-      "failures": [
-        {
-          "source": "arXiv",
-          "category": "astro-ph.HE",
-          "msg": "HTTP 429 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.HE&sortBy=submittedDate&sortOrder=descending&max"
-        },
-        {
-          "source": "arXiv",
-          "category": "astro-ph.SR",
-          "msg": "HTTP 429 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.SR&sortBy=submittedDate&sortOrder=descending&max"
-        }
-      ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "failures": [],
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
