@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-24",
-    "generatedAt": "2026-12-24T07:08:01.353Z",
+    "generatedAt": "2026-12-24T11:06:57.151Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -17181,11 +17181,11 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-24T07:08:01.353Z",
+      "lastAttemptAt": "2026-12-24T11:06:57.151Z",
       "lastSuccessAt": "2026-12-24T07:08:01.353Z",
-      "newPapers": 20,
+      "newPapers": 0,
       "updatedPapers": 0,
-      "newNews": 4,
+      "newNews": 0,
       "totalPapers": 728,
       "totalNews": 50,
       "sources": {
@@ -17211,9 +17211,9 @@
           "msg": "HTTP 429 https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.SR&sortBy=submittedDate&sortOrder=descending&max"
         }
       ],
-      "ok": true,
-      "partial": true,
-      "status": "partial"
+      "ok": null,
+      "partial": null,
+      "status": "running"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
