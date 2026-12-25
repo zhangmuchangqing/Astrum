@@ -10,10 +10,464 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-24",
-    "generatedAt": "2026-12-25T07:28:37.627Z",
+    "updated": "2026-12-25",
+    "generatedAt": "2026-12-25T07:28:56.569Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.40381",
+        "title": "A 2% Mass Measurement of Microlensing Planet OGLE-2017-BLG-1434Lb From Keck Imaging",
+        "authors": [
+          "Yoon-Hyun Ryu",
+          "Zhixing Li",
+          "Zexuan Wu"
+        ],
+        "summary": "We resolve the lens and source of the planetary microlensing event OGLE-2017-BLG-1434 in Keck OSIRIS adaptive optics (AO) imaging taken $Δt=8.914$ years after peak. We convert the measured heliocentric proper motion to t…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T05:57:05Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T05:57:05Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40381",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.40497",
+        "title": "Quantifying Partial Cold Trapping and Strong Volatile Depletion in the Ultra-hot Jupiter TOI-1518 b",
+        "authors": [
+          "Yuya Hayashi",
+          "Stevanus Kristianto Nugroho",
+          "Kazumasa Ohno"
+        ],
+        "summary": "Ultra-hot Jupiters are hot enough for refractory elements (R) to remain gaseous on their daysides, enabling simultaneous measurements with volatile elements (C and O) that trace the materials accreted during formation. R…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T07:38:25Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T07:38:25Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40497",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.40685",
+        "title": "GUIBRUSHR - A comprehensive tool to characterize exoplanet atmospheres at different spectroscopic resolutions and with a multi-instrument approach",
+        "authors": [
+          "Francesco Amadori",
+          "Paolo Giacobbe",
+          "Matteo Brogi"
+        ],
+        "summary": "The composition of exoplanetary atmospheres contains important clues about planet formation, evolution, and potential habitability. By observing these atmospheres at different wavelengths and orbital phases, we can revea…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T09:46:05Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T09:46:05Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40685",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.40706",
+        "title": "Differential Alcock-Paczyński-Ethrington tests: Joint analysis using a Gaussian Process based semi-parametric approach",
+        "authors": [
+          "Pankaj Chavan",
+          "Tapomoy Guha Sarkar"
+        ],
+        "summary": "The Alcock-Paczyński (AP) test and the Etherington distance-duality relation provide complementary geometric consistency tests of cosmological distances. We introduce a joint Alcock-Paczyński and Etherington (APE) test u…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T10:04:41Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T10:04:41Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40706",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.40733",
+        "title": "A Four Martian Years Climatology of the Vertical Properties of Martian Water Ice Clouds with TGO/ACS MIR",
+        "authors": [
+          "Stcherbinine",
+          "Aurélien",
+          "Petzold"
+        ],
+        "summary": "We use solar occultation data from the Mid-InfraRed (MIR) channel of the Atmospheric Chemistry Suite (ACS) instrument onboard the ExoMars Trace Gas Orbiter (TGO) to monitor the properties of Martian water ice clouds as a…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T10:29:41Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T10:29:41Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40733",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.40811",
+        "title": "Linear perturbations, fifth-force bounds and structure growth in axion-monopole interacting dark energy",
+        "authors": [
+          "Devaraja Mallesha Naik",
+          "Emmanuel N. Saridakis"
+        ],
+        "summary": "Axion-monopole interacting dark energy provides a technically natural interaction through the Witten effect, which renders the dark-matter mass dependent on an ultralight axion. We perform the linear perturbation analysi…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T11:27:03Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T11:27:03Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40811",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.40901",
+        "title": "Analytic Matter Power Spectrum Inference",
+        "authors": [
+          "Shiming Gu",
+          "Ziang Yan",
+          "Ludovic van Waerbeke"
+        ],
+        "summary": "We present an analytic method for inferring the three-dimensional matter power spectrum from tomographic cosmic-shear measurements. At fixed projection geometry, growth history, and covariance, the conditional Gaussian l…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T12:32:32Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T12:32:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.40901",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41002",
+        "title": "The SpecCLIP Catalog III: Stellar Ages from Isochrone Fitting",
+        "authors": [
+          "Qikang Feng",
+          "Yang Huang",
+          "Hao Wu"
+        ],
+        "summary": "Large and reliable stellar age catalogs are essential for tracing the evolution of the Milky Way. The availability of Gaia XP spectra provides a unique opportunity to extend stellar age measurements to unprecedented samp…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T13:53:15Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T13:53:15Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41002",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41003",
+        "title": "The SpecCLIP Gaia DR4 Catalog IV: A Large Catalog of Distant Halo Red Giant Branch Stars",
+        "authors": [
+          "Shenglan Sun",
+          "Yang Huang",
+          "Hongrui Gu"
+        ],
+        "summary": "We present a large catalog of distant halo red giant branch (RGB) candidates at |b|>20° by combining SpecCLIP stellar parameters with synthetic Pan-STARRS1 (PS1) photometry that we derive from the same Gaia Data Release…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T13:53:35Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T13:53:35Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41003",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41030",
+        "title": "Spatially resolved metallicities in galaxies during the epoch of reionization from JWST NIRSpec/MSA prism spectroscopy",
+        "authors": [
+          "Hang Zhou",
+          "Weiwen Kong",
+          "Xin Wang"
+        ],
+        "summary": "The baryon cycle has been extensively investigated as a key driver of galaxy evolution, and the gas-phase metallicity gradient serves as a sensitive probe of the underlying processes shaping galaxy formation and assembly…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T14:12:53Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T14:12:53Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41030",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41105",
+        "title": "A Macroscopic Thermodynamic Representation of Dynamical Dark Energy: Bayesian Constraints from Late-Time Data and Planck Distance Priors",
+        "authors": [
+          "Lázaro L. Sales",
+          "Amilcar R. Queiroz",
+          "K. E. L. de Farias"
+        ],
+        "summary": "We investigate a macroscopic thermodynamic representation of dark energy motivated by the effective chemical potential in nonextensive statistics. In a physical FLRW volume, the first law maps the evolution of $ξ_q$ exac…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T15:15:26Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T15:15:26Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41105",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41196",
+        "title": "Exothermic Scalar Dark Matter from $A_4\\times U(1)_D$ Symmetry Breaking",
+        "authors": [
+          "An Liu",
+          "Hong-Hao Zhang"
+        ],
+        "summary": "Motivated by the $248\\,\\mathrm{keV}$ nuclear recoil candidate reported by LUX-ZEPLIN, we study exothermic scalar dark matter in an extension of the Standard Model with $A_4\\times U(1)_D$ symmetry. The vacuum alignment of…",
+        "cat": "hep-ph",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T16:12:32Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T16:12:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41196",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41210",
+        "title": "The Candidate Neutron-Star Companion to the sdB Star PG 0812+482: Gaia DR4 Constraints and Evolutionary Origin",
+        "authors": [
+          "You Wu",
+          "Jiao Li",
+          "Hai-Liang Chen"
+        ],
+        "summary": "PG 0812+482 is a pulsating hot subdwarf B (sdB) star in a wide, near-circular Gaia DR4 astrometric orbit ($P = 1003.89 \\pm 5.27\\,\\mathrm{d}$, $e < 0.107$). Combining the DR4 orbit and bias-corrected parallax with broadba…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T16:25:12Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T16:25:12Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41210",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41239",
+        "title": "Twelve long-period black hole binaries from Gaia DR4 and archival astrometry",
+        "authors": [
+          "Kareem El-Badry",
+          "Hans-Walter Rix",
+          "Samuel Whitebook"
+        ],
+        "summary": "We combine Gaia DR4 epoch astrometry with archival imaging to identify 12 dormant black holes (BHs) in long-period binaries, 11 of which are new discoveries. The systems' orbital periods span 4.5--26 yr, with 10 exceedin…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T16:44:51Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T16:44:51Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41239",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41266",
+        "title": "Galaxy-Cluster Cool Cores as Calorimeters of Evaporating Primordial Black Holes",
+        "authors": [
+          "Ramananda Santra",
+          "Samik Mitra"
+        ],
+        "summary": "Primordial black holes (PBHs) can release electrons and positrons through Hawking evaporation. In cool-core galaxy clusters, part of the lepton kinetic energy is transferred to the hot gas by Coulomb collisions. We exami…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T17:07:13Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T17:07:13Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41266",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41327",
+        "title": "Nonlocal Scalar Coherence as a Common Source of Inflation and Late-Time Acceleration",
+        "authors": [
+          "Zhicheng He",
+          "Bo Wang",
+          "Youhua Xu"
+        ],
+        "summary": "The physical origin of primordial inflation and its possible connection to late-time cosmic acceleration remain fundamental open questions. We propose that the nonlocal coherence energy of a single ultralight scalar fiel…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T17:51:12Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T17:51:12Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41327",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41341",
+        "title": "Spatial Resolution and Beam Dilution Effects on the Hi Linewidth-Size Relation",
+        "authors": [
+          "Atanu Koley"
+        ],
+        "summary": "The neutral hydrogen (H I) 21-cm line is a powerful tracer of the physical properties of the neutral interstellar medium (ISM) in both the Milky Way and external galaxies. Joint H I emission-absorption studies, combining…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T18:00:14Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T18:00:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41341",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41350",
+        "title": "A bound tertiary to a dormant black hole. Relative astrometry from epoch images of Gaia BH42",
+        "authors": [
+          "S. Shahaf",
+          "K. El-Badry",
+          "H. -W. Rix"
+        ],
+        "summary": "Gaia astrometry has revealed dormant black holes in binaries with a luminous star. A distant tertiary can constrain the mass loss and natal kick associated with black-hole formation. We test whether a faint star 358 mas…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T18:04:56Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T18:04:56Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41350",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41385",
+        "title": "A third flare from AT 2021aeuk: brighter, longer, final?",
+        "authors": [
+          "E. Concepción",
+          "J. Majumdar",
+          "T. Petrushevska"
+        ],
+        "summary": "Context. AT 2021aeuk was identified as a repeating nuclear transient, its third flare is currently ongoing. Aims. We aim at comparing the ongoing flare with the previous ones in the context of repeating nuclear flares. M…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T18:31:55Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T18:31:55Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41385",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
+      {
+        "id": "2612.41389",
+        "title": "Analytic Full-Shape Primordial Bispectrum from Fermion Loop at Finite Chemical Potential",
+        "authors": [
+          "Jingtao You",
+          "Linghao Song",
+          "Hong-Jian He"
+        ],
+        "summary": "Computing the full primordial bispectrum generated by fermion loops at finite chemical potential has been a longstanding challenge. We derive for the first time an analytic representation of the full bispectrum induced b…",
+        "cat": "hep-th",
+        "published": "2026-12-24",
+        "publishedAt": "2026-12-24T18:32:53Z",
+        "updated": "2026-12-24",
+        "updatedAt": "2026-12-24T18:32:53Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.41389",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-25",
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
+      },
       {
         "id": "2612.38084",
         "title": "The Mass Budget of Planet Forming Disks: Dust, Pebbles, and Planetesimals",
@@ -16539,7 +16993,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -16551,7 +17005,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -16563,7 +17017,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -16575,7 +17029,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
@@ -16587,7 +17041,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
@@ -16599,7 +17053,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-19",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
@@ -16611,7 +17065,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -16623,7 +17077,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -16671,7 +17125,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-24T11:07:13.920Z"
+        "fetchedAt": "2026-12-25T07:28:56.569Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -17092,42 +17546,6 @@
         ],
         "firstSeen": "2026-11-26",
         "fetchedAt": "2026-12-03T03:21:48.895Z"
-      },
-      {
-        "title": "A space telescope hunting for dark matter just discovered something unexpected",
-        "summary": "ESA’s Euclid space telescope has discovered its first previously unknown comet, despite being designed to study distant galaxies and the mysteries of the dark U…",
-        "source": "ScienceDaily",
-        "date": "2026-11-25",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261124055852.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-12-01T22:08:22.478Z"
-      },
-      {
-        "title": "Physicists trap antimatter in a breakthrough that could explain why the universe exists",
-        "summary": "Positrons are the antimatter counterpart of an electron. Physicists trapped a positron and cooled it to temperatures near absolute zero. Positron is suspended i…",
-        "source": "ScienceDaily",
-        "date": "2026-11-25",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261124055849.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-12-01T22:08:22.478Z"
-      },
-      {
-        "title": "Physicists just sent an unblockable message through a brick wall using gravity",
-        "summary": "Scientists have successfully transmitted a message through a brick wall using nothing but gravity, an old elevator, and an incredibly sensitive detector. By mov…",
-        "source": "ScienceDaily",
-        "date": "2026-11-25",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261123005343.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-25",
-        "fetchedAt": "2026-12-01T22:08:22.478Z"
       }
     ],
     "community": [
@@ -17181,13 +17599,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-25T07:28:37.627Z",
-      "lastSuccessAt": "2026-12-24T11:07:13.920Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-25T07:28:56.569Z",
+      "lastSuccessAt": "2026-12-25T07:28:56.569Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 728,
-      "totalNews": 50,
+      "newNews": 3,
+      "totalPapers": 748,
+      "totalNews": 47,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -17202,9 +17620,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
