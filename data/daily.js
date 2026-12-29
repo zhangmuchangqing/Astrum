@@ -10,10 +10,458 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-28",
-    "generatedAt": "2026-12-29T07:55:33.721Z",
+    "updated": "2026-12-29",
+    "generatedAt": "2026-12-29T07:56:00.304Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.44043",
+        "title": "Polarized emission from the Local Bubble",
+        "authors": [
+          "M. Regnier",
+          "K. Ferrière",
+          "L. Montier"
+        ],
+        "summary": "The interstellar magnetic field in the solar neighborhood was distorted by the Local Bubble (LB), the supernova-powered, shell-bounded cavity surrounding the Sun. This work is a further step in an ongoing effort to model…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T00:01:22Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T00:01:22Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44043",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44089",
+        "title": "Combining Heterogeneous Photometric Redshift Estimators: A Test of Post-hoc Ensemble Strategies on Rubin Observatory Data Preview 1",
+        "authors": [
+          "Ruixing Liang",
+          "Aadya Agrawal",
+          "Gautham Narayan"
+        ],
+        "summary": "For applications of photometric redshift (photo-$z$) estimates involving sample selection, it is desirable to reconcile or otherwise choose from multiple estimates that may disagree with one another. However, template-fi…",
+        "cat": "astro-ph.IM",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T01:33:38Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T01:33:38Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44089",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44204",
+        "title": "High-Precision Self-Consistent Self-Force Evolution and First Post-Adiabatic Dephasing of Scalar-Charge Inspirals",
+        "authors": [
+          "Han Wu",
+          "Cheng-hao Yan",
+          "Jian-hua He"
+        ],
+        "summary": "We present a high-precision, self-consistent self-force evolution of a scalar charge in Schwarzschild spacetime, using a $(1+1)$-dimensional time-domain effective-source framework. By retaining the linearized acceleratio…",
+        "cat": "gr-qc",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T04:05:14Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T04:05:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44204",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44218",
+        "title": "Thermal wash-in leptogenesis from PQ breaking sector",
+        "authors": [
+          "Yifei Li",
+          "Ryosuke Sato",
+          "Shonosuke Takeshita"
+        ],
+        "summary": "In this paper, we present a QCD axion model that incorporates the wash-in leptogenesis mechanism. The model is a minimal extension of the KSVZ axion model and includes two complex scalar fields. The decay of heavy scalar…",
+        "cat": "hep-ph",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T04:18:32Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T04:18:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44218",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44223",
+        "title": "Long-Term Self-Consistent Self-Force Evolution of Scalar-Charge Inspirals in Schwarzschild Spacetime: A \\texorpdfstring{$(1+1)$}{(1+1)}-Dimensional Time-Domain Effective-Source Framework",
+        "authors": [
+          "Cheng-hao Yan",
+          "Han Wu",
+          "Jian-hua He"
+        ],
+        "summary": "We present the numerical methodology and validation of a $(1+1)$-dimensional time-domain effective-source framework for self-consistent scalar-charge inspirals in Schwarzschild spacetime, serving as the technical compani…",
+        "cat": "gr-qc",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T04:23:24Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T04:23:24Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44223",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44251",
+        "title": "Magnitude-dependent corrections to Gaia DR4 photometry from Landolt standards",
+        "authors": [
+          "Lin Yang",
+          "Haibo Yuan",
+          "Shuai Xu"
+        ],
+        "summary": "We examine the photometric calibration of Gaia Data Release 4 (DR4) using recalibrated Landolt $UBVRI$ photometry for 10,886 low-reddening dwarfs with $0.6<G_{\\rm BP}-G_{\\rm RP}<2.0$. Using a machine-learning approach, w…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T04:54:25Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T04:54:25Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44251",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44263",
+        "title": "Loops, cusps and minimum peak specific charge for circular orbit reversal in a corotating dipole field",
+        "authors": [
+          "Nahiz Hestaphin"
+        ],
+        "summary": "A particle can reverse its azimuthal motion without having the velocity required for a retrograde circular orbit. We ask when an initially prograde particle can reach the exact retrograde Kepler state by varying its spec…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T05:18:18Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T05:18:18Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44263",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44274",
+        "title": "Formation of the Gaia DR4 dormant black hole binaries: common-envelope efficiency, red-supergiant progenitors, and natal kicks",
+        "authors": [
+          "Tomoya Kinugawa"
+        ],
+        "summary": "Can low-mass companions eject the envelopes of black hole (BH) progenitors and retain wide orbits? Of the 26 dormant BH candidates in Gaia DR4, 23 have measured companion metallicities. We reconstructed their possible co…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T05:26:29Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T05:26:29Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44274",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44326",
+        "title": "Imprints of a cosmological bounce on gravitational waves from first-order phase transitions",
+        "authors": [
+          "Yuan-Jie Li",
+          "Jing Liu",
+          "Zong-Kuan Guo"
+        ],
+        "summary": "A thermal sector in a bouncing universe can undergo inverse and direct first-order phase transitions during contraction and expansion, respectively, producing gravitational waves in both phases. We use lattice simulation…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T06:30:15Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T06:30:15Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44326",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44336",
+        "title": "Magnetic Flux Tubes in Black Hole Accretion Flows and Their Role in Powering Sgr A* Flares",
+        "authors": [
+          "Braden Seefeldt-Gail",
+          "Sebastiano Daniel von Fellenberg",
+          "Koushik Chatterjee"
+        ],
+        "summary": "Sagittarius A* (Sgr A*) exhibits daily X-ray flares and several near-infrared (NIR) flares per day, with astrometry localizing them to compact regions within $\\sim10$ gravitational radii ($r_g$) of the black hole. Magnet…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T06:41:10Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T06:41:10Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44336",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44364",
+        "title": "Revisiting the Dual-quasar Classification of J0841+4825: Correlated Gaia DR4 Variability and Line-dependent Flux Ratios from JWST",
+        "authors": [
+          "Yu Tao"
+        ],
+        "summary": "The two components of the z=2.95 quasar J0841+4825 are separated by 0.458 arcsec, corresponding to 3.5 kpc if they form a physical pair. We use Gaia Data Release 4 epoch images to test whether they vary independently. Ov…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T07:04:47Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T07:04:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44364",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44369",
+        "title": "Jump Detection Can Redden Asteroid Colors in Roman Commissioning Images",
+        "authors": [
+          "Haichao Xu",
+          "Beibei Liu"
+        ],
+        "summary": "Near-infrared colors provide an efficient way of identifying compositionally unusual asteroids for spectroscopic follow-up. In particular, extremely red asteroids may preserve clues to the radial transport of primitive m…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T07:06:39Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T07:06:39Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44369",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44396",
+        "title": "Systematic KMTNet Planetary Anomaly Search. XIV. Complete Sample of 2022 Prime-Field Planets",
+        "authors": [
+          "Yoon-Hyun Ryu",
+          "Andrew Gould",
+          "Zhixing Li"
+        ],
+        "summary": "We complete the KMTNet AnomalyFinder search for microlensing planets among prime-field events from 2022. We identify and analyze four new planetary events, KMT-2022-BLG-0010, KMT-2022-BLG-0997, KMT-2022-BLG-1106, and KMT…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T07:22:40Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T07:22:40Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44396",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44437",
+        "title": "Dynamical response of kaon-condensed matter to neutron-star oscillations",
+        "authors": [
+          "Takumi Muto",
+          "Hajime Sotani",
+          "Toshitaka Tatsumi"
+        ],
+        "summary": "Dynamical response of kaon-condensed phase to neutron-star oscillations is investigated. The adiabatic sound velocity with frozen weak reactions, generated by oscillations of neutron stars, is obtained in the low-tempera…",
+        "cat": "nucl-th",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T08:08:05Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T08:08:05Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44437",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44454",
+        "title": "Resonant non-abelian vector dark matter and indirect detection",
+        "authors": [
+          "Hyun Min Lee",
+          "Sanghun Lee"
+        ],
+        "summary": "We present the $SU(2)_X\\times U(1)_{Z'}$ models for vector dark matter where the resonant mass condition is obtained from the VEV of a quintuplet Higgs scalar of $SU(2)_X$. We regard $U(1)_{Z'}$ as the dark $U(1)_{Z'}$ w…",
+        "cat": "hep-ph",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T08:19:43Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T08:19:43Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44454",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44517",
+        "title": "The specific integral of motion in 3:2 resonance",
+        "authors": [
+          "Alexey Rosaev"
+        ],
+        "summary": "Here we report about the empiric quasi-integral of motion, bounded proper orbital elements (proper frequency g, eccentricity and semiajor axis) for a special case 3:2 resonance with Jupiter. The dependences between each…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T09:03:29Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T09:03:29Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44517",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44578",
+        "title": "Probing Cosmic Topology with the Stochastic Gravitational-Wave Background: Discrete Spectra,Cubic Selection Rules, and Pulsar-Timing-Array Projection",
+        "authors": [
+          "Li-e Qiang",
+          "Peng Xu"
+        ],
+        "summary": "Compact spatial topology restricts tensor eigenmodes in a Friedmann-Lemaître-Robertson-Walker universe and can leave signatures in the stochastic gravitational-wave background (SGWB). We develop a compact-space tensor-mo…",
+        "cat": "gr-qc",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T10:04:10Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T10:04:10Z",
+        "doi": "10.1016/j.dark.2026.102559",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44578",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44621",
+        "title": "Evolutionary habitable-zone histories of known exoplanets: pre-main-sequence hot starts and ocean condensation around low-mass stars",
+        "authors": [
+          "Javed Iqbal",
+          "Ahmed Waqas Zubairi"
+        ],
+        "summary": "The evolving luminosity of a host star changes where its planets lie relative to the habitable zone (HZ). Population studies of HZ residence times have largely excluded M dwarfs and the pre-main-sequence phase. We follow…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T10:39:31Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T10:39:31Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44621",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44622",
+        "title": "Testing inhomogeneous Einstein-de Sitter and dynamical dark energy cosmologies with cosmic chronometers",
+        "authors": [
+          "G. Dálya",
+          "A. Pataki",
+          "R. L. Böttger"
+        ],
+        "summary": "Cosmic chronometers (CC) measure the late-time expansion rate without a distance ladder or a sound horizon. They offer an independent test of expansion histories proposed to account for cosmic acceleration. We ask whethe…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T10:40:59Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T10:40:59Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44622",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
+        "id": "2612.44676",
+        "title": "CHEX-MATE: Characterisation of galaxy clusters dynamical state with Zernike Polynomials on X-ray images",
+        "authors": [
+          "A. Ferragamo",
+          "M. De Petris",
+          "I. Bartalucci"
+        ],
+        "summary": "Galaxy clusters evolve from nodes in the cosmic web, changing their dynamical state over time. Reliable constraints on cosmological parameters require an accurate characterization of this state. A continuous characteriza…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-28",
+        "publishedAt": "2026-12-28T11:27:10Z",
+        "updated": "2026-12-28",
+        "updatedAt": "2026-12-28T11:27:10Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44676",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
       {
         "id": "2612.40381",
         "title": "A 2% Mass Measurement of Microlensing Planet OGLE-2017-BLG-1434Lb From Keck Imaging",
@@ -16984,6 +17432,18 @@
     ],
     "news": [
       {
+        "title": "Strange distortions in cosmic light could unmask dark matter",
+        "summary": "Astrophysicists have developed groundbreaking simulations showing how wave-like dark matter could leave hidden fingerprints in light from distant cosmic objects…",
+        "source": "ScienceDaily",
+        "date": "2026-12-28",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222065127.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-29",
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
+      },
+      {
         "title": "A star hurtling around a black hole could reveal where Einstein’s theory breaks down",
         "summary": "A newly discovered star hurtling around the Milky Way’s supermassive black hole could push Einstein’s theory of gravity to its limits. Its extreme orbit may hel…",
         "source": "ScienceDaily",
@@ -16993,7 +17453,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -17005,7 +17465,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -17017,7 +17477,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -17029,7 +17489,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
@@ -17053,7 +17513,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-19",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
@@ -17065,7 +17525,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -17077,7 +17537,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -17125,7 +17585,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-28T07:49:07.244Z"
+        "fetchedAt": "2026-12-29T07:56:00.304Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -17486,30 +17946,6 @@
         ],
         "firstSeen": "2026-12-01",
         "fetchedAt": "2026-12-08T11:42:25.431Z"
-      },
-      {
-        "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
-        "summary": "The ice at Mars’ north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet’s ancient climate. Rese…",
-        "source": "ScienceDaily",
-        "date": "2026-11-29",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-07T09:32:23.092Z"
-      },
-      {
-        "title": "Black hole collisions may obey a surprisingly simple law of nature",
-        "summary": "Physicists may have uncovered a surprisingly simple rule governing one of the universe’s most violent phenomena: black hole collisions. Instead of relying on en…",
-        "source": "ScienceDaily",
-        "date": "2026-11-29",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261126063330.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-11-30",
-        "fetchedAt": "2026-12-06T08:36:58.968Z"
       }
     ],
     "community": [
@@ -17563,13 +17999,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-29T07:55:33.721Z",
-      "lastSuccessAt": "2026-12-28T07:49:07.244Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-29T07:56:00.304Z",
+      "lastSuccessAt": "2026-12-29T07:56:00.304Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 748,
-      "totalNews": 44,
+      "newNews": 4,
+      "totalPapers": 768,
+      "totalNews": 43,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -17584,9 +18020,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
