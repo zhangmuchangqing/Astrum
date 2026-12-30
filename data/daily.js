@@ -11,7 +11,7 @@
 
   root.ASTRUM_DAILY = {
     "updated": "2026-12-30",
-    "generatedAt": "2026-12-30T11:28:47.487Z",
+    "generatedAt": "2026-12-30T11:29:05.941Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -79,7 +79,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46085",
@@ -102,7 +102,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46103",
@@ -125,7 +125,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46212",
@@ -171,7 +171,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46467",
@@ -194,7 +194,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46597",
@@ -217,7 +217,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46671",
@@ -238,7 +238,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46865",
@@ -261,7 +261,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46947",
@@ -284,7 +284,30 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.46976",
+        "title": "Radio and Far-Infrared Properties of Two Green Pea Galaxies: qIR in Local Analogues of High-z Star-Forming Galaxies",
+        "authors": [
+          "Omkar Bait",
+          "Biny Sebastian",
+          "Eric J. Murphy"
+        ],
+        "summary": "Green pea galaxies (GPs) are among the closest analogues of the compact star-forming galaxies that reionized the Universe, yet their radio continuum properties remain poorly characterized. Existing studies report a stack…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T17:13:11Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T17:13:11Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46976",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.46982",
@@ -306,7 +329,97 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.46992",
+        "title": "Three-dimensional dust density map of the Milky Way from Gaia DR4 XP reddenings",
+        "authors": [
+          "Bingqiu Chen",
+          "Haibo Yuan",
+          "Jian Gao"
+        ],
+        "summary": "The three-dimensional (3D) distribution of interstellar dust is fundamental to studies of star formation, Galactic structure, and the correction of stellar extinction. We use Gaia DR4 parallaxes and XP reddenings to cons…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T17:25:27Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T17:25:27Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46992",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.47004",
+        "title": "BEES: Ionization and gas dynamics around z~6 quasars with the JWST NIRSpec Integral Field Unit",
+        "authors": [
+          "Yuzo Ishikawa",
+          "Anna-Christina Eilers",
+          "Dominika Durovcikova"
+        ],
+        "summary": "Observations of high-redshift quasars hosting $10^9M_{\\odot}$ supermassive black holes (SMBHs) within the first Gyr of cosmic history challenge our understanding of early SMBH and galaxy growth. Using JWST/NIRSpec IFU, w…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T17:32:19Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T17:32:19Z",
+        "doi": "10.3847/1538-4357/aecb5f",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47004",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.47069",
+        "title": "Why Inner Globular Clusters Host More X-Ray Binaries",
+        "authors": [
+          "Sayantan Bhattacharya",
+          "Sudip Bhattacharyya"
+        ],
+        "summary": "Low-mass X-ray binaries (LMXBs) form efficiently in globular clusters (GCs) through close stellar encounters. Some studies found that GCs near the center of their galaxy host more LMXBs, while others found little or no d…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:02:43Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:02:43Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47069",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.47072",
+        "title": "Line reverberation mapping of active galactic nuclei with Gaia DR4",
+        "authors": [
+          "Juri Wladimir Seib",
+          "Francisco Pozo Nuñez"
+        ],
+        "summary": "Reverberation mapping provides a direct measurement of the size of the broad-line region in active galactic nuclei and forms the basis of virial black hole mass estimates. However, the observational demands of dedicated…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:03:28Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:03:28Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47072",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.47088",
@@ -329,7 +442,30 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.47127",
+        "title": "Tracing Quiescent Galaxy Stellar Halo Assembly in Field and Cluster Environments Through Extended Rest-frame Color Profiles",
+        "authors": [
+          "Devin J. Williams",
+          "Ivana Damjanov",
+          "Marcin Sawicki"
+        ],
+        "summary": "Galaxy stellar haloes preserve signatures of the external processes driving galaxy stellar mass growth and morphological evolution. Radial rest-frame color measurements trace variations in stellar population properties t…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:30:47Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:30:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47127",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.47134",
@@ -352,7 +488,30 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
+      },
+      {
+        "id": "2612.47151",
+        "title": "Euclid DR1 Legacy Science on Ultracool Dwarfs: A Photometric Study of the Wide Survey",
+        "authors": [
+          "M. Žerjal",
+          "N. Vitas",
+          "J. Olivares"
+        ],
+        "summary": "We present the first photometric catalogue of ultracool dwarf (UCD) candidates from the Euclid Wide Survey (EWS), covering about 1900 deg$^2$ in \\textit{Euclid} Data Release 1 (DR1). It contains 26577 L and 1487 T dwarf…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:45:36Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:45:36Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47151",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.47172",
@@ -375,7 +534,7 @@
           "arXiv"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "id": "2612.44043",
@@ -17804,7 +17963,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "Strange distortions in cosmic light could unmask dark matter",
@@ -17816,7 +17975,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-29",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "A star hurtling around a black hole could reveal where Einstein’s theory breaks down",
@@ -17828,7 +17987,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -17840,7 +17999,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -17852,7 +18011,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -17864,7 +18023,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
@@ -17900,7 +18059,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -17912,7 +18071,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -17960,7 +18119,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-30T07:43:01.048Z"
+        "fetchedAt": "2026-12-30T11:29:05.941Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -18374,43 +18533,30 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-30T11:28:47.487Z",
-      "lastSuccessAt": "2026-12-30T07:43:01.048Z",
-      "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 784,
+      "lastAttemptAt": "2026-12-30T11:29:05.941Z",
+      "lastSuccessAt": "2026-12-30T11:29:05.941Z",
+      "newPapers": 7,
+      "updatedPapers": 13,
+      "newNews": 3,
+      "totalPapers": 791,
       "totalNews": 44,
       "sources": {
         "papers": [
+          "astro-ph.GA(8)",
           "astro-ph.CO(8)",
-          "astro-ph.EP(8)"
+          "astro-ph.EP(8)",
+          "astro-ph.HE(8)",
+          "astro-ph.SR(8)"
         ],
         "news": [
           "ESA(8)",
           "ScienceDaily(8)"
         ]
       },
-      "failures": [
-        {
-          "source": "arXiv",
-          "category": "astro-ph.GA",
-          "msg": "timeout https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.GA&sortBy=submittedDate&sortOrder=descending&max_"
-        },
-        {
-          "source": "arXiv",
-          "category": "astro-ph.HE",
-          "msg": "timeout https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.HE&sortBy=submittedDate&sortOrder=descending&max_"
-        },
-        {
-          "source": "arXiv",
-          "category": "astro-ph.SR",
-          "msg": "timeout https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.SR&sortBy=submittedDate&sortOrder=descending&max_"
-        }
-      ],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "failures": [],
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
