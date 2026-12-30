@@ -10,10 +10,373 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-29",
-    "generatedAt": "2026-12-30T07:41:33.670Z",
+    "updated": "2026-12-30",
+    "generatedAt": "2026-12-30T07:43:01.048Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.45960",
+        "title": "One companion too many? Reassessing Albireo Ad and the radial-velocity-inferred mass of Ac",
+        "authors": [
+          "Byeong-Cheol Lee",
+          "Myeong-Gu Park",
+          "Artie P. Hatzes"
+        ],
+        "summary": "Albireo Ad has been proposed as the origin of a 371-day radial velocity (RV) signal with a semi-amplitude of 341 m s$^{-1}$ in Albireo Aa. We reassessed this signal using independent observations from the Bohyunsan Obser…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T05:14:32Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T05:14:32Z",
+        "doi": "10.1051/0004-6361/202664024",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.45960",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.45973",
+        "title": "Orbital Harmonics and Phase-Dependent Spectral Blending in the Eccentric Binary $χ$ Draconis",
+        "authors": [
+          "Byeong-Cheol Lee",
+          "Gazinur Galazutdinov",
+          "Gennady Valyavin"
+        ],
+        "summary": "We present a long-term spectroscopic study of the eccentric double-lined binary $χ$ Draconis using high-resolution BOES and NRES observations. Generalized Lomb-Scargle analyses of the radial velocities reveal significant…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T05:42:12Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T05:42:12Z",
+        "doi": "10.5303/jkas.2026.59.2.405",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.45973",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46037",
+        "title": "From Dusk till Dawn: Gas Supply to a Single Supermassive Protostar during Fragmentation in a Fuzzy Dark Matter Core",
+        "authors": [
+          "Tak-Pong Woo"
+        ],
+        "summary": "We calculate the gas reserve needed to sustain accretion onto a single protostar at $0.10 M_{\\odot}$ yr$^{-1}$ for 1.65 Myr as its parent cloud fragments. For a prescribed supply and lossless storage, the cumulative mass…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T06:39:42Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T06:39:42Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46037",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46085",
+        "title": "Extrahilltop Inflation",
+        "authors": [
+          "Kentaro Kojima",
+          "Yuri Okubo",
+          "Yuki Yamamoto"
+        ],
+        "summary": "We propose extrahilltop inflation, a class of hilltop-like inflation models based on the effective potential for the Wilson-line phase of a five-dimensional $U(1)$ gauge theory. By imposing algebraic relations among the…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T07:11:23Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T07:11:23Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46085",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46103",
+        "title": "Joint constraints on the epoch of reionization from the cosmic microwave background and 21-cm global signal",
+        "authors": [
+          "Shuo Zhang",
+          "Chang Feng",
+          "Filipe B. Abdalla"
+        ],
+        "summary": "The epoch of reionization (EoR) is a unique cosmological stage but remains largely unexplored due to the extremely faint signatures that are hard to measure at radio and optical wavelengths. The EoR bridges the gap betwe…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T07:21:44Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T07:21:44Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46103",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46212",
+        "title": "A pair of inflated super-Earths librating near the 5:4 mean motion resonance in the TOI-4647 system",
+        "authors": [
+          "Jiaei Tian",
+          "Jiajun Zhu",
+          "Su Wang"
+        ],
+        "summary": "We report the discovery of two super-Earths orbiting the Sun-like star TOI-4647 (TIC 303204165), which form the first planet pair near the 5:4 mean motion resonance (MMR) identified by the Transiting Exoplanet Survey Sat…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T08:43:31Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T08:43:31Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46212",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46463",
+        "title": "Prompt Engineering for Multi-Modal Recognition of TDE Candidates in the WFST Survey",
+        "authors": [
+          "Chengyi Wang",
+          "Mingxin Wu",
+          "Ning Jiang"
+        ],
+        "summary": "The rapidly growing number of tidal disruption event (TDE) candidates from time-domain surveys such as the Zwicky Transient Facility (ZTF) and the Wide Field Survey Telescope (WFST) demands efficient candidate selection…",
+        "cat": "astro-ph.IM",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T12:02:59Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T12:02:59Z",
+        "doi": "10.3847/1538-4357/aed146",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46463",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46467",
+        "title": "Thorium Abundances in Planet-Hosting Stars",
+        "authors": [
+          "Anupma Choudhary",
+          "Pallavi Saraf",
+          "C. Swastik"
+        ],
+        "summary": "To understand the formation and composition of planetary systems, it is essential to study the chemical abundance of heavy elements in their host stars, particularly thorium ($\\mathrm{Th}$), a long-lived radioactive acti…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T12:04:44Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T12:04:44Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46467",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46597",
+        "title": "Blind full-sky reconstruction of Galactic synchrotron polarization from Planck PR4 data with GNILC",
+        "authors": [
+          "Md Ishaque Khan",
+          "Mathieu Remazeilles",
+          "R. B. Barreiro"
+        ],
+        "summary": "We apply the Generalized Needlet Internal Linear Combination (GNILC) method, a blind needlet-based technique that suppresses noise and the CMB, to the seven polarized Planck PR4 channels (30-353 GHz) to reconstruct diffu…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T13:35:04Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T13:35:04Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46597",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46671",
+        "title": "Prospects for Planet Mass Function from the 2016-2019 KMTNet Sample",
+        "authors": [
+          "Andrew Gould"
+        ],
+        "summary": "I systematically evaluate the prospects for measuring the microlensing planet mass function by obtaining host masses for the great majority of the 88 planets in the 2016--2019 KMTNet AnomalyFinder sample with dwarf and s…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T14:22:48Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T14:22:48Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46671",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46865",
+        "title": "Empirical Chromaticity Templates for Gaia DR4 Epoch Astrometry: Calibration, Binary-Orbit Validation, and Software",
+        "authors": [
+          "You Wu",
+          "Jiao Li",
+          "Chao Liu"
+        ],
+        "summary": "In Gaia Data Release 4 epoch astrometry, extreme-color stars show time-evolving, sign-reversing along-scan offsets of 100-230 $μ$as between the two fields of view, whereas AFGK controls stay flat (4.40 $μ$as rms). Shared…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T16:08:57Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T16:08:57Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46865",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46947",
+        "title": "Broadband constraints on axion-like particle dark matter from the Coma cluster radio halo and prospects for the SKA",
+        "authors": [
+          "Ramananda Santra",
+          "Samik Mitra",
+          "Aniket Nath"
+        ],
+        "summary": "We present upper limits on the axion-like particle (ALP) photon coupling $g_{aγγ}$ using 23 radio flux density measurements of the Coma cluster halo spanning 30.9 MHz to 6.6 GHz, probing ALP masses of 0.26--55.9 $μ$eV, t…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T17:00:33Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T17:00:33Z",
+        "doi": "10.1103/97vm-tftt",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46947",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.46982",
+        "title": "Generalized Unimodular Gravity",
+        "authors": [
+          "Júlio C. Fabris",
+          "Alexander Yu. Kamenshchik"
+        ],
+        "summary": "The Unimodular Gravity is an alternative to General Relativity which gives a new approach to the cosmological constant problem. It can be generalized by extending the relation for the lapse function allowing to consider…",
+        "cat": "gr-qc",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T17:14:54Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T17:14:54Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.46982",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.47088",
+        "title": "1.88-m Kottamia Telescope in Time-Domain Astronomy: Opportunities and Challenges",
+        "authors": [
+          "A. M. Abdelaziz",
+          "M. Ismail",
+          "Farag Elnagahy"
+        ],
+        "summary": "The 1.88-m Kottamia Telescope has been upgraded with a Zerodur optical system, modern CCD detectors, and the Kottamia Faint Imaging Spectro-Polarimeter (KFISP) instrument, repositioning it for time-domain astrophysics. W…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:10:47Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:10:47Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47088",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.47134",
+        "title": "Stellar mass assembly in the first 700 Myr: rest-frame optical constraints at $z_\\mathrm{spec} \\sim 7.5-14.5$ from full-depth JWST/MIRI imaging",
+        "authors": [
+          "M. Sharma",
+          "M. Stefanon",
+          "I. Labbé"
+        ],
+        "summary": "We characterise the stellar mass assembly of galaxies during the first $\\sim 700$ Myr using full-depth JWST/MIRI imaging at 5.6-10 $μ$m, combining all publicly available observations and 1.1-4.4 $μ$m NIRCam imaging acros…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:34:11Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:34:11Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47134",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
+        "id": "2612.47172",
+        "title": "TESS Eclipsing Binary Stars. II. 50,000+ Eclipsing Binaries in Full-Frame Images from Sectors 1--26",
+        "authors": [
+          "Tilak Pawar",
+          "Marcin Wrona",
+          "Veselin B. Kostov"
+        ],
+        "summary": "We present a catalog of eclipsing binaries detected in the full-frame images (FFIs) of Sectors 1--26 of the Transiting Exoplanet Survey Satellite (TESS). Candidates from a quasi-periodic eclipse search of FFI light curve…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-29",
+        "publishedAt": "2026-12-29T18:54:12Z",
+        "updated": "2026-12-29",
+        "updatedAt": "2026-12-29T18:54:12Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47172",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
       {
         "id": "2612.44043",
         "title": "Polarized emission from the Local Bubble",
@@ -17432,6 +17795,18 @@
     ],
     "news": [
       {
+        "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
+        "summary": "Apollo Moon rocks have revealed that water-rich meteorites arriving over the past 4 billion years could not have supplied most of Earth’s water. The discovery c…",
+        "source": "ScienceDaily",
+        "date": "2026-12-29",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261217201322.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-30",
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
+      },
+      {
         "title": "Strange distortions in cosmic light could unmask dark matter",
         "summary": "Astrophysicists have developed groundbreaking simulations showing how wave-like dark matter could leave hidden fingerprints in light from distant cosmic objects…",
         "source": "ScienceDaily",
@@ -17441,7 +17816,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-29",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "A star hurtling around a black hole could reveal where Einstein’s theory breaks down",
@@ -17453,7 +17828,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -17465,7 +17840,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -17477,7 +17852,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -17489,7 +17864,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "South Pole Telescope reveals the clearest map yet of the invisible universe",
@@ -17525,7 +17900,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -17537,7 +17912,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -17585,7 +17960,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-29T07:56:00.304Z"
+        "fetchedAt": "2026-12-30T07:43:01.048Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -17999,30 +18374,43 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-30T07:41:33.670Z",
-      "lastSuccessAt": "2026-12-29T07:56:00.304Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-30T07:43:01.048Z",
+      "lastSuccessAt": "2026-12-30T07:43:01.048Z",
+      "newPapers": 16,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 768,
-      "totalNews": 43,
+      "newNews": 4,
+      "totalPapers": 784,
+      "totalNews": 44,
       "sources": {
         "papers": [
-          "astro-ph.GA(8)",
           "astro-ph.CO(8)",
-          "astro-ph.EP(8)",
-          "astro-ph.HE(8)",
-          "astro-ph.SR(8)"
+          "astro-ph.EP(8)"
         ],
         "news": [
           "ESA(8)",
           "ScienceDaily(8)"
         ]
       },
-      "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "failures": [
+        {
+          "source": "arXiv",
+          "category": "astro-ph.GA",
+          "msg": "timeout https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.GA&sortBy=submittedDate&sortOrder=descending&max_"
+        },
+        {
+          "source": "arXiv",
+          "category": "astro-ph.HE",
+          "msg": "timeout https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.HE&sortBy=submittedDate&sortOrder=descending&max_"
+        },
+        {
+          "source": "arXiv",
+          "category": "astro-ph.SR",
+          "msg": "timeout https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.SR&sortBy=submittedDate&sortOrder=descending&max_"
+        }
+      ],
+      "ok": true,
+      "partial": true,
+      "status": "partial"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
