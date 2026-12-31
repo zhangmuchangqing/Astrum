@@ -10,10 +10,463 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2026-12-30",
-    "generatedAt": "2026-12-31T07:44:27.678Z",
+    "updated": "2026-12-31",
+    "generatedAt": "2026-12-31T07:44:45.769Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
+      {
+        "id": "2612.48319",
+        "title": "Rest-UV absorption along the Dn4000 sequence: MgII as a statistical tracer of evolved stellar populations",
+        "authors": [
+          "Cheng Cheng",
+          "Jia-sheng Huang",
+          "Wei-Jian Guo"
+        ],
+        "summary": "As the 4000 Angstrom break becomes observationally inaccessible for typical optical or near-infrared spectroscopy beyond $z\\sim1.5$, identifying reliable rest-UV features is essential for characterizing evolved stellar p…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T12:07:00Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T12:07:00Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48319",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48320",
+        "title": "Constraining the High-mass End of the Stellar Mass Function at $z\\sim2$ with a Wide-area Euclid Q1 Sample of Massive Red Galaxies",
+        "authors": [
+          "Cheng Cheng",
+          "Jia-sheng Huang",
+          "Haojing Yan"
+        ],
+        "summary": "We present a study of massive red galaxies at cosmic noon ($z\\sim2$) using Euclid Quick Release 1 near-infrared imaging in the North Ecliptic Pole field. A simple $Y-J$ and $J-H$ color selection isolates galaxies whose B…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T12:07:01Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T12:07:01Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48320",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48482",
+        "title": "The halo streaming model in $f(R)$ gravity -- I. Matter, halo and galaxy clustering",
+        "authors": [
+          "Cheng-Zong Ruan",
+          "Baojiu Li"
+        ],
+        "summary": "This is the first of two papers that build a complete halo streaming model of galaxy clustering in Hu--Sawicki $f(R)$ gravity using ingredients emulated from $N$-body simulations. We present \\textsc{haloemu}, Gaussian-pr…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T13:57:12Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T13:57:12Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48482",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48569",
+        "title": "Limits on Detecting Hellings-Downs Correlations with Gamma-Ray Pulsars",
+        "authors": [
+          "Jianli Zhang",
+          "Yunlong Zhang",
+          "Ran Duan"
+        ],
+        "summary": "Can gamma rays reveal Hellings-Downs correlations? Timing 24 pulsars with Fermi for 18.1 yr sets a 95% credible upper limit on strain $A<3.53\\times10^{-15}$ at $1 \\mathrm{yr}^{-1}$ for $h_c\\propto f^{-2/3}$ and $\\log_{10…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T14:50:37Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T14:50:37Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48569",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48591",
+        "title": "Colors and Optical Luminosities of Cataclysmic Variables with Negative Superhumps in Gaia DR4",
+        "authors": [
+          "Qi-Bin Sun",
+          "Sheng-Bang Qian",
+          "Li-Ying Zhu"
+        ],
+        "summary": "Negative superhumps (nSHs) in cataclysmic variables (CVs) have periods a few percent shorter than the orbital period. They are generally attributed to retrograde precession of a tilted accretion disk, but the origin of t…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T15:00:32Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T15:00:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48591",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48759",
+        "title": "Orbital orientation and black hole mass of Cygnus X-1 with Gaia DR4 and VLBA",
+        "authors": [
+          "Zheng-Long Wang",
+          "Bo Zhang",
+          "Yi-Zhong Fan"
+        ],
+        "summary": "The orbital orientation and black hole mass of Cygnus X-1 are key probes of its formation, yet their determination has long relied on assumptions about jet-orbit alignment and the donor star's properties. We combine Gaia…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T16:15:15Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T16:15:15Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48759",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48790",
+        "title": "Heuristics Written by Language Models Rival Foundation Models for Galaxy Morphology",
+        "authors": [
+          "Yuan-Sen Ting"
+        ],
+        "summary": "Learned features replaced hand-built features of galaxy morphology, most recently in foundation models. The two were rarely compared with few labels. Features designed for galaxies were written by hand, so classifiers us…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T16:29:50Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T16:29:50Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48790",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48853",
+        "title": "PTA-informed predictions of new physics at higher frequencies",
+        "authors": [
+          "Jeremy M. Wachter",
+          "Matthew C. Lombardo"
+        ],
+        "summary": "We show how using prior distributions informed by pulsar timing array datasets enables more accurate reconstructions of gravitational-wave backgrounds (GWBs) produced by new physics sources at higher frequencies. Informe…",
+        "cat": "gr-qc",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T16:54:14Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T16:54:14Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48853",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48962",
+        "title": "An Archival ALMA Search for Narrowband Radio Signals from Stars within 40pc",
+        "authors": [
+          "Glenn J. White",
+          "Robin Dey"
+        ],
+        "summary": "We searched archival ALMA spectra of 83 stellar systems within 40pc for narrowband radio signals, including signals that drift in frequency as a transmitter on a planet would, and found none that we can attribute to a tr…",
+        "cat": "astro-ph.SR",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T17:47:32Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T17:47:32Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48962",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48964",
+        "title": "LightCurve-aware Atmospheric Retrieval (LiCAR) I. Test on JWST NIRSpec observations of WASP-39b",
+        "authors": [
+          "D. Srivastava",
+          "A. Niedzielski",
+          "Q. Changeat"
+        ],
+        "summary": "Usually, exoplanet atmospheric retrievals fit a transmission spectrum, which is reduced from the lightcurves channel by channel, with independent depth uncertainties. Such a reduction hides the effect of systematics shar…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T17:48:11Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T17:48:11Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48964",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.48967",
+        "title": "Testing False Positive Biosignature Scenarios with the Habitable Worlds Observatory",
+        "authors": [
+          "Edward W. Schwieterman",
+          "Joshua Krissansen-Totton",
+          "Jacob Lustig-Yaeger"
+        ],
+        "summary": "The search for life is one of the primary science cases for the Habitable Worlds Observatory. Important potential biosignatures include molecular oxygen (O$_2$) and its photochemical proxy ozone (O$_3$), which could sign…",
+        "cat": "astro-ph.IM",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T17:49:13Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T17:49:13Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.48967",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49017",
+        "title": "Cosmological large-scale structure: field-level forward model",
+        "authors": [
+          "Francisco-Shu Kitaura",
+          "Natalia V. N. Rodrigues",
+          "Daniel Forero-Sánchez"
+        ],
+        "summary": "Mock catalogues and field-level inference both require a model of the tracer field given the initial conditions. We present a forward model of gravity, deterministic bias and stochastic bias for halo counts on a mesh, le…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:10:41Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:10:41Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49017",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49034",
+        "title": "A Laplace-Transform Formulation of Galaxy Dust Attenuation: Closed-Form Star-Dust Geometry Effects for Fast SED Modeling and Inference",
+        "authors": [
+          "Suchetha Cooray"
+        ],
+        "summary": "The dust attenuation curve of a galaxy is determined by the extinction curve, the stellar age distribution, and the star-dust geometry. Here we propose a general formulation that calculates galaxy dust attenuation from t…",
+        "cat": "astro-ph.GA",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:22:38Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:22:38Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49034",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49064",
+        "title": "Gravitational waves from phase transitions: what can simulations teach us?",
+        "authors": [
+          "Juan P. Garcés",
+          "Maya Hager",
+          "David J. Weir"
+        ],
+        "summary": "These lecture notes are based on a four-day lecture series (originally titled \"Primordial sources of gravitational waves: what can simulations teach us?\") given by David J. Weir at the 56th Heidelberg Physics Graduate Da…",
+        "cat": "hep-ph",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:36:46Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:36:46Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49064",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49082",
+        "title": "Improving neutrino mass constraints with a compressed marked bispectrum",
+        "authors": [
+          "Jian Qin",
+          "Sheng Zheng",
+          "Hao-Ran Yu"
+        ],
+        "summary": "Massive neutrinos affect how small-scale clustering varies between overdense and underdense regions. The bispectrum of a marked matter field probes this dependence through the correlation between long-wavelength fluctuat…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:41:19Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:41:19Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49082",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49088",
+        "title": "Impacts of the Eddington Ratio Distribution on High-Energy Neutrino and Gamma-Ray Emission from Coronae of Active Galactic Nuclei",
+        "authors": [
+          "Yu-Jia Wei",
+          "Demma Al-Fadhel",
+          "Kohta Murase"
+        ],
+        "summary": "The coronae of active galactic nuclei (AGNs), which dominate the cosmic X-ray background, have been considered as dominant sources of the all-sky astrophysical neutrino intensity in the 10-100 TeV range. The Eddington ra…",
+        "cat": "astro-ph.HE",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:43:34Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:43:34Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49088",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49115",
+        "title": "Precision cosmological inference with the one-loop galaxy bispectrum in redshift space",
+        "authors": [
+          "Guido D'Amico",
+          "Matthew Lewandowski",
+          "Zhiyu Lu"
+        ],
+        "summary": "We present the implementation and validation of the one-loop redshift-space galaxy bispectrum in PyBird. The model includes nonlinear galaxy bias, counterterms, stochastic contributions, and IR resummation, together with…",
+        "cat": "astro-ph.CO",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:51:07Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:51:07Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49115",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49139",
+        "title": "From Orbits to Observations: Predicting Planet Positions for Roman Coronagraph Reflected Light Imaging Using Gaia DR4 Astrometry",
+        "authors": [
+          "Clarissa R. Do Ó",
+          "Amanda Chavez",
+          "Ellis Bogat"
+        ],
+        "summary": "Planning reflected light imaging with the Coronagraph Instrument aboard the Nancy Grace Roman Space Telescope requires predicting when exoplanets will be bright enough to detect and within the instrument's working angles…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:56:43Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:56:43Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49139",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49142",
+        "title": "Predictions and Constraints for the First Roman Coronagraph Target Planets in Reflected-Light: Implications for Detections and Non-Detections",
+        "authors": [
+          "Isabela G. Huckabee",
+          "Dmitry Savransky",
+          "Nikole K. Lewis"
+        ],
+        "summary": "The Nancy Grace Roman Space Telescope Coronagraph Instrument aims to image the first mature giant exoplanets in reflected light. First semester operations include observations of the planets $ε$ Eri b, $\\upsilon$ And d…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:57:13Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:57:13Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49142",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
+        "id": "2612.49143",
+        "title": "The Discovery and Characterization of the Active Asteroid 311P/PANSTARRS (P/2013 P5)",
+        "authors": [
+          "Bryce T. Bolin",
+          "Larry Denneau",
+          "Roberto Bonamico"
+        ],
+        "summary": "We present the discovery of the active asteroid 311P/PANSTARRS by Pan-STARRS1 on 2013 August 15 and its characterization with IRTF, APO, Gemini North and South, and Keck in 2023-2025. All four discovery images show a tai…",
+        "cat": "astro-ph.EP",
+        "published": "2026-12-30",
+        "publishedAt": "2026-12-30T18:57:15Z",
+        "updated": "2026-12-30",
+        "updatedAt": "2026-12-30T18:57:15Z",
+        "doi": "",
+        "source": "arXiv",
+        "url": "https://arxiv.org/abs/2612.49143",
+        "sources": [
+          "arXiv"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
       {
         "id": "2612.45960",
         "title": "One companion too many? Reassessing Albireo Ad and the radial-velocity-inferred mass of Ac",
@@ -17954,6 +18407,18 @@
     ],
     "news": [
       {
+        "title": "Life on Mars could be hiding just millimeters beneath the surface",
+        "summary": "Life on Mars could be hiding just millimeters beneath the surface, drawing water from the air and remaining dormant for nearly the entire Martian year. Scientis…",
+        "source": "ScienceDaily",
+        "date": "2026-12-30",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261230080907.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "firstSeen": "2026-12-31",
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
+      },
+      {
         "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
         "summary": "Apollo Moon rocks have revealed that water-rich meteorites arriving over the past 4 billion years could not have supplied most of Earth’s water. The discovery c…",
         "source": "ScienceDaily",
@@ -17963,7 +18428,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "Strange distortions in cosmic light could unmask dark matter",
@@ -17975,7 +18440,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-29",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "A star hurtling around a black hole could reveal where Einstein’s theory breaks down",
@@ -17987,7 +18452,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -17999,7 +18464,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -18011,7 +18476,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -18059,7 +18524,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -18071,7 +18536,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -18119,7 +18584,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2026-12-30T11:29:05.941Z"
+        "fetchedAt": "2026-12-31T07:44:45.769Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -18468,18 +18933,6 @@
         ],
         "firstSeen": "2026-12-02",
         "fetchedAt": "2026-12-07T09:32:23.092Z"
-      },
-      {
-        "title": "A star exploded nearly 850 years ago but somehow survived",
-        "summary": "Astronomers have captured the most detailed view yet of a mysterious supernova remnant created by a stellar explosion witnessed in 1181. Its spectacular, firewo…",
-        "source": "ScienceDaily",
-        "date": "2026-12-01",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261130004243.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-12-01",
-        "fetchedAt": "2026-12-08T11:42:25.431Z"
       }
     ],
     "community": [
@@ -18533,12 +18986,12 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2026-12-31T07:44:27.678Z",
-      "lastSuccessAt": "2026-12-30T11:29:05.941Z",
-      "newPapers": 0,
+      "lastAttemptAt": "2026-12-31T07:44:45.769Z",
+      "lastSuccessAt": "2026-12-31T07:44:45.769Z",
+      "newPapers": 20,
       "updatedPapers": 0,
-      "newNews": 0,
-      "totalPapers": 791,
+      "newNews": 4,
+      "totalPapers": 811,
       "totalNews": 44,
       "sources": {
         "papers": [
@@ -18554,9 +19007,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
