@@ -10,8 +10,8 @@
   'use strict';
 
   root.ASTRUM_DAILY = {
-    "updated": "2027-01-01",
-    "generatedAt": "2027-01-02T07:34:16.751Z",
+    "updated": "2027-01-02",
+    "generatedAt": "2027-01-02T07:34:34.210Z",
     "note": "每日 UTC 01:00 增量同步；内容未经本项目核验，不参与答案推理。",
     "papers": [
       {
@@ -34,7 +34,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50154",
@@ -57,7 +57,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50240",
@@ -80,7 +80,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50268",
@@ -101,7 +101,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50273",
@@ -124,7 +124,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50319",
@@ -147,7 +147,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50386",
@@ -168,7 +168,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50411",
@@ -189,7 +189,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50441",
@@ -212,7 +212,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50574",
@@ -235,7 +235,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50622",
@@ -257,7 +257,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50629",
@@ -280,7 +280,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50675",
@@ -303,7 +303,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50787",
@@ -326,7 +326,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.50936",
@@ -349,7 +349,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.51003",
@@ -371,7 +371,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.51124",
@@ -394,7 +394,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.51135",
@@ -417,7 +417,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.51144",
@@ -440,7 +440,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.51160",
@@ -461,7 +461,7 @@
           "arXiv"
         ],
         "firstSeen": "2027-01-01",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "id": "2612.48319",
@@ -18865,7 +18865,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-31",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
@@ -18877,7 +18877,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-30",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "Strange distortions in cosmic light could unmask dark matter",
@@ -18889,7 +18889,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-29",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "A star hurtling around a black hole could reveal where Einstein’s theory breaks down",
@@ -18901,7 +18901,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-24",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
@@ -18913,7 +18913,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-23",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -18925,7 +18925,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "Mars may still be capable of supporting life today, scientists say",
@@ -18973,7 +18973,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-22",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "Astronomers accidentally discover the most chemically pristine galaxy ever seen",
@@ -18985,7 +18985,7 @@
           "ScienceDaily"
         ],
         "firstSeen": "2026-12-18",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "NASA’s Roman Space Telescope just captured 300 million stars in a single image",
@@ -19033,7 +19033,7 @@
           "ESA"
         ],
         "firstSeen": "2026-12-17",
-        "fetchedAt": "2027-01-01T07:55:25.377Z"
+        "fetchedAt": "2027-01-02T07:34:34.210Z"
       },
       {
         "title": "NASA’s Roman Telescope reveals the orion nebula bursting with newborn stars",
@@ -19322,30 +19322,6 @@
         ],
         "firstSeen": "2026-12-06",
         "fetchedAt": "2026-12-09T12:25:06.406Z"
-      },
-      {
-        "title": "Astronomers discover a triple-star system that should not exist just 28 light-years away",
-        "summary": "Astronomers hunting for exoplanets have discovered a bizarre triple-star system just 28 light-years from Earth that seemingly should not exist. The system conta…",
-        "source": "ScienceDaily",
-        "date": "2026-12-03",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261130075004.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-08T11:42:25.431Z"
-      },
-      {
-        "title": "Galileo may have built a remarkable telescope that history forgot",
-        "summary": "A forgotten 1666 manuscript may reveal a previously unknown technological achievement by Galileo Galilei. A researcher discovered detailed descriptions and draw…",
-        "source": "ScienceDaily",
-        "date": "2026-12-03",
-        "url": "https://www.sciencedaily.com/releases/2026/11/261129061051.htm",
-        "sources": [
-          "ScienceDaily"
-        ],
-        "firstSeen": "2026-12-04",
-        "fetchedAt": "2026-12-08T11:42:25.431Z"
       }
     ],
     "community": [
@@ -19399,13 +19375,13 @@
       }
     ],
     "sync": {
-      "lastAttemptAt": "2027-01-02T07:34:16.751Z",
-      "lastSuccessAt": "2027-01-01T07:55:25.377Z",
+      "lastAttemptAt": "2027-01-02T07:34:34.210Z",
+      "lastSuccessAt": "2027-01-02T07:34:34.210Z",
       "newPapers": 0,
-      "updatedPapers": 0,
-      "newNews": 0,
+      "updatedPapers": 20,
+      "newNews": 3,
       "totalPapers": 831,
-      "totalNews": 41,
+      "totalNews": 39,
       "sources": {
         "papers": [
           "astro-ph.GA(8)",
@@ -19420,9 +19396,9 @@
         ]
       },
       "failures": [],
-      "ok": null,
-      "partial": null,
-      "status": "running"
+      "ok": true,
+      "partial": false,
+      "status": "ok"
     }
   };
 })(typeof window !== 'undefined' ? window : this);
